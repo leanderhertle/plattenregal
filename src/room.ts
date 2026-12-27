@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { photoMaterial, prop } from "./assets";
+import { bouncedLight, photoMaterial, prop } from "./assets";
 import { coverTexture } from "./covers";
 import type { Track } from "./library";
 import { amplifier, blinds, flames, guitar, neon, rug, RUGS } from "./props";
@@ -10,6 +10,12 @@ export const BACK = -2.6;
 const RIGHT = 40;
 const FRONT = 62;
 
+/** Hellster Wert je Lichtkarte, siehe werkzeug/licht.py */
+const BOUNCE: Record<string, number> = { back: 0.4352, right: 0.0639, floor: 0.0775, ceiling: 0.1451, rug1: 0.0881, rug2: 0.0451 };
+
+/** Etwas heller als berechnet, so wie eine Kamera im Dunkeln länger belichtet. */
+const LIFT = 3;
+
 /** Wände, Boden, Möbel und Licht. Alles, was nicht zum Regal oder Plattenspieler gehört. */
 export class Room {
   readonly group = new THREE.Group();
@@ -18,14 +24,17 @@ export class Room {
   /** Rückt nach links, je mehr Regale es gibt. */
   private leftSide = new THREE.Group();
   private neonSign = neon();
-  private neonLight = new THREE.PointLight("#ff2a18", 80, 34, 1.8);
+  private neonLight = new THREE.PointLight("#ff2a18", 50, 34, 1.8);
   private candle = new THREE.PointLight("#ff9340", 60, 22, 1.8);
-  private key = new THREE.SpotLight("#ffc68a", 2600, 70, 0.62, 1);
-  private fill = new THREE.SpotLight("#ffb878", 2400, 60, 0.72, 1);
+  private key = new THREE.SpotLight("#ffd8b0", 2600, 70, 0.62, 1);
+  private fill = new THREE.SpotLight("#ffcfa0", 2400, 60, 0.72, 1);
   private moon = new THREE.SpotLight("#7f9dff", 900, 90, 0.36, 0.4);
   private posters: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[] = [];
   private flames = flames();
   private dust: THREE.Points;
+  /** Große Flächen, für die Blender das zurückgeworfene Licht berechnet hat */
+  readonly planes: Record<string, THREE.Mesh>;
+  private lit: [THREE.MeshStandardMaterial, number][] = [];
   private dim = 1;
   /** 1 = an, 0 = Schlummerlicht */
   dimTarget = 1;
@@ -38,7 +47,8 @@ export class Room {
     };
     const height = CEILING - FLOOR;
     // Die Fototextur zeigt etwa zwei Meter Mauer
-    const long = 260;
+    const long = 60; // Bis hier reicht das vorberechnete Licht, links davon geht es ohne weiter.
+    const extra = 200;
     const brick = photoMaterial("brick", [long / 11.5, height / 11.5], { color: "#b39f97", normalScale: new THREE.Vector2(1.5, 1.5) });
     const back = plane(long, height, brick);
     back.position.set(RIGHT - long / 2, FLOOR + height / 2, BACK);
@@ -52,11 +62,19 @@ export class Room {
     const floor = plane(long, FRONT, photoMaterial("floor", [long / 20, FRONT / 20], { color: "#94755f", roughness: 0.7 }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(RIGHT - long / 2, FLOOR, BACK + FRONT / 2);
+    const more = (h: number, name: string, tile: number, like: THREE.Mesh, look: THREE.MeshStandardMaterialParameters) => {
+      const m = plane(extra, h, photoMaterial(name, [extra / tile, h / tile], look));
+      m.rotation.copy(like.rotation);
+      m.position.copy(like.position).setX(RIGHT - long - extra / 2);
+      this.group.add(m);
+    };
+    more(height, "brick", 11.5, back, { color: "#b39f97", normalScale: new THREE.Vector2(1.5, 1.5) });
+    more(FRONT, "floor", 20, floor, { color: "#94755f", roughness: 0.7 });
     const ceiling = plane(long, FRONT, new THREE.MeshStandardMaterial({ color: "#17110f", roughness: 1 }));
     ceiling.rotation.x = Math.PI / 2;
     ceiling.position.set(RIGHT - long / 2, CEILING, BACK + FRONT / 2);
-    const skirting = new THREE.Mesh(new THREE.BoxGeometry(long, 1, 0.25), new THREE.MeshStandardMaterial({ color: "#1d1310", roughness: 0.6 }));
-    skirting.position.set(RIGHT - long / 2, FLOOR + 0.5, BACK + 0.12);
+    const skirting = new THREE.Mesh(new THREE.BoxGeometry(long + extra, 1, 0.25), new THREE.MeshStandardMaterial({ color: "#1d1310", roughness: 0.6 }));
+    skirting.position.set(RIGHT - (long + extra) / 2, FLOOR + 0.5, BACK + 0.12);
     this.leftSide.add(left);
     this.group.add(back, right, floor, ceiling, skirting, this.leftSide, this.onShelf);
 
@@ -93,6 +111,18 @@ export class Room {
       this.group.add(f);
     }
 
+    this.planes = { back, right, floor, ceiling, rug1: big.children[0] as THREE.Mesh, rug2: small.children[0] as THREE.Mesh };
+
+    // Direktes Licht kommt live von den Lampen, das zurückgeworfene liegt fertig berechnet auf den Flächen.
+    const none = new THREE.CubeTexture();
+    for (const [name, mesh] of Object.entries(this.planes)) {
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      m.lightMap = bouncedLight(name);
+      m.lightMapIntensity = BOUNCE[name] * LIFT;
+      if (name !== "floor") m.envMap = none;
+      this.lit.push([m, BOUNCE[name] * LIFT]);
+    }
+
     // ---- Licht ----
     this.key.position.set(-3, 25.5, 19);
     this.key.target.position.set(1, 6, 0);
@@ -115,7 +145,7 @@ export class Room {
     this.moon.shadow.camera.near = 10;
     this.neonLight.position.set(13.2, 12.4, BACK + 2.2);
     this.candle.position.set(34.5, 15.5, 1.6);
-    this.group.add(this.key, this.key.target, this.fill, this.fill.target, this.moon, this.moon.target, this.neonLight, this.candle);
+    this.group.add(new THREE.HemisphereLight("#ffe6cc", "#4a3426", 0.32), this.key, this.key.target, this.fill, this.fill.target, this.moon, this.moon.target, this.neonLight, this.candle);
 
     // Staub im Lichtkegel
     const n = 420;
@@ -196,15 +226,29 @@ export class Room {
     this.key.target.position.set(x + 1, y, 0);
   }
 
+  /** Helligkeit der Lampen, 0.12 bis 1 */
+  get brightness() {
+    return 0.12 + 0.88 * this.dim;
+  }
+
+  /** Für die Aufnahme der Spiegelungen: kein Staub, und das nahe Neon soll nicht alles rot färben. */
+  pose(on: boolean) {
+    this.dust.visible = !on;
+    if (!on) return;
+    this.neonSign.glass.emissiveIntensity = 0.9;
+    this.neonLight.intensity = 8;
+  }
+
   update(dt: number, time: number) {
     this.dim = THREE.MathUtils.damp(this.dim, this.dimTarget, 1.2, dt);
-    const d = 0.12 + 0.88 * this.dim;
+    const d = this.brightness;
+    for (const [m, full] of this.lit) m.lightMapIntensity = full * d;
     // Neon: ruhig, mit seltenen Aussetzern
     const drop = Math.sin(time * 0.37) > 0.985 ? (Math.sin(time * 61) > 0 ? 0.35 : 1) : 1;
     const hum = drop * (0.97 + 0.03 * Math.sin(time * 47));
     this.neonSign.glass.emissiveIntensity = 3.2 * hum;
     this.neonSign.bolt.emissiveIntensity = 2.8 * (0.98 + 0.02 * Math.sin(time * 31));
-    this.neonLight.intensity = 80 * hum * (0.4 + 0.6 * d);
+    this.neonLight.intensity = 50 * hum * (0.4 + 0.6 * d);
     this.candle.intensity = 60 * (0.82 + 0.12 * Math.sin(time * 9.1) * Math.sin(time * 5.3) + 0.06 * Math.sin(time * 23));
     this.key.intensity = 2600 * d;
     this.fill.intensity = 2400 * d;

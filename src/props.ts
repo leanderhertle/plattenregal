@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { METER, photoMaterial } from "./assets";
+import { METER, photoMaterial, roundBox } from "./assets";
 import { seeded } from "./library";
 
 const FONT = '"Archivo Variable", "Arial Narrow", sans-serif';
@@ -445,7 +445,7 @@ export class Receiver {
     });
     const steel = new THREE.MeshStandardMaterial({ map: front, metalness: 0.85, roughness: 0.38 });
     const chrome = new THREE.MeshStandardMaterial({ color: "#d9d6cf", metalness: 1, roughness: 0.25 });
-    part(g, new THREE.BoxGeometry(W + 0.2, H + 0.1, D), wood, 0, H / 2 + 0.12, 0);
+    part(g, roundBox(W + 0.2, H + 0.1, D, 0.06), wood, 0, H / 2 + 0.12, 0);
     part(g, new THREE.BoxGeometry(W, H, 0.08), steel, 0, H / 2 + 0.12, D / 2 + 0.03);
     const dial = paint(512, 256, (c) => {
       const s = c.createRadialGradient(256, 250, 10, 256, 200, 330);

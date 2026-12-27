@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { roundBox } from "./assets";
 import { coverTexture, plateTexture, SpineTexture } from "./covers";
 import type { Playlist, Track } from "./library";
 
@@ -83,16 +84,7 @@ export class Shelf {
 
   constructor(readonly list: Playlist, wood: THREE.Material, brass: THREE.Material) {
     const add = (w: number, h: number, d: number, x: number, y: number, z: number) => {
-      const geometry = new THREE.BoxGeometry(w, h, d);
-      const uv = geometry.attributes.uv;
-      const pos = geometry.attributes.position, nor = geometry.attributes.normal;
-      const shift = (list.id.length * 0.37 + y) % 1;
-      // Maserung läuft immer der Länge nach, eine Kachel ist etwa 60 cm breit.
-      for (let i = 0; i < uv.count; i++) {
-        const long = h > w ? pos.getY(i) : pos.getX(i);
-        const across = Math.abs(nor.getZ(i)) > 0.5 ? (h > w ? pos.getX(i) : pos.getY(i)) : pos.getZ(i);
-        uv.setXY(i, long / 6 + shift, across / 6 + shift);
-      }
+      const geometry = roundBox(w, h, d, 0.035, 6, (list.id.length * 0.37 + y) % 1);
       const mesh = new THREE.Mesh(geometry, wood);
       mesh.position.set(x, y, z);
       mesh.castShadow = mesh.receiveShadow = true;

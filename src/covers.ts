@@ -134,6 +134,7 @@ function drawDemoCover(track: Track): HTMLCanvasElement {
   g.fillText(track.title, S * 0.05, S * 0.09);
   g.font = `450 ${S * 0.044}px ${FONT}`;
   g.fillText(track.artist, S * 0.05, S * 0.145);
+  wear(g, S, track.id);
   return c;
 }
 
@@ -214,6 +215,7 @@ export function coverTexture(track: Track, size: "normal" | "large" = "normal", 
       .then((img) => {
         target.userData.done = true;
         g.drawImage(img, 0, 0, S, S);
+        wear(g, S, track.id);
         target.needsUpdate = true;
         changed();
       })
@@ -302,13 +304,73 @@ export function vinylTexture() {
     g.arc(512, 512, r, 0, 7);
     g.stroke();
   }
-  // Lichtkeile, an denen man das Drehen sieht
-  const shine = g.createConicGradient(0.4, 512, 512);
-  for (let i = 0; i <= 8; i++) shine.addColorStop(i / 8, i % 4 === 1 ? "rgba(255,240,215,.17)" : "rgba(255,255,255,0)");
-  g.fillStyle = shine;
-  g.beginPath();
-  g.arc(512, 512, 500, 0, 7);
-  g.arc(512, 512, 190, 0, 7, true);
-  g.fill();
+  // Pausen zwischen den Songs und etwas Staub
+  g.strokeStyle = "#060607";
+  g.lineWidth = 3;
+  for (const r of [262, 331, 398, 452]) {
+    g.beginPath();
+    g.arc(512, 512, r, 0, 7);
+    g.stroke();
+  }
+  for (let i = 0; i < 260; i++) {
+    const a = rnd() * 7, r = 190 + rnd() * 310;
+    g.fillStyle = `rgba(190,180,165,${rnd() * 0.4})`;
+    g.fillRect(512 + Math.cos(a) * r, 512 + Math.sin(a) * r, 1 + rnd() * 2, 1);
+  }
   return texture(c);
+}
+
+/** Richtung von der Mitte nach außen, für jeden Punkt der Platte */
+export function grooveDirection() {
+  const S = 512;
+  const { c, g } = canvas(S, S);
+  const d = g.createImageData(S, S);
+  for (let i = 0; i < S * S; i++) {
+    const x = (i % S) - S / 2 + 0.5, y = S / 2 - Math.floor(i / S) - 0.5, l = Math.hypot(x, y);
+    d.data.set([127.5 + (x / l) * 127, 127.5 + (y / l) * 127, 255, 255], i * 4);
+  }
+  g.putImageData(d, 0, 0);
+  return new THREE.CanvasTexture(c);
+}
+
+/** Abrieb: helle Kanten, ein Hauch vom Abdruck der Platte, kleine Kratzer. */
+const worn = [0, 1, 2].map((v) => {
+  const S = 640;
+  const { c, g } = canvas(S, S);
+  const rnd = seeded(`abrieb${v}`);
+  g.strokeStyle = "rgba(235,222,200,.09)";
+  for (let i = 0; i < 46; i++) {
+    const a = rnd() * 7;
+    g.lineWidth = 1 + rnd() * 5;
+    g.beginPath();
+    g.arc(S / 2 + rnd() * 3, S / 2 + rnd() * 3, S * (0.462 + rnd() * 0.012), a, a + rnd() * 1.3);
+    g.stroke();
+  }
+  for (let i = 0; i < 420; i++) {
+    const t = rnd() * S, k = Math.floor(rnd() * 4), deep = rnd() ** 4 * 13, len = 3 + rnd() * 20;
+    g.fillStyle = `rgba(238,226,205,${0.12 + rnd() * 0.4})`;
+    if (k < 2) g.fillRect(t, k ? S - deep : 0, len, deep);
+    else g.fillRect(k === 2 ? 0 : S - deep, t, deep, len);
+  }
+  for (const [x, y] of [[0, 0], [S, 0], [0, S], [S, S]]) {
+    const s = g.createRadialGradient(x, y, 0, x, y, 20 + rnd() * 16);
+    s.addColorStop(0, "rgba(238,226,205,.75)");
+    s.addColorStop(1, "rgba(238,226,205,0)");
+    g.fillStyle = s;
+    g.fillRect(x - 40, y - 40, 80, 80);
+  }
+  g.lineWidth = 0.8;
+  for (let i = 0; i < 16; i++) {
+    const x = rnd() * S, y = rnd() * S;
+    g.strokeStyle = `rgba(240,232,215,${rnd() * 0.22})`;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (rnd() - 0.5) * 130, y + (rnd() - 0.5) * 130);
+    g.stroke();
+  }
+  return c;
+});
+
+function wear(g: CanvasRenderingContext2D, S: number, id: string) {
+  g.drawImage(worn[Math.floor(seeded(id)() * worn.length)], 0, 0, S, S);
 }

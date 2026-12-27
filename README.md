@@ -50,10 +50,11 @@ Ohne Rust auf dem eigenen Rechner: Auf GitHub unter **Actions → Windows-App ba
 | `src/room.ts`, `src/props.ts` | Zimmer, Licht, Teppiche, Gitarre, Verstärker, Neon |
 | `src/shelf.ts` | Regalbrett und das Gleiten |
 | `src/turntable.ts` | Plattenspieler, Tonarm, Flug der Platte |
-| `src/effects.ts` | Kantenschatten, Schein, Kamera-Look, Qualitätsstufen |
+| `src/effects.ts` | Kantenschatten, Tiefenunschärfe, Schein, Kamera-Look, Qualitätsstufen |
+| `werkzeug/` | Berechnet mit Blender das Licht, das Wände und Möbel weitergeben |
 | `src/sound.ts` | Knistern und Nadel |
 | `src-tauri/src/spotify.rs` | Anmeldung in Rust |
 
 Der Raum reagiert nur auf Meldungen des Players. Songs, die in der normalen Spotify-App starten, legt der Plattenspieler deshalb genauso auf.
 
-Möbel und Foto-Texturen in `public/assets` stammen von [Poly Haven](https://polyhaven.com) (CC0). Teppiche, Gitarre, Verstärker und Neonschrift sind selbst gebaut.
+Möbel und Foto-Texturen in `public/assets` stammen von [Poly Haven](https://polyhaven.com) (CC0). Teppiche, Gitarre, Verstärker und Neonschrift sind selbst gebaut. Die Dateien `licht_*.webp` enthalten vorberechnetes Licht. Wer Lampen oder große Möbel umstellt, sollte sie mit `werkzeug/licht.py` neu erzeugen.

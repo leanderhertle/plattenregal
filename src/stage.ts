@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { photoMaterial, prop } from "./assets";
+import { photoMaterial, prop, roundBox } from "./assets";
 import { coverColors, onCoverLoaded } from "./covers";
 import { Effects, type Quality } from "./effects";
 import type { Playlist, Track } from "./library";
@@ -57,8 +57,8 @@ export class Stage {
     this.renderer = new THREE.WebGLRenderer({ canvas, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.autoUpdate = false;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMapping = THREE.AgXToneMapping;
+    this.renderer.toneMappingExposure = 1.8;
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.16;
@@ -84,17 +84,34 @@ export class Stage {
   }
 
   private furnish() {
-    void this.room.furnish(() => {
+    const furniture = this.room.furnish(() => {
       this.room.settle();
       this.dirty = true;
     });
-    void prop("industrial_pipe_lamp", 0.95).then((lamp) => {
+    const lamp = prop("industrial_pipe_lamp", 0.95).then((lamp) => {
       lamp.position.set(TABLE.x - 3.35, TABLE.y, -1.1);
       lamp.rotation.y = 0.75;
       this.scene.add(lamp);
       this.dirty = true;
     }, console.warn);
+    void Promise.all([furniture, lamp]).then(() => (this.reflect = 2));
   }
+
+  /** Zähler bis zur nächsten Aufnahme der Spiegelungen */
+  private reflect = 0;
+
+  /** Fotografiert das Zimmer einmal rundum. Lack, Metall und Vinyl spiegeln danach das echte Zimmer. */
+  private captureReflections() {
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const old = this.scene.environment;
+    this.room.pose(true);
+    this.scene.environment = pmrem.fromScene(this.scene, 0, 0.5, 90, { size: 256, position: new THREE.Vector3(12.5, 8.5, 9) }).texture;
+    this.room.pose(false);
+    this.mirrored = true;
+    old?.dispose();
+    this.dirty = true;
+  }
+  private mirrored = false;
 
   private get all() {
     return [this.search, ...this.shelves];
@@ -130,9 +147,9 @@ export class Stage {
       this.cabinets.add(s.group);
     }
     for (let c = 0; c < columns; c++) {
-      const top = new THREE.Mesh(new THREE.BoxGeometry(WIDTH + 0.6, 0.24, 3.8), this.wood);
+      const top = new THREE.Mesh(roundBox(WIDTH + 0.6, 0.24, 3.8), this.wood);
       top.position.set(-c * COLUMN, ROWS * PITCH - 0.11, 0.1);
-      const base = new THREE.Mesh(new THREE.BoxGeometry(WIDTH + 0.5, 1.5, 3.3), this.wood);
+      const base = new THREE.Mesh(roundBox(WIDTH + 0.5, 1.5, 3.3), this.wood);
       base.position.set(-c * COLUMN, FLOOR + 0.75, 0);
       for (const m of [top, base]) m.castShadow = m.receiveShadow = true;
       this.cabinets.add(top, base);
@@ -337,6 +354,8 @@ export class Stage {
     const before = this.table.needleDown;
     const table = this.table.update(dt, this.playing, this.progress());
     if (this.table.needleDown !== before) this.onNeedle(this.table.needleDown);
+    if (this.reflect && !--this.reflect) this.captureReflections();
+    this.scene.environmentIntensity = (this.mirrored ? 1.8 : 0.16) * this.room.brightness;
     this.aura.color.lerp(this.auraGoal, 1 - Math.exp(-1.5 * dt));
     this.room.update(dt, this.time);
     this.room.followKey(this.view === "zimmer" ? 0 : Math.min(0, this.look.x), 6);
@@ -351,6 +370,9 @@ export class Stage {
   }
 
   render() {
+    const from = this.camera.position;
+    const at = this.view === "spieler" ? from.distanceTo(focusAt.set(TABLE.x + 0.5, TABLE.y + 0.8, TABLE.z + 0.6)) : from.z - (this.view === "regal" ? 3 : 1.5);
+    this.effects.focus(at, { spieler: 0.5, regal: 0.3, zimmer: 0.12 }[this.view]);
     this.effects.render(this.time);
   }
 
@@ -365,4 +387,5 @@ export class Stage {
 }
 
 const goalPos = new THREE.Vector3(), goalLook = new THREE.Vector3();
+const focusAt = new THREE.Vector3();
 const probe = new THREE.Object3D();

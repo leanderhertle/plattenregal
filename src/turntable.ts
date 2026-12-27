@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { coverTexture, vinylTexture } from "./covers";
+import { roundBox } from "./assets";
+import { coverTexture, grooveDirection, vinylTexture } from "./covers";
 import type { Track } from "./library";
 import { Sleeve } from "./shelf";
 
@@ -15,7 +16,8 @@ const toCentre = Math.atan2(PLATTER.x - PIVOT.x, PLATTER.z - PIVOT.z);
 const armAngle = (r: number) => toCentre + Math.acos((reach ** 2 + ARM ** 2 - r ** 2) / (2 * reach * ARM));
 
 const DISC_FROM_SLEEVE = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -Math.PI / 2));
-const vinyl = vinylTexture();
+// Die Rillen streuen das Licht nach außen. Daraus entstehen die typischen Lichtkeile, die beim Drehen stehen bleiben.
+const vinyl = new THREE.MeshPhysicalMaterial({ map: vinylTexture(), roughness: 0.3, anisotropy: 0.92, anisotropyMap: grooveDirection(), specularIntensity: 1 });
 
 /** Hülle und Scheibe eines Songs auf dem Weg zwischen Regal und Plattenspieler. */
 class Act {
@@ -32,8 +34,8 @@ class Act {
     this.sleeve.cover.material.map = coverTexture(track, "large");
     const body = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.035, 96), [
       new THREE.MeshStandardMaterial({ color: "#0c0c0e", roughness: 0.4 }),
-      new THREE.MeshStandardMaterial({ map: vinyl, roughness: 0.32, metalness: 0.15 }),
-      new THREE.MeshStandardMaterial({ map: vinyl, roughness: 0.32 }),
+      vinyl,
+      vinyl,
     ]);
     body.castShadow = body.receiveShadow = true;
     const label = new THREE.Mesh(new THREE.CircleGeometry(0.5, 48).rotateX(-Math.PI / 2), this.label);
@@ -70,9 +72,7 @@ export class Turntable {
 
   constructor(private scene: THREE.Scene, wood: THREE.Material) {
     const box = (w: number, h: number, d: number, x: number, y: number, z: number, m: THREE.Material) => {
-      const geometry = new THREE.BoxGeometry(w, h, d);
-      const uv = geometry.attributes.uv;
-      for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / 7 + x * 0.13, (uv.getY(i) * Math.max(h, i > 7 && i < 16 ? d : h)) / 7 + y * 0.31);
+      const geometry = roundBox(w, h, d, 0.05, 7, x * 0.13 + y * 0.31);
       const mesh = new THREE.Mesh(geometry, m);
       mesh.position.set(x, y, z);
       mesh.castShadow = mesh.receiveShadow = true;
@@ -117,7 +117,7 @@ export class Turntable {
     this.group.add(this.arm);
     cyl(0.045, 0.045, ARM + 0.35, this.metal, this.arm, 0, 0, ARM / 2 - 0.3).rotation.x = Math.PI / 2;
     cyl(0.17, 0.17, 0.42, dark, this.arm, 0, 0, -0.5).rotation.x = Math.PI / 2;
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.42), dark);
+    const head = new THREE.Mesh(roundBox(0.2, 0.1, 0.42, 0.03), dark);
     head.position.set(0, -0.04, ARM - 0.08);
     head.castShadow = true;
     const needle = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.2, 8).rotateX(Math.PI), this.metal);
