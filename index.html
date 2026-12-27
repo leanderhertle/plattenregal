@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Plattenregal</title>
+    <meta name="claude:search" content="Ein 3D-Plattenregal mit Plattenspieler. Jede Reihe ist eine Playlist, jede Platte ein Song. Man gleitet mit der Maus durch die Reihe, zieht eine Platte heraus und sieht ihr beim Drehen zu. Musikplayer, Vinyl, Schallplatten, Prototyp mit Beispielcovern und ohne Ton." />
+  </head>
+  <body>
+    <canvas id="raum" tabindex="0" aria-label="Plattenregal. Pfeiltasten: Platte und Reihe wählen, Enter: auflegen"></canvas>
+
+    <div id="schild" aria-live="polite"><b></b><span></span></div>
+
+    <header>
+      <label id="suchfeld">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>
+        <input id="suche" type="search" placeholder="Song oder Künstler suchen" autocomplete="off" spellcheck="false" />
+      </label>
+      <button id="ansicht" type="button">Zum Plattenspieler</button>
+      <button id="stil" type="button">Stil: Holz</button>
+    </header>
+
+    <p id="hinweis">Fahr mit der Maus durch eine Reihe und klick eine Platte an.</p>
+
+    <footer id="leiste" hidden>
+      <div id="titel"><b></b><span></span></div>
+      <div id="tasten">
+        <button id="shuffle" type="button" aria-label="Zufällige Reihenfolge" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3" /></svg></button>
+        <button id="zurueck" type="button" aria-label="Vorheriger Song"><svg viewBox="0 0 24 24" class="voll"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
+        <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" class="voll"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg></button>
+        <button id="weiter" type="button" aria-label="Nächster Song"><svg viewBox="0 0 24 24" class="voll"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg></button>
+      </div>
+      <div id="fortschritt">
+        <span id="zeit">0:00</span>
+        <input id="position" type="range" min="0" max="1000" value="0" aria-label="Position im Song" />
+        <span id="dauer">0:00</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

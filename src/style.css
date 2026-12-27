@@ -1,0 +1,57 @@
+:root {
+  --papier: #f3ead8;
+  --tinte: #231a14;
+  --leise: #6d5d4e;
+  --marke: #c8452b;
+  font-family: "Archivo Variable", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  color: var(--tinte);
+}
+:root[data-stil="modern"] { --papier: #ffffff; --tinte: #16181b; --leise: #5d636b; --marke: #1f4fd8; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #22332f; }
+#raum { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+#raum.greifbar { cursor: pointer; }
+
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: var(--papier); min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; font-weight: 550; }
+button:hover { background: color-mix(in srgb, var(--papier) 86%, var(--tinte)); }
+:is(button, input):focus-visible { outline: 3px solid var(--marke); outline-offset: 2px; }
+
+header { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; gap: 10px; pointer-events: none; }
+header > * { pointer-events: auto; }
+#suchfeld { display: flex; align-items: center; gap: 10px; flex: 0 1 340px; height: 44px; padding: 0 14px; background: var(--papier); border-radius: 6px; margin-right: auto; }
+#suchfeld:focus-within { outline: 3px solid var(--marke); outline-offset: 2px; }
+#suchfeld svg { flex: none; width: 18px; }
+#suche { flex: 1; border: 0; background: none; outline: none; }
+#suche::placeholder { color: var(--leise); opacity: 1; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.voll { fill: currentColor; stroke: none; }
+
+/* Preisschild an der herausgezogenen Platte */
+#schild { position: fixed; top: 0; left: 0; max-width: 270px; padding: 8px 13px 9px; background: var(--papier); border-radius: 3px; pointer-events: none; opacity: 0; transition: opacity .15s; box-shadow: 0 3px 10px #0005; will-change: transform; }
+#schild.da { opacity: 1; }
+#schild b, #schild span, #titel b, #titel span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#schild b, #titel b { font-weight: 680; line-height: 1.25; }
+#schild span, #titel span { color: var(--leise); font-size: 14px; }
+
+#hinweis { position: fixed; right: 20px; bottom: 20px; margin: 0; width: fit-content; max-width: calc(100% - 40px); padding: 10px 16px; background: var(--papier); border-radius: 6px; pointer-events: none; }
+
+#leiste { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; width: min(880px, calc(100% - 40px)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr); align-items: center; gap: 18px; padding: 10px 20px; background: var(--papier); border-radius: 10px; box-shadow: 0 6px 24px #0004; }
+#leiste[hidden], #hinweis[hidden] { display: none; }
+#tasten { display: flex; gap: 2px; }
+#tasten button { width: 44px; padding: 0; display: grid; place-items: center; }
+#tasten svg { width: 22px; }
+#tasten #play { background: var(--tinte); color: var(--papier); border-radius: 50%; margin: 0 6px; }
+#tasten #play:hover { background: var(--marke); }
+#shuffle[aria-pressed="true"] { color: var(--marke); }
+#fortschritt { display: flex; align-items: center; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+#position { flex: 1; accent-color: var(--marke); height: 24px; cursor: pointer; }
+
+@media (max-width: 720px) {
+  header { flex-wrap: wrap; top: 12px; left: 12px; right: 12px; }
+  #suchfeld { flex: 1 0 100%; }
+  #leiste { grid-template-columns: minmax(0, 1fr) auto; bottom: 12px; width: calc(100% - 24px); padding: 10px 14px; gap: 8px; }
+  #fortschritt { grid-column: 1 / -1; }
+}
