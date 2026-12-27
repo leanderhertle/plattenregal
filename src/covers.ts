@@ -137,34 +137,90 @@ function drawDemoCover(track: Track): HTMLCanvasElement {
   return c;
 }
 
+type Colors = { bg: string; accent: string };
+const colors = new Map<string, Colors>();
+const waiting = new Map<string, ((c: Colors) => void)[]>();
+const demoColors = (t: Track): Colors => ({ bg: palette(t)[0], accent: palette(t)[1] });
+const keyOf = (t: Track) => t.coverSmall ?? t.cover ?? t.id;
+
+function load(src: string) {
+  const img = new Image();
+  img.crossOrigin = "anonymous"; // Nur so darf die Grafikkarte das Bild benutzen.
+  img.src = src;
+  return img.decode().then(() => img);
+}
+
+/** Grundton und kräftigste Farbe eines Covers, für den Plattenrücken und das Licht. */
+export function coverColors(track: Track, use: (c: Colors) => void) {
+  const src = track.coverSmall ?? track.cover;
+  if (!src) return use(demoColors(track));
+  const known = colors.get(src);
+  if (known) return use(known);
+  const queue = waiting.get(src);
+  if (queue) return void queue.push(use);
+  waiting.set(src, [use]);
+  load(src)
+    .then((img) => {
+      const { g } = canvas(8, 8);
+      g.drawImage(img, 0, 0, 8, 8);
+      const d = g.getImageData(0, 0, 8, 8).data;
+      // Der linke Rand gibt den Rücken, wie bei einer echten Hülle.
+      let r = 0, gr = 0, b = 0, best = -1, accent = "#888888";
+      for (let i = 0; i < 64; i++) {
+        const [x, y, z] = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]];
+        if (i % 8 === 0) (r += x), (gr += y), (b += z);
+        const hi = Math.max(x, y, z), score = (hi - Math.min(x, y, z)) * (hi > 60 ? 1 : 0.3);
+        if (score > best) (best = score), (accent = hex(x, y, z));
+      }
+      return { bg: hex(r / 8, gr / 8, b / 8), accent };
+    })
+    .catch(() => demoColors(track))
+    .then((c) => {
+      colors.set(src, c);
+      for (const f of waiting.get(src) ?? []) f(c);
+      waiting.delete(src);
+      changed();
+    });
+}
+
+const hex = (...rgb: number[]) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+
 /** Hält die zuletzt gebrauchten Cover im Speicher und gibt alte wieder frei. */
 const cache = new Map<string, THREE.Texture>();
 const LIMIT = 90;
 let changed = () => {};
 export const onCoverLoaded = (f: () => void) => (changed = f);
 
-export function coverTexture(track: Track): THREE.Texture {
-  let t = cache.get(track.id);
+export function coverTexture(track: Track, size: "normal" | "large" = "normal", keep = false): THREE.Texture {
+  const src = size === "large" ? track.coverLarge ?? track.cover : track.cover;
+  const key = src ?? track.id;
+  let t = cache.get(key);
   if (t) {
-    cache.delete(track.id);
+    cache.delete(key);
+  } else if (!src) {
+    t = texture(drawDemoCover(track));
   } else {
-    const { c, g } = track.cover ? canvas(SIZE, SIZE) : { c: drawDemoCover(track), g: null };
+    const S = size === "large" ? 640 : SIZE;
+    const { c, g } = canvas(S, S);
     t = texture(c);
-    if (track.cover && g) {
-      g.fillStyle = palette(track)[0];
-      g.fillRect(0, 0, SIZE, SIZE);
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      const target = t;
-      img.onload = () => {
-        g.drawImage(img, 0, 0, SIZE, SIZE);
+    const target = t;
+    coverColors(track, ({ bg }) => {
+      if (target.userData.done) return;
+      g.fillStyle = bg;
+      g.fillRect(0, 0, S, S);
+      target.needsUpdate = true;
+    });
+    load(src)
+      .then((img) => {
+        target.userData.done = true;
+        g.drawImage(img, 0, 0, S, S);
         target.needsUpdate = true;
         changed();
-      };
-      img.src = track.cover;
-    }
+      })
+      .catch(() => cache.delete(key)); // beim nächsten Mal neu versuchen
   }
-  cache.set(track.id, t);
+  if (keep) return t;
+  cache.set(key, t);
   if (cache.size > LIMIT) {
     const [id, old] = cache.entries().next().value!;
     old.dispose(); // three.js lädt sie von selbst neu hoch, falls sie noch sichtbar ist
@@ -173,11 +229,12 @@ export function coverTexture(track: Track): THREE.Texture {
   return t;
 }
 
-const SPINE_W = 28, SPINE_H = 600;
+const SPINE_W = 24, SPINE_H = 512;
 
 export class SpineTexture {
   private readonly g: CanvasRenderingContext2D;
   readonly map: THREE.CanvasTexture;
+  private key = "";
 
   constructor() {
     const { c, g } = canvas(SPINE_W, SPINE_H);
@@ -186,22 +243,32 @@ export class SpineTexture {
   }
 
   draw(track: Track) {
+    const key = (this.key = keyOf(track) + track.id);
+    this.paint(track, { bg: "#2a2523", accent: "#4a413c" });
+    coverColors(track, (c) => key === this.key && this.paint(track, c));
+  }
+
+  private paint(track: Track, { bg, accent }: Colors) {
     const { g } = this;
-    const [bg, a] = palette(track);
     g.fillStyle = bg;
     g.fillRect(0, 0, SPINE_W, SPINE_H);
-    g.fillStyle = a;
-    g.fillRect(0, SPINE_H - 46, SPINE_W, 22);
+    // Abgegriffene Kanten oben und unten
+    for (const [y, h] of [[0, 14], [SPINE_H - 14, 14]]) {
+      g.fillStyle = "rgba(225,210,185,.13)";
+      g.fillRect(0, y, SPINE_W, h);
+    }
+    g.fillStyle = accent;
+    g.fillRect(0, SPINE_H - 40, SPINE_W, 16);
     g.save();
-    g.translate(SPINE_W / 2, 26);
+    g.translate(SPINE_W / 2, 24);
     g.rotate(Math.PI / 2);
     g.textBaseline = "middle";
     g.fillStyle = contrast(bg);
-    g.font = `700 20px ${FONT}`;
-    g.fillText(track.title, 0, 1, 300);
-    const w = Math.min(300, g.measureText(track.title).width);
-    g.font = `450 18px ${FONT}`;
-    g.fillText(track.artist, w + 16, 1, SPINE_H - 100 - w);
+    g.font = `700 17px ${FONT}`;
+    g.fillText(track.title, 0, 1, 260);
+    const w = Math.min(260, g.measureText(track.title).width);
+    g.font = `450 15px ${FONT}`;
+    if (w < 380) g.fillText(track.artist, w + 14, 1, Math.max(60, SPINE_H - 92 - w));
     g.restore();
     this.map.needsUpdate = true;
   }
@@ -212,30 +279,14 @@ export function plateTexture(text: string, bg: string, ink: string) {
   g.fillStyle = bg;
   g.fillRect(0, 0, 640, 84);
   g.fillStyle = ink;
-  g.font = `650 50px ${FONT}`;
+  g.strokeStyle = "rgba(0,0,0,.35)";
+  g.lineWidth = 5;
+  g.strokeRect(9, 9, 622, 66);
+  g.font = `650 46px ${FONT}`;
   g.textBaseline = "middle";
   g.textAlign = "center";
-  g.fillText(text, 320, 45, 600);
+  g.fillText(text, 320, 45, 580);
   return texture(c);
-}
-
-export function woodTexture(base: string, dark: string, strength: number) {
-  const { c, g } = canvas(1024, 256);
-  const rnd = seeded("holz");
-  g.fillStyle = base;
-  g.fillRect(0, 0, 1024, 256);
-  g.strokeStyle = dark;
-  for (let i = 0; i < 190; i++) {
-    const y = rnd() * 256, amp = 1 + rnd() * 5, phase = rnd() * 7, len = 90 + rnd() * 160;
-    g.globalAlpha = strength * (0.05 + rnd() * 0.22);
-    g.lineWidth = 0.5 + rnd() * 2.4;
-    g.beginPath();
-    for (let x = 0; x <= 1024; x += 16) g.lineTo(x, y + Math.sin(x / len + phase) * amp);
-    g.stroke();
-  }
-  const t = texture(c);
-  t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
-  return t;
 }
 
 export function vinylTexture() {

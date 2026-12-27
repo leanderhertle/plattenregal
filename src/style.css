@@ -1,22 +1,23 @@
 :root {
-  --papier: #f3ead8;
-  --tinte: #231a14;
-  --leise: #6d5d4e;
-  --marke: #c8452b;
+  --papier: #1a120eee;
+  --tinte: #f0e2cb;
+  --leise: #b8a48c;
+  --marke: #ff5a3c;
   font-family: "Archivo Variable", "Arial Narrow", sans-serif;
   font-size: 16px;
   color: var(--tinte);
+  color-scheme: dark;
 }
-:root[data-stil="modern"] { --papier: #ffffff; --tinte: #16181b; --leise: #5d636b; --marke: #1f4fd8; }
 
 * { box-sizing: border-box; min-width: 0; }
-html, body { height: 100%; margin: 0; overflow: hidden; background: #22332f; }
-#raum { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #0d0908; }
+#raum { opacity: 0; transition: opacity 1.8s; position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+body.da #raum { opacity: 1; }
 #raum.greifbar { cursor: pointer; }
 
 button, input { font: inherit; color: inherit; }
-button { border: 0; background: var(--papier); min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; font-weight: 550; }
-button:hover { background: color-mix(in srgb, var(--papier) 86%, var(--tinte)); }
+button { border: 1px solid #ffffff1f; background: var(--papier); min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; font-weight: 550; }
+button:hover { background: #3a2a21; }
 :is(button, input):focus-visible { outline: 3px solid var(--marke); outline-offset: 2px; }
 
 header { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; gap: 10px; pointer-events: none; }
@@ -36,16 +37,38 @@ svg.voll { fill: currentColor; stroke: none; }
 #schild b, #titel b { font-weight: 680; line-height: 1.25; }
 #schild span, #titel span { color: var(--leise); font-size: 14px; }
 
-#hinweis { position: fixed; right: 20px; bottom: 20px; margin: 0; width: fit-content; max-width: calc(100% - 40px); padding: 10px 16px; background: var(--papier); border-radius: 6px; pointer-events: none; }
-
-#leiste { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; width: min(880px, calc(100% - 40px)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr); align-items: center; gap: 18px; padding: 10px 20px; background: var(--papier); border-radius: 10px; box-shadow: 0 6px 24px #0004; }
-#leiste[hidden], #hinweis[hidden] { display: none; }
+#leiste { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; width: min(1040px, calc(100% - 40px)); display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1.7fr); align-items: center; gap: 18px; padding: 10px 20px; background: var(--papier); border: 1px solid #ffffff1f; border-radius: 10px; box-shadow: 0 6px 24px #0004; }
+[hidden] { display: none !important; }
 #tasten { display: flex; gap: 2px; }
 #tasten button { width: 44px; padding: 0; display: grid; place-items: center; }
 #tasten svg { width: 22px; }
-#tasten #play { background: var(--tinte); color: var(--papier); border-radius: 50%; margin: 0 6px; }
+#tasten #play { background: var(--tinte); color: #1a120e; border-radius: 50%; margin: 0 6px; }
 #tasten #play:hover { background: var(--marke); }
-#shuffle[aria-pressed="true"] { color: var(--marke); }
+[aria-pressed="true"] { color: var(--marke); }
+#tasten button:not(#play), #herz { border-color: transparent; background: none; }
+#herz { width: 44px; padding: 0; display: grid; place-items: center; }
+#herz svg { width: 22px; }
+#herz[aria-pressed="true"] svg { fill: currentColor; }
+#fortschritt svg { flex: none; width: 20px; margin-left: 8px; }
+#volumen { width: 84px; accent-color: var(--tinte); }
+
+/* Nach ein paar Sekunden ohne Eingabe gehört der Bildschirm dem Zimmer */
+header, #leiste { transition: opacity .8s; }
+body.ruhig :is(header, #leiste):not(:focus-within) { opacity: 0; }
+body.ruhig { cursor: none; }
+
+#meldung { position: fixed; left: 50%; top: 80px; translate: -50% 0; margin: 0; padding: 10px 16px; background: var(--papier); border: 1px solid #ffffff1f; border-radius: 6px; max-width: calc(100% - 40px); }
+
+dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 26px 28px; border: 1px solid #ffffff1f; border-radius: 12px; background: #1a120e; color: var(--tinte); line-height: 1.5; }
+dialog::backdrop { background: #0009; }
+dialog h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.2; }
+dialog ol { margin: 0 0 18px; padding-left: 22px; }
+dialog li { margin-bottom: 8px; }
+dialog code { background: #000; padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; user-select: all; }
+dialog label { display: block; font-weight: 600; margin-bottom: 6px; }
+dialog input { width: 100%; height: 44px; padding: 0 12px; background: #000; border: 1px solid #ffffff40; border-radius: 6px; }
+#anmelden { background: var(--marke); color: #1a0905; }
+#anmelden:disabled { opacity: .5; }
 #fortschritt { display: flex; align-items: center; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
 #position { flex: 1; accent-color: var(--marke); height: 24px; cursor: pointer; }
 
@@ -54,4 +77,6 @@ svg.voll { fill: currentColor; stroke: none; }
   #suchfeld { flex: 1 0 100%; }
   #leiste { grid-template-columns: minmax(0, 1fr) auto; bottom: 12px; width: calc(100% - 24px); padding: 10px 14px; gap: 8px; }
   #fortschritt { grid-column: 1 / -1; }
+  #zufall, #knistern, #schlummern { display: none; }
+  #leiste { grid-template-columns: minmax(0, 1fr) auto auto; }
 }

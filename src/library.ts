@@ -4,14 +4,23 @@ export interface Track {
   artist: string;
   /** Länge in Sekunden */
   duration: number;
-  /** Bild-URL. Fehlt sie, wird ein Beispielcover gezeichnet. */
+  /** Bild-URLs. Fehlen sie, wird ein Beispielcover gezeichnet. */
   cover?: string;
+  coverSmall?: string;
+  coverLarge?: string;
+  uri?: string;
+  /** Songs vom selben Album teilen sich eine Platte. */
+  albumId?: string;
+  isAlbum?: boolean;
 }
 
 export interface Playlist {
   id: string;
   name: string;
   tracks: Track[];
+  contextUri?: string;
+  /** Lädt die Songs erst, wenn das Brett zu sehen ist. */
+  load?: (onMore: (tracks: Track[]) => void) => Promise<void>;
 }
 
 /** Kleiner Zufallsgenerator mit festem Startwert, damit Beispiele stabil bleiben. */

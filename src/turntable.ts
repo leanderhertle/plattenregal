@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { coverTexture, vinylTexture } from "./covers";
 import type { Track } from "./library";
 import { Sleeve } from "./shelf";
-import type { Theme } from "./theme";
 
 const { smoothstep, damp, clamp } = THREE.MathUtils;
 const PLATTER = new THREE.Vector3(-0.55, 0.62, 0.1);
@@ -26,10 +25,11 @@ class Act {
   time = 0;
   leaving = false;
 
-  constructor(readonly track: Track, readonly home: THREE.Object3D, scene: THREE.Object3D) {
+  constructor(readonly track: Track, readonly record: string, readonly home: THREE.Object3D, scene: THREE.Object3D) {
     this.sleeve.set(track);
     this.sleeve.showCover(true);
     this.label.map = coverTexture(track);
+    this.sleeve.cover.material.map = coverTexture(track, "large");
     const body = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.47, 0.035, 96), [
       new THREE.MeshStandardMaterial({ color: "#0c0c0e", roughness: 0.4 }),
       new THREE.MeshStandardMaterial({ map: vinyl, roughness: 0.32, metalness: 0.15 }),
@@ -51,29 +51,29 @@ class Act {
   }
 }
 
-export interface Landing {
-  /** Startpunkt im Regal, in Weltkoordinaten */
-  home: THREE.Object3D;
-}
-
 export class Turntable {
   readonly group = new THREE.Group();
   private platter = new THREE.Group();
   private arm = new THREE.Group();
   private led = new THREE.MeshStandardMaterial({ color: "#301008", emissive: "#ff5a2a", emissiveIntensity: 0 });
-  private deck = new THREE.MeshStandardMaterial({ roughness: 0.45 });
-  private metal = new THREE.MeshStandardMaterial({ metalness: 0.85, roughness: 0.28 });
+  private deck = new THREE.MeshPhysicalMaterial({ color: "#0e0d0d", roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12 });
+  private metal = new THREE.MeshStandardMaterial({ color: "#cfc9bd", metalness: 1, roughness: 0.24 });
   private acts: Act[] = [];
   private speed = 0;
   private spin = 0;
   private stand = new THREE.Object3D();
   private rest = armAngle(1.4) + 0.42;
+  /** Liegt die Nadel in der Rille? */
+  needleDown = false;
   /** Wird gerufen, sobald eine zurückgestellte Platte wieder im Regal ist. */
-  onReturned: (track: Track) => void = () => {};
+  onReturned: (record: string) => void = () => {};
 
   constructor(private scene: THREE.Scene, wood: THREE.Material) {
     const box = (w: number, h: number, d: number, x: number, y: number, z: number, m: THREE.Material) => {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      const geometry = new THREE.BoxGeometry(w, h, d);
+      const uv = geometry.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / 7 + x * 0.13, (uv.getY(i) * Math.max(h, i > 7 && i < 16 ? d : h)) / 7 + y * 0.31);
+      const mesh = new THREE.Mesh(geometry, m);
       mesh.position.set(x, y, z);
       mesh.castShadow = mesh.receiveShadow = true;
       this.group.add(mesh);
@@ -90,7 +90,7 @@ export class Turntable {
 
     // Sideboard
     box(10.4, 0.3, 5.6, 1.2, -0.15, -0.6, wood);
-    box(10.2, 6, 5.2, 1.2, -3.3, -0.7, wood);
+    box(10.2, 5.7, 5.2, 1.2, -3.15, -0.7, wood);
     for (const x of [-1.3, 3.7]) box(4.9, 2.6, 0.06, x, -1.75, 1.93, wood);
     for (const x of [-1.3, 3.7]) box(1.1, 0.09, 0.14, x, -0.85, 2.0, this.metal);
 
@@ -131,19 +131,14 @@ export class Turntable {
     this.group.add(this.stand);
   }
 
-  setTheme(t: Theme) {
-    this.deck.color.set(t.deck);
-    this.metal.color.set(t.metal);
-  }
-
   /** Legt eine neue Platte auf. Eine vorhandene geht vorher zurück ins Regal. */
-  put(track: Track, home: THREE.Object3D) {
+  put(track: Track, record: string, home: THREE.Object3D) {
     for (const a of this.acts) {
       if (a.leaving) continue;
       a.leaving = true;
       a.time = 0;
     }
-    const act = new Act(track, home, this.scene);
+    const act = new Act(track, record, home, this.scene);
     act.time = this.acts.length ? -0.9 : 0;
     this.acts.push(act);
   }
@@ -171,6 +166,7 @@ export class Turntable {
     const close = Math.abs(this.arm.rotation.y - yaw) < 0.03;
     const pitch = over && close && playing ? 0.045 : -0.09;
     this.arm.rotation.x = damp(this.arm.rotation.x, pitch, 6, dt);
+    this.needleDown = over && close && playing && this.arm.rotation.x > 0;
     const armMoving = Math.abs(this.arm.rotation.y - yaw) > 0.001 || Math.abs(this.arm.rotation.x - pitch) > 0.001;
 
     for (const a of [...this.acts]) {
@@ -179,10 +175,10 @@ export class Turntable {
       if (a.leaving && a.time > 1.25) {
         a.dispose();
         this.acts.splice(this.acts.indexOf(a), 1);
-        this.onReturned(a.track);
+        this.onReturned(a.record);
       }
     }
-    return wasMoving || armMoving || this.speed > 0;
+    return wasMoving || armMoving;
   }
 
   private place(a: Act) {

@@ -2,7 +2,15 @@
 
 Spotify als 3D-Raum: Jede Playlist ist ein Regalbrett, jeder Song eine Platte. Gedacht für den zweiten Bildschirm, neben der normalen Spotify-App.
 
-**Stand:** Prototyp mit erfundenen Beispielsongs. Es gibt noch keine Spotify-Verbindung und keinen Ton.
+**Stand:** Das Zimmer, die Spotify-Anmeldung und die Fernsteuerung sind gebaut. Ohne Anmeldung stehen Beispielplatten im Regal. Der Ton kommt immer aus der normalen Spotify-App, dafür braucht es Premium.
+
+## Mit Spotify verbinden
+
+1. Auf [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) eine App anlegen („Create app“).
+2. Als Redirect URI `http://127.0.0.1:8898/callback` eintragen und „Web API“ auswählen.
+3. In Plattenregal oben auf „Mit Spotify verbinden“ klicken und die Client ID einfügen. Das Client Secret wird nicht gebraucht.
+
+Gespeichert wird nur ein Anmelde-Token, und zwar in der Windows-Anmeldeinformationsverwaltung.
 
 ## Bedienung
 
@@ -11,13 +19,16 @@ Spotify als 3D-Raum: Jede Playlist ist ein Regalbrett, jeder Song eine Platte. G
 | Maus über eine Reihe | durch die Platten gleiten |
 | Mausrad, ← → | eine Platte weiter |
 | ↑ ↓ | Reihe wechseln |
+| Bild ↑ ↓ | zum nächsten Regal |
 | Klick, Enter | Platte auflegen |
-| Leertaste | Pause |
+| Klick auf den Plattenspieler, Leertaste | Pause |
+| Mausrad über dem Verstärker | Lautstärke |
+| R | blind eine Platte greifen |
 | `/` oder Strg+F | Suche |
-| Esc | Suche leeren, zurück zum Regal |
+| Esc | Suche leeren, Ansicht zurück |
 | F11 | Vollbild |
 
-Läuft Musik und du machst 45 Sekunden nichts, fährt die Kamera von selbst zum Plattenspieler.
+Läuft Musik und du machst 45 Sekunden nichts, fährt die Kamera von selbst zum Plattenspieler, und die Knöpfe blenden sich aus.
 
 ## Starten
 
@@ -34,11 +45,15 @@ Ohne Rust auf dem eigenen Rechner: Auf GitHub unter **Actions → Windows-App ba
 | Datei | Aufgabe |
 | --- | --- |
 | `src/player.ts` | Schnittstelle zur Musikquelle, dazu ein Demo-Player |
-| `src/library.ts` | Playlists, Beispieldaten, Suche |
-| `src/stage.ts` | Raum, Kamera, Licht |
+| `src/spotify.ts` | Spotify: Playlists, Suche, Fernsteuerung |
+| `src/stage.ts` | Kamera, Regale, Zusammenspiel |
+| `src/room.ts`, `src/props.ts` | Zimmer, Licht, Teppiche, Gitarre, Verstärker, Neon |
 | `src/shelf.ts` | Regalbrett und das Gleiten |
 | `src/turntable.ts` | Plattenspieler, Tonarm, Flug der Platte |
-| `src/theme.ts` | Stile „Holz“ und „Modern“ |
-| `src-tauri/` | Windows-App in Rust, merkt sich Fenster und Bildschirm |
+| `src/effects.ts` | Kantenschatten, Schein, Kamera-Look, Qualitätsstufen |
+| `src/sound.ts` | Knistern und Nadel |
+| `src-tauri/src/spotify.rs` | Anmeldung in Rust |
 
-Der Raum reagiert nur auf Meldungen des Players. Eine Spotify-Anbindung ersetzt `DemoPlayer`. Songs, die in der normalen Spotify-App gestartet werden, legt der Plattenspieler dann genauso auf.
+Der Raum reagiert nur auf Meldungen des Players. Songs, die in der normalen Spotify-App starten, legt der Plattenspieler deshalb genauso auf.
+
+Möbel und Foto-Texturen in `public/assets` stammen von [Poly Haven](https://polyhaven.com) (CC0). Teppiche, Gitarre, Verstärker und Neonschrift sind selbst gebaut.

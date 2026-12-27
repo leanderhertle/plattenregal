@@ -1,0 +1,223 @@
+import * as THREE from "three";
+import { photoMaterial, prop } from "./assets";
+import { coverTexture } from "./covers";
+import type { Track } from "./library";
+import { amplifier, blinds, flames, guitar, neon, rug, RUGS } from "./props";
+
+export const FLOOR = -1.7;
+export const CEILING = 27;
+export const BACK = -2.6;
+const RIGHT = 40;
+const FRONT = 62;
+
+/** Wände, Boden, Möbel und Licht. Alles, was nicht zum Regal oder Plattenspieler gehört. */
+export class Room {
+  readonly group = new THREE.Group();
+  /** Steht oben auf dem ersten Regal und fährt mit hoch, wenn das Suchbrett dazukommt. */
+  readonly onShelf = new THREE.Group();
+  /** Rückt nach links, je mehr Regale es gibt. */
+  private leftSide = new THREE.Group();
+  private neonSign = neon();
+  private neonLight = new THREE.PointLight("#ff2a18", 80, 34, 1.8);
+  private candle = new THREE.PointLight("#ff9340", 60, 22, 1.8);
+  private key = new THREE.SpotLight("#ffc68a", 2600, 70, 0.62, 1);
+  private fill = new THREE.SpotLight("#ffb878", 2400, 60, 0.72, 1);
+  private moon = new THREE.SpotLight("#7f9dff", 900, 90, 0.36, 0.4);
+  private posters: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[] = [];
+  private flames = flames();
+  private dust: THREE.Points;
+  private dim = 1;
+  /** 1 = an, 0 = Schlummerlicht */
+  dimTarget = 1;
+
+  constructor() {
+    const plane = (w: number, h: number, m: THREE.Material) => {
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+      mesh.receiveShadow = true;
+      return mesh;
+    };
+    const height = CEILING - FLOOR;
+    // Die Fototextur zeigt etwa zwei Meter Mauer
+    const long = 260;
+    const brick = photoMaterial("brick", [long / 11.5, height / 11.5], { color: "#b39f97", normalScale: new THREE.Vector2(1.5, 1.5) });
+    const back = plane(long, height, brick);
+    back.position.set(RIGHT - long / 2, FLOOR + height / 2, BACK);
+    const plaster = new THREE.MeshStandardMaterial({ color: "#2a1f1c", roughness: 0.95 });
+    const right = plane(FRONT, height, plaster);
+    right.rotation.y = -Math.PI / 2;
+    right.position.set(RIGHT, FLOOR + height / 2, BACK + FRONT / 2);
+    const left = plane(FRONT, height, plaster);
+    left.rotation.y = Math.PI / 2;
+    left.position.set(-9, FLOOR + height / 2, BACK + FRONT / 2);
+    const floor = plane(long, FRONT, photoMaterial("floor", [long / 20, FRONT / 20], { color: "#94755f", roughness: 0.7 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(RIGHT - long / 2, FLOOR, BACK + FRONT / 2);
+    const ceiling = plane(long, FRONT, new THREE.MeshStandardMaterial({ color: "#17110f", roughness: 1 }));
+    ceiling.rotation.x = Math.PI / 2;
+    ceiling.position.set(RIGHT - long / 2, CEILING, BACK + FRONT / 2);
+    const skirting = new THREE.Mesh(new THREE.BoxGeometry(long, 1, 0.25), new THREE.MeshStandardMaterial({ color: "#1d1310", roughness: 0.6 }));
+    skirting.position.set(RIGHT - long / 2, FLOOR + 0.5, BACK + 0.12);
+    this.leftSide.add(left);
+    this.group.add(back, right, floor, ceiling, skirting, this.leftSide, this.onShelf);
+
+    const big = rug(27, 18, RUGS.rot, "gross");
+    big.position.set(12, FLOOR, 13.2);
+    big.rotation.y = 0.05;
+    const small = rug(14, 7.4, RUGS.blau, "klein");
+    small.position.set(28.5, FLOOR + 0.03, 6.8);
+    small.rotation.y = -0.28;
+    this.group.add(big, small);
+
+    const strat = guitar();
+    strat.position.set(21.3, FLOOR, 3.6);
+    strat.rotation.y = -0.22;
+    const amp = amplifier();
+    amp.position.set(25.6, FLOOR, 0.1);
+    amp.rotation.y = -0.06;
+    this.group.add(strat, amp);
+
+    this.neonSign.group.position.set(13.2, 10.9, BACK + 0.45);
+    this.group.add(this.neonSign.group);
+
+    // Gerahmte Cover aus der eigenen Bibliothek
+    const frame = new THREE.MeshStandardMaterial({ color: "#0f0c0b", roughness: 0.4 });
+    for (const [x, y, size] of [[22.6, 13.9, 4.4], [27.9, 14.7, 5.6], [22.9, 19.3, 3.6]]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(size + 0.5, size + 0.5, 0.22), frame);
+      f.position.set(x, y, BACK + 0.13);
+      f.rotation.z = (x % 1) * 0.02 - 0.008;
+      f.castShadow = true;
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshPhysicalMaterial({ roughness: 0.55, clearcoat: 0.8, clearcoatRoughness: 0.06, color: "#777" }));
+      p.position.z = 0.115;
+      f.add(p);
+      this.posters.push(p);
+      this.group.add(f);
+    }
+
+    // ---- Licht ----
+    this.key.position.set(-3, 25.5, 19);
+    this.key.target.position.set(1, 6, 0);
+    this.fill.position.set(20.5, 24.5, 14);
+    this.fill.target.position.set(19, 0, 4);
+    for (const l of [this.key, this.fill]) {
+      l.castShadow = true;
+      l.shadow.mapSize.set(2048, 2048);
+      l.shadow.bias = -0.0003;
+      l.shadow.normalBias = 0.04;
+      l.shadow.radius = 6;
+      l.shadow.camera.near = 4;
+      l.shadow.camera.far = 60;
+    }
+    this.moon.position.set(6, 21, 56);
+    this.moon.target.position.set(32, 11, BACK);
+    this.moon.map = blinds();
+    this.moon.castShadow = true;
+    this.moon.shadow.mapSize.set(1024, 1024);
+    this.moon.shadow.camera.near = 10;
+    this.neonLight.position.set(13.2, 12.4, BACK + 2.2);
+    this.candle.position.set(34.5, 15.5, 1.6);
+    this.group.add(this.key, this.key.target, this.fill, this.fill.target, this.moon, this.moon.target, this.neonLight, this.candle);
+
+    // Staub im Lichtkegel
+    const n = 420;
+    const at = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) at.set([-8 + Math.random() * 40, Math.random() * 24, 2 + Math.random() * 26], i * 3);
+    const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(at, 3));
+    const dot = document.createElement("canvas");
+    dot.width = dot.height = 32;
+    const g = dot.getContext("2d")!;
+    const s = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    s.addColorStop(0, "#fff");
+    s.addColorStop(1, "transparent");
+    g.fillStyle = s;
+    g.fillRect(0, 0, 32, 32);
+    this.dust = new THREE.Points(geo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dot), color: "#ffcf96", size: 0.075, transparent: true, opacity: 0.34, depthWrite: false, blending: THREE.AdditiveBlending }));
+    this.group.add(this.dust);
+  }
+
+  /** Lädt die gescannten Möbel nach. Das Zimmer steht schon vorher. */
+  async furnish(onLoaded: () => void) {
+    const put = async (name: string, parent: THREE.Object3D, x: number, y: number, z: number, turn = 0, scale = 1) => {
+      try {
+        const p = await prop(name, scale);
+        p.position.set(x, y, z);
+        p.rotation.y = turn;
+        parent.add(p);
+        onLoaded();
+        return p;
+      } catch (e) {
+        console.warn(`${name} fehlt`, e); // Das Zimmer bleibt auch ohne dieses Stück benutzbar.
+      }
+    };
+    const room = this.group, table = FLOOR + 0.09;
+    await Promise.all([
+      put("sofa_02", room, 14, FLOOR + 0.05, 24, Math.PI),
+      put("CoffeeTable_01", room, 13, table, 13.4, 0.05),
+      put("wine_bottles_01", room, 17.4, table + 5.1, 12.4, 0.5, 0.95),
+      put("portable_cassette_player", room, 9.4, table + 5.1, 15, 0.6, 1),
+      put("ClassicConsole_01", room, 34, FLOOR, 1, 0),
+      put("brass_candleholders", room, 34, FLOOR + 9.35, 0.8, 0, 0.8).then((c) => c?.add(...this.flames)),
+      put("vintage_suitcase", room, 34.2, FLOOR, 1.4, 0.12, 0.62),
+      put("Ottoman_01", room, 31, FLOOR + 0.1, 13.5, -0.5),
+      put("vintage_telephone_wall_clock", room, 34, 14.4, BACK + 1.0, 0, 1),
+      put("hanging_industrial_lamp", room, 20.5, CEILING - 8.6, 7, 0.4),
+      put("boombox", this.onShelf, -2.6, 0, 0.2, 0.12),
+      put("marble_bust_01", this.onShelf, 4.3, 0, 0, -0.3),
+      put("round_spectacles", this.onShelf, 4.0, 3.02, 1.05, -0.3, 1.02),
+      put("wooden_crate_01", this.leftSide, -4.4, FLOOR, 1.4, 0.1),
+      put("Television_01", this.leftSide, -4.4, FLOOR + 3.44, 1.2, 0.14),
+    ]);
+  }
+
+  setPosters(tracks: Track[]) {
+    const seen = new Set<string>();
+    const pick = tracks.filter((t) => !seen.has(t.albumId ?? t.id) && seen.add(t.albumId ?? t.id));
+    this.posters.forEach((p, i) => {
+      const t = pick[Math.floor((i * pick.length) / this.posters.length)];
+      if (!t) return;
+      p.material.map = coverTexture(t, "large", true);
+      p.material.needsUpdate = true;
+    });
+  }
+
+  /** x-Position des letzten Regals */
+  setLeft(x: number) {
+    this.leftSide.children[0].position.x = x - 20;
+    for (const c of this.leftSide.children.slice(1)) c.position.x = x - 12.6;
+    this.leftEdge = x;
+  }
+  private leftEdge = 0;
+  /** Nachgeladene Möbel auf der linken Seite an ihren Platz rücken */
+  settle() {
+    this.setLeft(this.leftEdge);
+  }
+
+  followKey(x: number, y: number) {
+    this.key.position.x = x - 3;
+    this.key.target.position.set(x + 1, y, 0);
+  }
+
+  update(dt: number, time: number) {
+    this.dim = THREE.MathUtils.damp(this.dim, this.dimTarget, 1.2, dt);
+    const d = 0.12 + 0.88 * this.dim;
+    // Neon: ruhig, mit seltenen Aussetzern
+    const drop = Math.sin(time * 0.37) > 0.985 ? (Math.sin(time * 61) > 0 ? 0.35 : 1) : 1;
+    const hum = drop * (0.97 + 0.03 * Math.sin(time * 47));
+    this.neonSign.glass.emissiveIntensity = 3.2 * hum;
+    this.neonSign.bolt.emissiveIntensity = 2.8 * (0.98 + 0.02 * Math.sin(time * 31));
+    this.neonLight.intensity = 80 * hum * (0.4 + 0.6 * d);
+    this.candle.intensity = 60 * (0.82 + 0.12 * Math.sin(time * 9.1) * Math.sin(time * 5.3) + 0.06 * Math.sin(time * 23));
+    this.key.intensity = 2600 * d;
+    this.fill.intensity = 2400 * d;
+    this.flames.forEach((f, i) => {
+      const w = Math.sin(time * 7.3 + i * 2.1) * Math.sin(time * 3.1 + i);
+      f.scale.y = 0.056 * (1 + 0.14 * w);
+      f.material.rotation = 0.05 * Math.sin(time * 2.3 + i * 1.7);
+    });
+    const p = this.dust.geometry.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      p.setY(i, (p.getY(i) + 24 - dt * (0.05 + (i % 7) * 0.02)) % 24);
+      p.setX(i, p.getX(i) + Math.sin(time * 0.3 + i) * dt * 0.12);
+    }
+    p.needsUpdate = true;
+  }
+}

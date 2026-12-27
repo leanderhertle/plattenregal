@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Plattenregal</title>
-    <meta name="claude:search" content="Ein 3D-Plattenregal mit Plattenspieler. Jede Reihe ist eine Playlist, jede Platte ein Song. Man gleitet mit der Maus durch die Reihe, zieht eine Platte heraus und sieht ihr beim Drehen zu. Musikplayer, Vinyl, Schallplatten, Prototyp mit Beispielcovern und ohne Ton." />
+    <meta name="claude:search" content="Ein dunkles Rockerzimmer in 3D mit Plattenregal, Plattenspieler, Gitarre und Neonschrift. Jede Reihe ist eine Playlist, jede Platte ein Song. Man gleitet mit der Maus durch die Reihe, zieht eine Platte heraus und sieht ihr beim Drehen zu. Musikplayer, Vinyl, Schallplatten, Prototyp mit Beispielcovern." />
   </head>
   <body>
     <canvas id="raum" tabindex="0" aria-label="Plattenregal. Pfeiltasten: Platte und Reihe wählen, Enter: auflegen"></canvas>
@@ -17,14 +17,39 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>
         <input id="suche" type="search" placeholder="Song oder Künstler suchen" autocomplete="off" spellcheck="false" />
       </label>
-      <button id="ansicht" type="button">Zum Plattenspieler</button>
-      <button id="stil" type="button">Stil: Holz</button>
+      <button id="ansicht" type="button">Zum Regal</button>
+      <button id="zufall" type="button" title="Taste R">Überrasch mich</button>
+      <button id="knistern" type="button" aria-pressed="true">Knistern</button>
+      <button id="schlummern" type="button" aria-pressed="false">Schlummern</button>
+      <button id="spotify" type="button">Mit Spotify verbinden</button>
     </header>
 
-    <p id="hinweis">Fahr mit der Maus durch eine Reihe und klick eine Platte an.</p>
+    <p id="meldung" role="status" hidden></p>
+
+    <dialog id="verbinden" aria-labelledby="verbindentitel">
+      <h2 id="verbindentitel">Mit Spotify verbinden</h2>
+      <p id="nurapp">Das geht nur in der Windows-App. Hier im Browser siehst du Beispielplatten.</p>
+      <form id="verbindenform">
+        <div id="schritte">
+          <ol>
+            <li>Öffne <b>developer.spotify.com/dashboard</b> und klick auf „Create app“.</li>
+            <li>Trag als Redirect URI ein: <code>http://127.0.0.1:8898/callback</code></li>
+            <li>Wähl „Web API“ aus und speichere.</li>
+            <li>Kopier die Client ID hierher. Das Client Secret brauchst du nicht.</li>
+          </ol>
+          <label for="clientid">Client ID</label>
+          <input id="clientid" autocomplete="off" spellcheck="false" maxlength="40" />
+          <p id="verbindenstatus" role="status"></p>
+          <button id="anmelden" type="submit">Anmelden</button>
+          <button id="abmelden" type="button" hidden>Abmelden</button>
+        </div>
+        <button id="schliessen" type="button">Schließen</button>
+      </form>
+    </dialog>
 
     <footer id="leiste" hidden>
       <div id="titel"><b></b><span></span></div>
+      <button id="herz" type="button" aria-label="Zu Lieblingssongs" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.3 4.3 0 0 1 8-2.2A4.3 4.3 0 0 1 20 9c0 6-8 11-8 11z" /></svg></button>
       <div id="tasten">
         <button id="shuffle" type="button" aria-label="Zufällige Reihenfolge" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3" /></svg></button>
         <button id="zurueck" type="button" aria-label="Vorheriger Song"><svg viewBox="0 0 24 24" class="voll"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
@@ -35,6 +60,8 @@
         <span id="zeit">0:00</span>
         <input id="position" type="range" min="0" max="1000" value="0" aria-label="Position im Song" />
         <span id="dauer">0:00</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6" /></svg>
+        <input id="volumen" type="range" min="0" max="100" value="60" aria-label="Lautstärke" />
       </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>
