@@ -5,6 +5,7 @@ import { DemoPlayer, type Player, type PlayerState } from "./player";
 import { Crackle } from "./sound";
 import { loadLibrary, searchSpotify, SpotifyApi, SpotifyPlayer } from "./spotify";
 import { watchUpdates } from "./update";
+import type { Quality } from "./effects";
 import { SEARCH, Stage, type Hit, type View } from "./stage";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -66,6 +67,7 @@ async function start() {
   };
   $("ansicht").onclick = () => setView(NEXT[stage.view]);
   setView("zimmer");
+  let autoTurntable = true;
   let lastInput = performance.now();
   const awake = () => {
     lastInput = performance.now();
@@ -247,16 +249,6 @@ async function start() {
     needle = down;
     updateCrackle();
   };
-  const showCrackle = () => $("knistern").setAttribute("aria-pressed", String(crackle.enabled));
-  crackle.enabled = store.get("knistern") !== "aus";
-  showCrackle();
-  $("knistern").onclick = () => {
-    crackle.enabled = !crackle.enabled;
-    store.set("knistern", crackle.enabled ? "an" : "aus");
-    showCrackle();
-    updateCrackle();
-  };
-
   const show = (s: PlayerState) => {
     stage.playing = s.playing;
     stage.volume = s.volume;
@@ -317,7 +309,7 @@ async function start() {
     const p = new SpotifyPlayer(next, () => invoke("spotify_open_app"), notice);
     p.library = shelves;
     use(p, shelves);
-    $("spotify").textContent = "Spotify verbunden";
+    $("spotify").hidden = true; // steht jetzt in den Einstellungen
     // An der Wand hängt, was du wirklich magst.
     const wall = async (id: string) => {
       const found: Track[] = [];
@@ -377,7 +369,71 @@ async function start() {
     connected(savedId).catch((e) => notice(e.message === "abgemeldet" ? "Spotify hat dich abgemeldet. Klick oben auf „Mit Spotify verbinden“." : e.message));
   }
 
-  if (inApp) watchUpdates(invoke);
+  // ---- Einstellungen ----
+  const settings = $<HTMLDialogElement>("einstellfenster");
+  const toggle = (id: string, initial: boolean, apply: (on: boolean) => void) => {
+    const box = $<HTMLInputElement>(id);
+    const saved = store.get(id);
+    box.checked = saved ? saved !== "aus" : initial;
+    apply(box.checked);
+    box.addEventListener("change", () => {
+      store.set(id, box.checked ? "an" : "aus");
+      apply(box.checked);
+    });
+  };
+  toggle("knistern", true, (on) => {
+    crackle.enabled = on;
+    $("knisternlautzeile").hidden = !on;
+    updateCrackle();
+  });
+  toggle("fahrt", true, (on) => (autoTurntable = on));
+
+  const loud = $<HTMLInputElement>("knisternlaut");
+  loud.value = store.get("knisternlaut") ?? "100";
+  const applyLoud = () => {
+    crackle.loudness = +loud.value / 100;
+    updateCrackle();
+  };
+  applyLoud();
+  loud.addEventListener("input", () => (store.set("knisternlaut", loud.value), applyLoud()));
+
+  const quality = $<HTMLSelectElement>("qualitaet");
+  quality.value = store.get("qualitaet") ?? "auto";
+  if (!quality.value) quality.value = "auto";
+  const applyQuality = () => {
+    stage.autoQuality = quality.value === "auto";
+    stage.setQuality(stage.autoQuality ? "hoch" : (quality.value as Quality));
+  };
+  if (quality.value !== "auto") applyQuality();
+  quality.addEventListener("change", () => (store.set("qualitaet", quality.value), applyQuality()));
+
+  $("updatebereich").hidden = !inApp;
+  if (inApp) {
+    const updates = watchUpdates(invoke);
+    toggle("updateauto", true, updates.auto);
+    void import("@tauri-apps/api/app").then(async (m) => ($("version").textContent = `Version ${await m.getVersion()}`)).catch(() => {});
+    const button = $<HTMLButtonElement>("updatesuchen");
+    button.onclick = async () => {
+      button.disabled = true;
+      $("suchstatus").textContent = "Suche läuft …";
+      const result = await updates.check();
+      button.disabled = false;
+      $("suchstatus").textContent = { neu: "", aktuell: "Du hast die neueste Version.", fehler: "GitHub ist gerade nicht erreichbar. Versuch es später noch einmal." }[result];
+      if (result !== "neu" || !settings.open) return;
+      settings.close();
+      updates.open();
+    };
+  }
+  $("einstellungen").onclick = () => {
+    $("suchstatus").textContent = "";
+    $("spotifystand").textContent = api ? "Spotify ist verbunden" : "Spotify ist nicht verbunden";
+    $("spotifyknopf").textContent = api ? "Verwalten" : "Verbinden";
+    settings.showModal();
+  };
+  $("spotifyknopf").onclick = () => {
+    settings.close();
+    $("spotify").click();
+  };
 
   // ---- Schild an der Platte ----
   let shown = "";
@@ -412,7 +468,7 @@ async function start() {
   const frame = (now: number) => {
     requestAnimationFrame(frame);
     const idle = now - lastInput;
-    if (stage.view === "regal" && player.state.playing && !search.value && idle > IDLE_MS) setView("spieler");
+    if (autoTurntable && stage.view === "regal" && player.state.playing && !search.value && idle > IDLE_MS) setView("spieler");
     if (idle > 6000 && stage.view !== "regal" && !document.querySelector("dialog[open]")) document.body.classList.add("ruhig");
     // Nur Plattendrehen und Kerzenflackern: 30 Bilder. Ohne Musik und ohne Eingabe: 8 Bilder.
     const pause = lively ? 0 : player.state.playing || idle < REST_MS ? 30 : 120;

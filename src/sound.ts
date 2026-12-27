@@ -4,6 +4,8 @@ export class Crackle {
   private loop: GainNode | null = null;
   private wanted = false;
   enabled = true;
+  /** 1 ist normal */
+  loudness = 1;
 
   private open() {
     if (this.ctx) return this.ctx;
@@ -41,7 +43,7 @@ export class Crackle {
     const thump = ctx.createOscillator(), g = ctx.createGain();
     thump.frequency.setValueAtTime(95, t);
     thump.frequency.exponentialRampToValueAtTime(38, t + 0.12);
-    g.gain.setValueAtTime(0.22, t);
+    g.gain.setValueAtTime(0.22 * this.loudness, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
     thump.connect(g).connect(ctx.destination);
     thump.start(t);
@@ -53,7 +55,7 @@ export class Crackle {
     if (!this.ctx && !this.wanted) return;
     const ctx = this.open();
     if (this.wanted) void ctx.resume();
-    this.loop!.gain.setTargetAtTime(this.wanted ? 0.05 + volume * 0.1 : 0, ctx.currentTime, 0.25);
+    this.loop!.gain.setTargetAtTime(this.wanted ? (0.05 + volume * 0.1) * this.loudness : 0, ctx.currentTime, 0.25);
     if (!this.wanted) setTimeout(() => !this.wanted && void ctx.suspend(), 1500);
   }
 }

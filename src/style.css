@@ -18,7 +18,7 @@ body.da #raum { opacity: 1; }
 button, input { font: inherit; color: inherit; }
 button { border: 1px solid #ffffff1f; background: var(--papier); min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; font-weight: 550; }
 button:hover { background: #3a2a21; }
-:is(button, input):focus-visible { outline: 3px solid var(--marke); outline-offset: 2px; }
+:is(button, input, select):focus-visible { outline: 3px solid var(--marke); outline-offset: 2px; }
 
 header { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; gap: 10px; pointer-events: none; }
 header > * { pointer-events: auto; }
@@ -67,6 +67,17 @@ dialog li { margin-bottom: 8px; }
 dialog code { background: #000; padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; user-select: all; }
 dialog label { display: block; font-weight: 600; margin-bottom: 6px; }
 dialog input { width: 100%; height: 44px; padding: 0 12px; background: #000; border: 1px solid #ffffff40; border-radius: 6px; }
+dialog select { height: 44px; padding: 0 12px; font: inherit; color: inherit; background: #000; border: 1px solid #ffffff40; border-radius: 6px; }
+dialog input[type="checkbox"] { flex: none; width: 24px; height: 24px; padding: 0; accent-color: var(--marke); }
+dialog input[type="range"] { width: 170px; padding: 0; background: none; border: 0; accent-color: var(--marke); }
+dialog section { padding: 8px 0; border-top: 1px solid #ffffff1f; }
+dialog .zeile { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 56px; margin: 0; font-weight: 550; }
+dialog label.zeile { cursor: pointer; }
+dialog .zeile > :is(button, select, input) { flex: none; }
+dialog small { display: block; font-size: 14px; font-weight: 400; color: var(--leise); }
+#suchstatus { margin: 0; }
+#suchstatus:not(:empty) { padding-bottom: 10px; }
+#einstellfenster form { margin-top: 12px; }
 dialog form[method="dialog"] { display: flex; flex-wrap: wrap; gap: 10px; }
 #anmelden, #updatestart { background: var(--marke); color: #1a0905; }
 #anmelden:disabled, #updatestart:disabled { opacity: .5; }
@@ -78,6 +89,6 @@ dialog form[method="dialog"] { display: flex; flex-wrap: wrap; gap: 10px; }
   #suchfeld { flex: 1 0 100%; }
   #leiste { grid-template-columns: minmax(0, 1fr) auto; bottom: 12px; width: calc(100% - 24px); padding: 10px 14px; gap: 8px; }
   #fortschritt { grid-column: 1 / -1; }
-  #zufall, #knistern, #schlummern { display: none; }
+  #zufall, #schlummern { display: none; }
   #leiste { grid-template-columns: minmax(0, 1fr) auto auto; }
 }

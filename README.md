@@ -38,9 +38,13 @@ npm run dev          # nur die Oberfläche, http://localhost:1420
 npm run tauri dev    # als App (braucht Rust und unter Windows die C++ Build Tools)
 ```
 
+## Einstellungen
+
+Über den Knopf „Einstellungen“ oben rechts: Knistern an, aus und wie laut, Bildqualität, die Kamerafahrt zum Plattenspieler, Updates und die Verbindung zu Spotify.
+
 ## Installieren und Updates
 
-Den Installer gibt es unter [Releases](https://github.com/leanderhertle/plattenregal/releases/latest). Danach braucht man ihn nicht mehr: Die App schaut beim Start und alle vier Stunden nach, ob es eine neue Version gibt, und zeigt dann oben den Knopf „Update auf …“.
+Den Installer gibt es unter [Releases](https://github.com/leanderhertle/plattenregal/releases/latest). Danach braucht man ihn nicht mehr: Die App schaut beim Start und alle vier Stunden nach (in den Einstellungen abschaltbar), ob es eine neue Version gibt, und zeigt dann oben den Knopf „Update auf …“.
 
 Neue Version herausbringen:
 

@@ -19,10 +19,10 @@
       </label>
       <button id="ansicht" type="button">Zum Regal</button>
       <button id="zufall" type="button" title="Taste R">Überrasch mich</button>
-      <button id="knistern" type="button" aria-pressed="true">Knistern</button>
       <button id="schlummern" type="button" aria-pressed="false">Schlummern</button>
       <button id="spotify" type="button">Mit Spotify verbinden</button>
       <button id="update" type="button" hidden>Update installieren</button>
+      <button id="einstellungen" type="button">Einstellungen</button>
     </header>
 
     <p id="meldung" role="status" hidden></p>
@@ -46,6 +46,32 @@
         </div>
         <button id="schliessen" type="button">Schließen</button>
       </form>
+    </dialog>
+
+    <dialog id="einstellfenster" aria-labelledby="einstelltitel">
+      <h2 id="einstelltitel">Einstellungen</h2>
+      <section>
+        <label class="zeile"><span>Knistern<small>Leises Plattengeräusch über der Musik</small></span><input id="knistern" type="checkbox" /></label>
+        <label class="zeile" id="knisternlautzeile"><span>Lautstärke vom Knistern</span><input id="knisternlaut" type="range" min="10" max="200" step="5" /></label>
+        <label class="zeile"><span>Bildqualität<small>Automatisch schaltet runter, wenn es ruckelt</small></span>
+          <select id="qualitaet">
+            <option value="auto">Automatisch</option>
+            <option value="hoch">Hoch</option>
+            <option value="mittel">Mittel</option>
+            <option value="sparsam">Sparsam</option>
+          </select>
+        </label>
+        <label class="zeile"><span>Von selbst zum Plattenspieler<small>Nach 45 Sekunden ohne Eingabe, wenn Musik läuft</small></span><input id="fahrt" type="checkbox" /></label>
+      </section>
+      <section id="updatebereich">
+        <label class="zeile"><span>Automatisch nach Updates suchen</span><input id="updateauto" type="checkbox" /></label>
+        <div class="zeile"><span id="version"></span><button id="updatesuchen" type="button">Nach Updates suchen</button></div>
+        <p id="suchstatus" role="status"></p>
+      </section>
+      <section>
+        <div class="zeile"><span id="spotifystand"></span><button id="spotifyknopf" type="button">Verwalten</button></div>
+      </section>
+      <form method="dialog"><button>Fertig</button></form>
     </dialog>
 
     <dialog id="updatefenster" aria-labelledby="updatetitel">

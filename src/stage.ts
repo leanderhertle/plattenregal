@@ -43,6 +43,8 @@ export class Stage {
   private record: string | null = null;
   private slow = 0;
   private quality: Quality = "hoch";
+  /** Darf die App die Bildqualität selbst senken? */
+  autoQuality = true;
   private shadowAge = 0;
   view: View = "zimmer";
   activeId = "";
@@ -379,7 +381,7 @@ export class Stage {
   /** Läuft es zu zäh, schaltet das Zimmer selbst eine Stufe herunter. */
   watchSpeed(ms: number) {
     this.slow = clamp(this.slow + (ms > 30 ? 1 : -1.5), 0, 90);
-    if (this.slow < 90 || this.quality === "sparsam") return;
+    if (!this.autoQuality || this.slow < 90 || this.quality === "sparsam") return;
     this.slow = 0;
     this.setQuality(this.quality === "hoch" ? "mittel" : "sparsam");
     this.onQuality(this.quality);

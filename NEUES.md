@@ -1,1 +1,1 @@
-Rockerzimmer mit echtem Licht, Spotify-Anbindung und Updates direkt in der App.
+Einstellungen: Knistern ausschalten oder leiser stellen, Bildqualität wählen, Kamerafahrt abschalten und selbst nach Updates suchen.
