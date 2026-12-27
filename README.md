@@ -44,8 +44,8 @@ Den Installer gibt es unter [Releases](https://github.com/leanderhertle/plattenr
 
 Neue Version herausbringen:
 
-1. Version in `package.json`, `src-tauri/Cargo.toml` und `src-tauri/tauri.conf.json` erhöhen und auf `main` pushen.
-2. `git tag -a v0.4.1 -m "Was ist neu"` und `git push origin v0.4.1`. Der Text steht später im Update-Fenster.
+1. Version in `package.json`, `src-tauri/Cargo.toml` und `src-tauri/tauri.conf.json` erhöhen, in `NEUES.md` schreiben, was neu ist, und auf `main` pushen.
+2. Auf GitHub [Actions → Release](https://github.com/leanderhertle/plattenregal/actions/workflows/release.yml) öffnen und „Run workflow“ klicken.
 
 GitHub baut die App dann und legt den Release an. Dafür muss im Repo das Secret `TAURI_SIGNING_PRIVATE_KEY` gesetzt sein. Die App nimmt nur Updates an, die mit diesem Schlüssel signiert sind.
 
