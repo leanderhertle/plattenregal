@@ -1,10 +1,11 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { METER, photoMaterial, roundBox } from "./assets";
 import { seeded } from "./library";
 
 const FONT = '"Archivo Variable", "Arial Narrow", sans-serif';
 
-function paint(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, color = true) {
+export function paint(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, color = true) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -15,16 +16,37 @@ function paint(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void
   return t;
 }
 
-const shadow = <T extends THREE.Object3D>(o: T) => {
+export const shadow = <T extends THREE.Object3D>(o: T) => {
   o.traverse((m) => (m.castShadow = m.receiveShadow = true));
   return o;
 };
 
-function part(parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0) {
+export function part(parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: THREE.Material, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(geometry, material);
   m.position.set(x, y, z);
   parent.add(m);
   return m;
+}
+
+/** Fasst Teile aus demselben Material zusammen, damit die Grafikkarte viel weniger Einzelteile zeichnet. */
+export function merge(root: THREE.Object3D) {
+  root.updateMatrixWorld(true);
+  const back = root.matrixWorld.clone().invert();
+  const by = new Map<THREE.Material, THREE.Mesh[]>();
+  root.traverse((o) => {
+    if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && !Array.isArray(o.material)) by.set(o.material, [...(by.get(o.material) ?? []), o]);
+  });
+  for (const [material, meshes] of by) {
+    if (meshes.length < 2) continue;
+    const geometry = mergeGeometries(meshes.map((m) => {
+      const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      for (const name of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(name)) g.deleteAttribute(name);
+      return g.applyMatrix4(m.matrixWorld).applyMatrix4(back);
+    }));
+    for (const m of meshes) m.removeFromParent();
+    const all = part(root, geometry, material);
+    all.castShadow = all.receiveShadow = true;
+  }
 }
 
 // ---- Orientteppich ----
@@ -213,100 +235,6 @@ export function rug(width: number, depth: number, c: Rug, seed: string) {
   return group;
 }
 
-// ---- E-Gitarre auf Ständer ----
-
-export function guitar() {
-  const g = new THREE.Group();
-  const s = new THREE.Shape();
-  // Korpus mit einem Ausschnitt, Maße in Metern
-  s.moveTo(-0.028, 0.2);
-  s.bezierCurveTo(-0.075, 0.24, -0.15, 0.2, -0.14, 0.12);
-  s.bezierCurveTo(-0.134, 0.06, -0.105, 0.05, -0.112, 0.0);
-  s.bezierCurveTo(-0.122, -0.05, -0.17, -0.07, -0.168, -0.14);
-  s.bezierCurveTo(-0.164, -0.235, -0.07, -0.245, 0, -0.243);
-  s.bezierCurveTo(0.07, -0.245, 0.164, -0.235, 0.168, -0.14);
-  s.bezierCurveTo(0.17, -0.07, 0.122, -0.05, 0.112, 0.0);
-  s.bezierCurveTo(0.106, 0.05, 0.138, 0.075, 0.146, 0.13);
-  s.bezierCurveTo(0.15, 0.185, 0.1, 0.17, 0.085, 0.13);
-  s.bezierCurveTo(0.07, 0.095, 0.035, 0.1, 0.03, 0.15);
-  s.closePath();
-  const burst = paint(512, 768, (c) => {
-    c.fillStyle = "#c9772a";
-    c.fillRect(0, 0, 512, 768);
-    const rnd = seeded("ahorn");
-    for (let i = 0; i < 130; i++) {
-      c.fillStyle = `rgba(${rnd() > 0.5 ? "255,190,100" : "90,30,5"},${rnd() * 0.16})`;
-      c.fillRect(0, rnd() * 768, 512, 2 + rnd() * 9);
-    }
-    const r = c.createRadialGradient(256, 440, 60, 256, 420, 350);
-    r.addColorStop(0, "rgba(120,30,8,0)");
-    r.addColorStop(0.55, "rgba(120,20,8,.45)");
-    r.addColorStop(0.85, "rgba(28,6,4,.96)");
-    r.addColorStop(1, "#120404");
-    c.fillStyle = r;
-    c.fillRect(0, 0, 512, 768);
-  });
-  burst.wrapS = burst.wrapT = THREE.ClampToEdgeWrapping;
-  const lacquer = new THREE.MeshPhysicalMaterial({ map: burst, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 });
-  const side = new THREE.MeshPhysicalMaterial({ color: "#1a0806", roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const body = new THREE.ExtrudeGeometry(s, { depth: 0.032, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 5, curveSegments: 28 });
-  const uv = body.attributes.uv, pos = body.attributes.position;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + 0.18) / 0.36, (pos.getY(i) + 0.27) / 0.54);
-  part(g, body, lacquer as THREE.Material).material = [lacquer, side] as never;
-
-  const chrome = new THREE.MeshStandardMaterial({ color: "#d8d2c4", metalness: 1, roughness: 0.22 });
-  const black = new THREE.MeshStandardMaterial({ color: "#0b0a0a", roughness: 0.4 });
-  const cream = new THREE.MeshStandardMaterial({ color: "#cbb88c", roughness: 0.5 });
-  const rosewood = new THREE.MeshStandardMaterial({ color: "#25130c", roughness: 0.55 });
-  part(g, new THREE.BoxGeometry(0.052, 0.47, 0.022), side, 0, 0.385, 0.03);
-  part(g, new THREE.BoxGeometry(0.054, 0.55, 0.007), rosewood, 0, 0.345, 0.045);
-  for (let i = 1; i < 22; i++) {
-    const y = 0.62 - 0.628 * (1 - 2 ** (-i / 12)) * 0.86;
-    part(g, new THREE.BoxGeometry(0.054, 0.0018, 0.0025), chrome, 0, y, 0.0493);
-    if ([3, 5, 7, 9, 12, 15, 17].includes(i)) part(g, new THREE.BoxGeometry(0.026, 0.013, 0.0008), cream, 0, y + 0.012, 0.0487);
-  }
-  const head = new THREE.Shape([[-0.026, 0], [-0.045, 0.045], [-0.04, 0.17], [-0.015, 0.185], [0, 0.172], [0.015, 0.185], [0.04, 0.17], [0.045, 0.045], [0.026, 0]].map(([x, y]) => new THREE.Vector2(x, y)));
-  const headMesh = part(g, new THREE.ExtrudeGeometry(head, { depth: 0.014, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 2 }), black, 0, 0.62, 0.028);
-  headMesh.rotation.x = -0.2;
-  for (let i = 0; i < 6; i++) {
-    const x = i < 3 ? -1 : 1, y = 0.68 + (i % 3) * 0.043;
-    part(g, new THREE.CylinderGeometry(0.004, 0.004, 0.024, 10).rotateX(Math.PI / 2), chrome, x * 0.026, y, 0.044 - (y - 0.62) * 0.2);
-    part(g, new THREE.CapsuleGeometry(0.008, 0.012, 4, 10).rotateZ(Math.PI / 2), cream, x * 0.062, y, 0.03 - (y - 0.62) * 0.2);
-    const string = part(g, new THREE.CylinderGeometry(0.0006 + i * 0.00012, 0.0006 + i * 0.00012, 0.74, 5), chrome, (i - 2.5) * 0.0085, 0.265, 0.054);
-    string.rotation.z = (i - 2.5) * -0.0025;
-  }
-  for (const y of [0.045, -0.055]) {
-    part(g, new THREE.BoxGeometry(0.092, 0.046, 0.007), cream, 0, y, 0.043);
-    part(g, new THREE.BoxGeometry(0.074, 0.036, 0.011), chrome, 0, y, 0.045);
-    for (let i = 0; i < 6; i++) part(g, new THREE.CylinderGeometry(0.0025, 0.0025, 0.013, 8).rotateX(Math.PI / 2), black, (i - 2.5) * 0.0105, y + 0.008, 0.045);
-  }
-  part(g, new THREE.BoxGeometry(0.088, 0.013, 0.014), chrome, 0, -0.107, 0.047);
-  part(g, new THREE.CapsuleGeometry(0.0065, 0.095, 4, 12).rotateZ(Math.PI / 2), chrome, 0, -0.145, 0.05);
-  const guard = new THREE.Shape([[0.034, 0.1], [0.075, 0.075], [0.09, 0], [0.055, -0.085], [0.05, 0.03]].map(([x, y]) => new THREE.Vector2(x, y)));
-  part(g, new THREE.ExtrudeGeometry(guard, { depth: 0.002, bevelEnabled: false }), cream, 0, 0, 0.046);
-  for (const [x, y] of [[0.085, -0.11], [0.125, -0.14], [0.07, -0.165], [0.112, -0.192]]) part(g, new THREE.CylinderGeometry(0.0105, 0.012, 0.016, 20).rotateX(Math.PI / 2), cream, x, y, 0.048);
-
-  const whole = new THREE.Group();
-  g.position.set(0, 0.4, 0.02);
-  g.rotation.x = -0.17;
-  whole.add(g);
-  // Ständer
-  const pole = (a: number[], b: number[], r = 0.008) => {
-    const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b);
-    const m = part(whole, new THREE.CylinderGeometry(r, r, p.distanceTo(q), 10), black);
-    m.position.copy(p).add(q).multiplyScalar(0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.sub(p).normalize());
-  };
-  pole([0, 0.14, -0.02], [0, 0.82, -0.13]);
-  pole([0, 0.16, -0.02], [-0.2, 0.005, 0.15]);
-  pole([0, 0.16, -0.02], [0.2, 0.005, 0.15]);
-  pole([0, 0.4, -0.06], [0, 0.005, -0.27]);
-  for (const x of [-0.08, 0.08]) pole([x, 0.165, -0.02], [x, 0.15, 0.1]);
-  pole([-0.08, 0.165, -0.02], [0.08, 0.165, -0.02]);
-  whole.scale.setScalar(METER);
-  return shadow(whole);
-}
-
 // ---- Röhrenverstärker mit Box ----
 
 export function amplifier() {
@@ -321,7 +249,7 @@ export function amplifier() {
     for (let y = 0; y < 64; y++)
       for (let x = 0; x < 64; x++) {
         const v = (x + y) % 2 ? 58 : 30;
-        c.fillStyle = `rgb(${v + 14},${v + 6},${v - 8})`;
+        c.fillStyle = `rgb(${v + 30},${v + 24},${v + 8})`;
         c.fillRect(x * 4, y * 4 + ((x % 2) * 1), 3, 3);
       }
   });
@@ -339,12 +267,8 @@ export function amplifier() {
   box(0.74, 0.72, 0.34, 0.03);
   part(g, new THREE.BoxGeometry(0.69, 0.665, 0.01), gold, 0, 0.39, 0.176);
   part(g, new THREE.BoxGeometry(0.675, 0.65, 0.016), grill, 0, 0.39, 0.177);
-  for (const [x, y] of [[-0.165, 0.55], [0.165, 0.55], [-0.165, 0.23], [0.165, 0.23]]) {
-    // Lautsprecher zeichnen sich schwach unter dem Stoff ab
-    part(g, new THREE.TorusGeometry(0.145, 0.006, 8, 48), grill, x, y, 0.182);
-  }
   box(0.72, 0.25, 0.26, 0.775);
-  part(g, new THREE.BoxGeometry(0.67, 0.115, 0.008), grill, 0, 0.94, 0.136);
+  part(g, new THREE.BoxGeometry(0.67, 0.115, 0.008), tolex, 0, 0.94, 0.136);
   const panel = paint(1024, 112, (c) => {
     const m = c.createLinearGradient(0, 0, 0, 112);
     m.addColorStop(0, "#c9a95e");
@@ -373,6 +297,7 @@ export function amplifier() {
   part(g, new THREE.PlaneGeometry(0.2, 0.05), new THREE.MeshStandardMaterial({ map: sign, transparent: true, roughness: 0.4, metalness: 0.4 }), 0, 0.945, 0.1415);
   part(g, new THREE.TorusGeometry(0.09, 0.012, 10, 24, Math.PI).scale(1, 0.32, 1), black, 0, 1.035, 0);
   for (const x of [-0.33, 0.33]) for (const z of [-0.13, 0.13]) part(g, new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), black, x, 0.015, z);
+  merge(g);
   g.scale.setScalar(METER);
   return shadow(g);
 }
@@ -387,7 +312,7 @@ export function neon() {
     [[[0, 1], [0, 0.28], [0.08, 0.07], [0.3, 0], [0.52, 0.07], [0.6, 0.28], [0.6, 1]]], // U
     [[[0, 1], [0.66, 1]], [[0.33, 1], [0.33, 0]]], // T
   ];
-  const glass = new THREE.MeshStandardMaterial({ color: "#ff5a48", emissive: "#ff1c10", emissiveIntensity: 5, roughness: 0.3 });
+  const glass = new THREE.MeshStandardMaterial({ color: "#ff8a70", emissive: "#ff4a2c", emissiveIntensity: 5, roughness: 0.3 });
   const metal = new THREE.MeshStandardMaterial({ color: "#161414", roughness: 0.5, metalness: 0.6 });
   const g = new THREE.Group();
   const H = 2.5;

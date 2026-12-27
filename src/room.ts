@@ -2,19 +2,23 @@ import * as THREE from "three";
 import { bouncedLight, photoMaterial, prop } from "./assets";
 import { coverTexture } from "./covers";
 import type { Track } from "./library";
-import { amplifier, blinds, flames, guitar, neon, rug, RUGS } from "./props";
+import { beerBottle, chesterfield, glassLamp, guitar } from "./furniture";
+import { amplifier, blinds, flames, neon, rug, RUGS } from "./props";
 
 export const FLOOR = -1.7;
 export const CEILING = 27;
 export const BACK = -2.6;
 const RIGHT = 40;
+const LAMP = new THREE.Vector3(20.6, 18.3, 7);
 const FRONT = 62;
+/** Kantenlänge der Mauertextur, sie zeigt zwölf Reihen Ziegel */
+const BRICK = 8.2;
 
 /** Hellster Wert je Lichtkarte, siehe werkzeug/licht.py */
-const BOUNCE: Record<string, number> = { back: 0.4352, right: 0.0639, floor: 0.0775, ceiling: 0.1451, rug1: 0.0881, rug2: 0.0451 };
+const BOUNCE: Record<string, number> = { back: 0.4892, right: 0.0603, floor: 0.0618, ceiling: 0.0745, rug1: 0.0698, rug2: 0.0489 };
 
 /** Etwas heller als berechnet, so wie eine Kamera im Dunkeln länger belichtet. */
-const LIFT = 3;
+const LIFT = 4.5;
 
 /** Wände, Boden, Möbel und Licht. Alles, was nicht zum Regal oder Plattenspieler gehört. */
 export class Room {
@@ -24,9 +28,16 @@ export class Room {
   /** Rückt nach links, je mehr Regale es gibt. */
   private leftSide = new THREE.Group();
   private neonSign = neon();
-  private neonLight = new THREE.PointLight("#ff2a18", 50, 34, 1.8);
+  private lamp = glassLamp();
+  /** Drei Lichter hinter der Schrift, damit die Wand gleichmäßig glüht */
+  private neonLights = [-3.2, 0, 3.2].map((x) => {
+    const l = new THREE.PointLight("#ff3a20", 16, 26, 1.9);
+    l.position.set(13 + x, 12, BACK + 1.1);
+    return l;
+  });
+  private glow = new THREE.PointLight("#ffb066", 26, 40, 1.9);
   private candle = new THREE.PointLight("#ff9340", 60, 22, 1.8);
-  private key = new THREE.SpotLight("#ffd8b0", 2600, 70, 0.62, 1);
+  private key = new THREE.SpotLight("#ffd8b0", 1900, 70, 0.62, 1);
   private fill = new THREE.SpotLight("#ffcfa0", 2400, 60, 0.72, 1);
   private moon = new THREE.SpotLight("#7f9dff", 900, 90, 0.36, 0.4);
   private posters: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[] = [];
@@ -46,10 +57,9 @@ export class Room {
       return mesh;
     };
     const height = CEILING - FLOOR;
-    // Die Fototextur zeigt etwa zwei Meter Mauer
     const long = 60; // Bis hier reicht das vorberechnete Licht, links davon geht es ohne weiter.
     const extra = 200;
-    const brick = photoMaterial("brick", [long / 11.5, height / 11.5], { color: "#b39f97", normalScale: new THREE.Vector2(1.5, 1.5) });
+    const brick = photoMaterial("brick", [long / BRICK, height / BRICK], { color: "#a3887c", normalScale: new THREE.Vector2(1.5, 1.5) });
     const back = plane(long, height, brick);
     back.position.set(RIGHT - long / 2, FLOOR + height / 2, BACK);
     const plaster = new THREE.MeshStandardMaterial({ color: "#2a1f1c", roughness: 0.95 });
@@ -68,7 +78,7 @@ export class Room {
       m.position.copy(like.position).setX(RIGHT - long - extra / 2);
       this.group.add(m);
     };
-    more(height, "brick", 11.5, back, { color: "#b39f97", normalScale: new THREE.Vector2(1.5, 1.5) });
+    more(height, "brick", BRICK, back, { color: "#a3887c", normalScale: new THREE.Vector2(1.5, 1.5) });
     more(FRONT, "floor", 20, floor, { color: "#94755f", roughness: 0.7 });
     const ceiling = plane(long, FRONT, new THREE.MeshStandardMaterial({ color: "#17110f", roughness: 1 }));
     ceiling.rotation.x = Math.PI / 2;
@@ -82,7 +92,7 @@ export class Room {
     big.position.set(12, FLOOR, 13.2);
     big.rotation.y = 0.05;
     const small = rug(14, 7.4, RUGS.blau, "klein");
-    small.position.set(28.5, FLOOR + 0.03, 6.8);
+    small.position.set(28.5, FLOOR + 0.1, 6.8);
     small.rotation.y = -0.28;
     this.group.add(big, small);
 
@@ -92,7 +102,16 @@ export class Room {
     const amp = amplifier();
     amp.position.set(25.6, FLOOR, 0.1);
     amp.rotation.y = -0.06;
-    this.group.add(strat, amp);
+    const sofa = chesterfield();
+    sofa.position.set(13.8, FLOOR, 23.8);
+    this.group.add(strat, amp, sofa);
+    for (const [i, [x, z]] of [[15.6, 14.6], [17.6, 13.4], [19.2, 12.2]].entries()) {
+      const b = beerBottle(`bier${i}`);
+      b.position.set(x, FLOOR + 5.19, z);
+      this.group.add(b);
+    }
+    this.lamp.group.position.copy(LAMP);
+    this.group.add(this.lamp.group);
 
     this.neonSign.group.position.set(13.2, 10.9, BACK + 0.45);
     this.group.add(this.neonSign.group);
@@ -143,9 +162,9 @@ export class Room {
     this.moon.castShadow = true;
     this.moon.shadow.mapSize.set(1024, 1024);
     this.moon.shadow.camera.near = 10;
-    this.neonLight.position.set(13.2, 12.4, BACK + 2.2);
+    this.glow.position.copy(LAMP);
     this.candle.position.set(34.5, 15.5, 1.6);
-    this.group.add(new THREE.HemisphereLight("#ffe6cc", "#4a3426", 0.32), this.key, this.key.target, this.fill, this.fill.target, this.moon, this.moon.target, this.neonLight, this.candle);
+    this.group.add(new THREE.HemisphereLight("#ffe6cc", "#4a3426", 0.42), this.key, this.key.target, this.fill, this.fill.target, this.moon, this.moon.target, ...this.neonLights, this.glow, this.candle);
 
     // Staub im Lichtkegel
     const n = 420;
@@ -180,16 +199,13 @@ export class Room {
     };
     const room = this.group, table = FLOOR + 0.09;
     await Promise.all([
-      put("sofa_02", room, 14, FLOOR + 0.05, 24, Math.PI),
       put("CoffeeTable_01", room, 13, table, 13.4, 0.05),
-      put("wine_bottles_01", room, 17.4, table + 5.1, 12.4, 0.5, 0.95),
       put("portable_cassette_player", room, 9.4, table + 5.1, 15, 0.6, 1),
       put("ClassicConsole_01", room, 34, FLOOR, 1, 0),
       put("brass_candleholders", room, 34, FLOOR + 9.35, 0.8, 0, 0.8).then((c) => c?.add(...this.flames)),
       put("vintage_suitcase", room, 34.2, FLOOR, 1.4, 0.12, 0.62),
       put("Ottoman_01", room, 31, FLOOR + 0.1, 13.5, -0.5),
       put("vintage_telephone_wall_clock", room, 34, 14.4, BACK + 1.0, 0, 1),
-      put("hanging_industrial_lamp", room, 20.5, CEILING - 8.6, 7, 0.4),
       put("boombox", this.onShelf, -2.6, 0, 0.2, 0.12),
       put("marble_bust_01", this.onShelf, 4.3, 0, 0, -0.3),
       put("round_spectacles", this.onShelf, 4.0, 3.02, 1.05, -0.3, 1.02),
@@ -236,7 +252,7 @@ export class Room {
     this.dust.visible = !on;
     if (!on) return;
     this.neonSign.glass.emissiveIntensity = 0.9;
-    this.neonLight.intensity = 8;
+    for (const l of this.neonLights) l.intensity = 3;
   }
 
   update(dt: number, time: number) {
@@ -248,9 +264,11 @@ export class Room {
     const hum = drop * (0.97 + 0.03 * Math.sin(time * 47));
     this.neonSign.glass.emissiveIntensity = 3.2 * hum;
     this.neonSign.bolt.emissiveIntensity = 2.8 * (0.98 + 0.02 * Math.sin(time * 31));
-    this.neonLight.intensity = 50 * hum * (0.4 + 0.6 * d);
+    for (const l of this.neonLights) l.intensity = 16 * hum * (0.4 + 0.6 * d);
+    this.glow.intensity = 26 * d;
+    this.lamp.wire.emissiveIntensity = 9 * d;
     this.candle.intensity = 60 * (0.82 + 0.12 * Math.sin(time * 9.1) * Math.sin(time * 5.3) + 0.06 * Math.sin(time * 23));
-    this.key.intensity = 2600 * d;
+    this.key.intensity = 1900 * d;
     this.fill.intensity = 2400 * d;
     this.flames.forEach((f, i) => {
       const w = Math.sin(time * 7.3 + i * 2.1) * Math.sin(time * 3.1 + i);

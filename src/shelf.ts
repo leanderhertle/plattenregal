@@ -6,12 +6,12 @@ import type { Playlist, Track } from "./library";
 export const SLEEVE = 3.1;
 export const PITCH = 3.95;
 export const WIDTH = 13;
-const THICK = 0.13;
-const SPACING = 0.19;
+const THICK = 0.115;
+const SPACING = 0.155;
 const DEPTH = 3.4;
 const BOARD = 0.22;
 const MARGIN = 0.95;
-const SLOTS = 76;
+const SLOTS = 92;
 
 /** Hülle mit nur einer Textur: Der Rücken zeigt die Schrift, der Rest die Grundfarbe. */
 export const sleeveGeometry = (() => {

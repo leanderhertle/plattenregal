@@ -7,7 +7,7 @@
   room.leftSide.children[0].visible = false;
   const drop = [];
   scene.traverse((o) => {
-    if (o.isPoints || o.isSprite || o.isLight || (o.isMesh && o.material.colorWrite === false)) drop.push(o);
+    if (o.isPoints || o.isSprite || o.isLight || (o.isMesh && (o.material.colorWrite === false || o.material.blending === 2))) drop.push(o);
   });
   for (const o of drop) o.removeFromParent();
   for (const [name, mesh] of Object.entries(room.planes)) mesh.name = `BAKE_${name}`;

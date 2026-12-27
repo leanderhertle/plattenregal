@@ -60,7 +60,7 @@ GitHub baut die App dann und legt den Release an. Dafür muss im Repo das Secret
 | `src/player.ts` | Schnittstelle zur Musikquelle, dazu ein Demo-Player |
 | `src/spotify.ts` | Spotify: Playlists, Suche, Fernsteuerung |
 | `src/stage.ts` | Kamera, Regale, Zusammenspiel |
-| `src/room.ts`, `src/props.ts` | Zimmer, Licht, Teppiche, Gitarre, Verstärker, Neon |
+| `src/room.ts`, `src/props.ts`, `src/furniture.ts` | Zimmer, Licht, Teppiche, Sofa, Lampen, Gitarre, Verstärker, Neon |
 | `src/shelf.ts` | Regalbrett und das Gleiten |
 | `src/turntable.ts` | Plattenspieler, Tonarm, Flug der Platte |
 | `src/effects.ts` | Kantenschatten, Tiefenunschärfe, Schein, Kamera-Look, Qualitätsstufen |
@@ -71,4 +71,4 @@ GitHub baut die App dann und legt den Release an. Dafür muss im Repo das Secret
 
 Der Raum reagiert nur auf Meldungen des Players. Songs, die in der normalen Spotify-App starten, legt der Plattenspieler deshalb genauso auf.
 
-Möbel und Foto-Texturen in `public/assets` stammen von [Poly Haven](https://polyhaven.com) (CC0). Teppiche, Gitarre, Verstärker und Neonschrift sind selbst gebaut. Die Dateien `licht_*.webp` enthalten vorberechnetes Licht. Wer Lampen oder große Möbel umstellt, sollte sie mit `werkzeug/licht.py` neu erzeugen.
+Möbel und Foto-Texturen in `public/assets` stammen von [Poly Haven](https://polyhaven.com) (CC0). Teppiche, Sofa, Lampen, Bierflaschen, Gitarre, Verstärker und Neonschrift sind selbst gebaut. Die Dateien `licht_*.webp` enthalten vorberechnetes Licht. Wer Lampen oder große Möbel umstellt, sollte sie mit `werkzeug/licht.py` neu erzeugen.

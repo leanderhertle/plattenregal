@@ -56,12 +56,14 @@ def load(path, samples):
     cycles.glossy_bounces, cycles.transmission_bounces = 2, 2
     cycles.caustics_reflective = cycles.caustics_refractive = False
     cycles.sample_clamp_indirect = 3
-    light("SPOT", "#ffc68a", 2600, (-3, 25.5, 19), (1, 6, 0), 0.62)
-    light("SPOT", "#ffb878", 2400, (20.5, 24.5, 14), (19, 0, 4), 0.72)
+    light("SPOT", "#ffd8b0", 1900, (-3, 25.5, 19), (1, 6, 0), 0.62)
+    light("SPOT", "#ffcfa0", 2400, (20.5, 24.5, 14), (19, 0, 4), 0.72)
     light("SPOT", "#7f9dff", 250, (6, 21, 56), (32, 11, -2.6), 0.22)
-    light("POINT", "#ff2a18", 112, (13.2, 12.4, -0.4), size=1.2)
+    for x in (9.8, 13, 16.2):
+        light("POINT", "#ff3a20", 24, (x, 12, -1.5), size=0.5)
+    light("POINT", "#ffb066", 40, (20.6, 18.3, 7), size=0.5)
     light("POINT", "#ff9340", 84, (34.5, 15.5, 1.6))
-    light("POINT", "#ffb46a", 28, (9.5, 8.2, 0.9))
+    light("POINT", "#ffb46a", 28, (9.8, 6.5, 0.5))
     for material in bpy.data.materials:
         for node in material.node_tree.nodes if material.use_nodes else ():
             if node.type == "BSDF_PRINCIPLED":

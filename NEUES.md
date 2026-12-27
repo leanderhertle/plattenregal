@@ -1,1 +1,1 @@
-Einstellungen: Knistern ausschalten oder leiser stellen, Bildqualität wählen, Kamerafahrt abschalten und selbst nach Updates suchen.
+Das Zimmer sieht jetzt aus wie auf deinem Bild: Ledersofa, Glaslampe, neue Gitarre, feinere Ziegel und ruhigeres Licht. Dazu gibt es Einstellungen für Knistern, Bildqualität, Kamerafahrt und Updates.

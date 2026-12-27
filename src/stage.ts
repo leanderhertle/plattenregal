@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { photoMaterial, prop, roundBox } from "./assets";
+import { photoMaterial, roundBox } from "./assets";
 import { coverColors, onCoverLoaded } from "./covers";
 import { Effects, type Quality } from "./effects";
+import { brassLamp } from "./furniture";
 import type { Playlist, Track } from "./library";
 import { Receiver } from "./props";
 import { FLOOR, Room } from "./room";
@@ -78,7 +79,7 @@ export class Stage {
     };
     this.receiver = new Receiver(this.wood);
     this.receiver.group.position.set(TABLE.x + 4.45, TABLE.y, 0.5);
-    this.aura.position.set(TABLE.x - 3.1, TABLE.y + 3.6, 0.9);
+    this.aura.position.set(TABLE.x - 2.8, TABLE.y + 1.9, 0.5);
     this.scene.add(this.room.group, this.cabinets, this.search.group, this.table.group, this.receiver.group, this.aura);
     this.furnish();
     onCoverLoaded(() => (this.dirty = true));
@@ -90,13 +91,10 @@ export class Stage {
       this.room.settle();
       this.dirty = true;
     });
-    const lamp = prop("industrial_pipe_lamp", 0.95).then((lamp) => {
-      lamp.position.set(TABLE.x - 3.35, TABLE.y, -1.1);
-      lamp.rotation.y = 0.75;
-      this.scene.add(lamp);
-      this.dirty = true;
-    }, console.warn);
-    void Promise.all([furniture, lamp]).then(() => (this.reflect = 2));
+    const lamp = brassLamp();
+    lamp.group.position.set(TABLE.x - 3.5, TABLE.y, 0.2);
+    this.scene.add(lamp.group);
+    void furniture.then(() => (this.reflect = 2));
   }
 
   /** Zähler bis zur nächsten Aufnahme der Spiegelungen */
@@ -295,9 +293,9 @@ export class Stage {
     const aspect = this.camera.aspect;
     let speed = 2.6;
     if (this.view === "zimmer") {
-      const height = Math.max(27, 47 / aspect);
-      goalLook.set(aspect > 1 ? 13 : 7, 8, 0);
-      goalPos.set(goalLook.x - 4, 17, Math.min(58, height / (2 * tan)));
+      const height = Math.max(31, 48 / aspect);
+      goalLook.set(aspect > 1 ? 13 : 7, 6.9, 0);
+      goalPos.set(goalLook.x - 1.6, 17.5, Math.min(60, height / (2 * tan)));
       speed = 1.6;
     } else if (this.view === "spieler") {
       const dist = Math.max(15.2, 10 / (2 * tan * aspect));
@@ -374,7 +372,7 @@ export class Stage {
   render() {
     const from = this.camera.position;
     const at = this.view === "spieler" ? from.distanceTo(focusAt.set(TABLE.x + 0.5, TABLE.y + 0.8, TABLE.z + 0.6)) : from.z - (this.view === "regal" ? 3 : 1.5);
-    this.effects.focus(at, { spieler: 0.5, regal: 0.3, zimmer: 0.12 }[this.view]);
+    this.effects.focus(at, { spieler: 0.5, regal: 0.3, zimmer: 0.05 }[this.view]);
     this.effects.render(this.time);
   }
 
