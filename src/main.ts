@@ -4,6 +4,7 @@ import { DEMO_LIBRARY, searchTracks, type Playlist, type Track } from "./library
 import { DemoPlayer, type Player, type PlayerState } from "./player";
 import { Crackle } from "./sound";
 import { loadLibrary, searchSpotify, SpotifyApi, SpotifyPlayer } from "./spotify";
+import { watchUpdates } from "./update";
 import { SEARCH, Stage, type Hit, type View } from "./stage";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -159,7 +160,7 @@ async function start() {
 
   // ---- Tastatur ----
   addEventListener("keydown", (e) => {
-    if (dialog.open) return;
+    if (document.querySelector("dialog[open]")) return;
     if (e.key === "Escape") {
       if (search.value) {
         search.value = "";
@@ -376,6 +377,8 @@ async function start() {
     connected(savedId).catch((e) => notice(e.message === "abgemeldet" ? "Spotify hat dich abgemeldet. Klick oben auf „Mit Spotify verbinden“." : e.message));
   }
 
+  if (inApp) watchUpdates(invoke);
+
   // ---- Schild an der Platte ----
   let shown = "";
   const updateTag = () => {
@@ -410,7 +413,7 @@ async function start() {
     requestAnimationFrame(frame);
     const idle = now - lastInput;
     if (stage.view === "regal" && player.state.playing && !search.value && idle > IDLE_MS) setView("spieler");
-    if (idle > 6000 && stage.view !== "regal" && !dialog.open) document.body.classList.add("ruhig");
+    if (idle > 6000 && stage.view !== "regal" && !document.querySelector("dialog[open]")) document.body.classList.add("ruhig");
     // Nur Plattendrehen und Kerzenflackern: 30 Bilder. Ohne Musik und ohne Eingabe: 8 Bilder.
     const pause = lively ? 0 : player.state.playing || idle < REST_MS ? 30 : 120;
     if (now - last < pause) return;

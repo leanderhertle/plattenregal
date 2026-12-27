@@ -1,6 +1,6 @@
 [package]
 name = "plattenregal"
-version = "0.3.0"
+version = "0.4.0"
 description = "Spotify als 3D-Plattenregal mit Plattenspieler"
 edition = "2021"
 rust-version = "1.90"
@@ -17,9 +17,11 @@ base64 = "0.22"
 getrandom = "0.3"
 keyring = { version = "3", features = ["windows-native"] }
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 sha2 = "0.10"
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
 tauri-plugin-window-state = "2"
 ureq = { version = "3", features = ["json"] }
 url = "2"

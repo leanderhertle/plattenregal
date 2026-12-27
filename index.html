@@ -22,6 +22,7 @@
       <button id="knistern" type="button" aria-pressed="true">Knistern</button>
       <button id="schlummern" type="button" aria-pressed="false">Schlummern</button>
       <button id="spotify" type="button">Mit Spotify verbinden</button>
+      <button id="update" type="button" hidden>Update installieren</button>
     </header>
 
     <p id="meldung" role="status" hidden></p>
@@ -44,6 +45,16 @@
           <button id="abmelden" type="button" hidden>Abmelden</button>
         </div>
         <button id="schliessen" type="button">Schließen</button>
+      </form>
+    </dialog>
+
+    <dialog id="updatefenster" aria-labelledby="updatetitel">
+      <h2 id="updatetitel"></h2>
+      <p id="updatetext"></p>
+      <p id="updatestatus" role="status"></p>
+      <form method="dialog">
+        <button id="updatestart" type="button">Jetzt aktualisieren</button>
+        <button id="updatespaeter">Später</button>
       </form>
     </dialog>
 

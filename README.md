@@ -38,7 +38,16 @@ npm run dev          # nur die Oberfläche, http://localhost:1420
 npm run tauri dev    # als App (braucht Rust und unter Windows die C++ Build Tools)
 ```
 
-Ohne Rust auf dem eigenen Rechner: Auf GitHub unter **Actions → Windows-App bauen → Run workflow** entsteht ein Installer zum Herunterladen.
+## Installieren und Updates
+
+Den Installer gibt es unter [Releases](https://github.com/leanderhertle/plattenregal/releases/latest). Danach braucht man ihn nicht mehr: Die App schaut beim Start und alle vier Stunden nach, ob es eine neue Version gibt, und zeigt dann oben den Knopf „Update auf …“.
+
+Neue Version herausbringen:
+
+1. Version in `package.json`, `src-tauri/Cargo.toml` und `src-tauri/tauri.conf.json` erhöhen und auf `main` pushen.
+2. `git tag -a v0.4.1 -m "Was ist neu"` und `git push origin v0.4.1`. Der Text steht später im Update-Fenster.
+
+GitHub baut die App dann und legt den Release an. Dafür muss im Repo das Secret `TAURI_SIGNING_PRIVATE_KEY` gesetzt sein. Die App nimmt nur Updates an, die mit diesem Schlüssel signiert sind.
 
 ## Aufbau
 
@@ -54,6 +63,7 @@ Ohne Rust auf dem eigenen Rechner: Auf GitHub unter **Actions → Windows-App ba
 | `werkzeug/` | Berechnet mit Blender das Licht, das Wände und Möbel weitergeben |
 | `src/sound.ts` | Knistern und Nadel |
 | `src-tauri/src/spotify.rs` | Anmeldung in Rust |
+| `src/update.ts`, `src-tauri/src/update.rs` | Updates suchen und installieren |
 
 Der Raum reagiert nur auf Meldungen des Players. Songs, die in der normalen Spotify-App starten, legt der Plattenspieler deshalb genauso auf.
 

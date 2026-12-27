@@ -1,0 +1,41 @@
+name: Release
+
+# Ein Tag wie v0.4.1 baut die Windows-App und stellt sie als Release bereit.
+# Der Text des Tags erscheint in der App als Hinweis zum Update.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tag und Version vergleichen
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./src-tauri/tauri.conf.json').version")"
+      - run: npm ci
+      - run: npm run tauri build
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME" > notes.txt
+          dir=src-tauri/target/release/bundle/nsis
+          node werkzeug/latest.mjs "$dir" "$(cat notes.txt)"
+          gh release create "$GITHUB_REF_NAME" "$dir"/*.exe "$dir"/*.sig "$dir/latest.json" --title "Plattenregal ${GITHUB_REF_NAME#v}" --notes-file notes.txt

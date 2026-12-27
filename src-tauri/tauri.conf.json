@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Plattenregal",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "identifier": "de.plattenregal.app",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -35,6 +35,18 @@
       "icons/128x128@2x.png",
       "icons/icon.ico",
       "icons/icon.icns"
-    ]
+    ],
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk3NkFBMzJCRTk4QzYyRkMKUldUOFlvenBLNk5xbDFVb09hVEtDOENBOXIvMis4ZFZ1MXdyRStXZ3JtWXB0N1IyWEVLRDk5YloK",
+      "endpoints": [
+        "https://github.com/leanderhertle/plattenregal/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }
