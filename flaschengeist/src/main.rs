@@ -162,6 +162,7 @@ fn main() {
         if args.iter().any(|a| a == "--autostart") { einstellungen::setze_autostart(true); }
         let _ = RoInitialize(RO_INIT_SINGLETHREADED);
         fenster::alles_zurueck();
+        aufnahme::erlaube_rahmenlos();
         if let Ok(ich) = std::env::current_exe() {
             let _ = std::process::Command::new(ich).args(["--waechter", &std::process::id().to_string()]).spawn();
         }

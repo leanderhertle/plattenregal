@@ -77,6 +77,8 @@ pub struct Geist {
     live_seit: Instant,
     live_hat_bild: bool,
     bereit: Option<Bereit>,
+    /// Leere Bühne auf Vorrat, damit ein Flug ohne Anlauf beginnt. Wird nach einer Minute Ruhe weggeräumt.
+    vorrat: Option<Buehne>,
     vorne: HWND,
     foto_faellig: Option<Instant>,
     klick: Option<(Instant, POINT)>,
@@ -138,7 +140,7 @@ impl Geist {
         let mut s = Self {
             g: None, e,
             fenster: HashMap::new(), fluege: vec![],
-            live: None, live_seit: jetzt, live_hat_bild: false, bereit: None,
+            live: None, live_seit: jetzt, live_hat_bild: false, bereit: None, vorrat: None,
             vorne: HWND::default(), foto_faellig: None, klick: None, sonderfall: None,
             gemerkt: HashMap::new(), sucher: Sucher::neu(),
             dehnung: std::env::var("FLASCHENGEIST_DEHNUNG").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0),
@@ -168,6 +170,7 @@ impl Geist {
     pub fn halte_an(&mut self) {
         self.fluege.clear();
         self.bereit = None;
+        self.vorrat = None;
         self.live = None;
         fenster::alles_zurueck();
         self.sonderfall = None;
@@ -383,6 +386,7 @@ impl Geist {
               echt: bool, neu: bool, live: Option<Aufnahme>, bereit: Option<Buehne>) {
         let g = self.g.as_ref().unwrap();
         let flaeche = umfasse(fenster::bildschirm(&rahmen).ganz, rahmen);
+        let bereit = bereit.or_else(|| self.vorrat.take_if(|b| b.rechteck == flaeche));
         let buehne = match bereit.map(Ok).unwrap_or_else(|| Buehne::neu(g, flaeche)) {
             Ok(b) => b,
             Err(e) => {
@@ -470,6 +474,13 @@ impl Geist {
         }
     }
 
+    /// Leert eine benutzte Bühne und legt sie für den nächsten Flug zurück.
+    fn lege_zurueck(&mut self, b: Buehne) {
+        let Some(g) = &self.g else { return };
+        b.verstecke();
+        if self.vorrat.is_none() && b.zeichne(g, None, false).is_ok() { self.vorrat = Some(b); }
+    }
+
     fn lande(&mut self, f: Flug) {
         let k = f.hwnd.0 as isize;
         log!("fertig hinein={} bilder={} in {:?} laengstes={:?}", f.hinein, f.bilder, f.beginn.elapsed(), f.laengstes);
@@ -478,7 +489,7 @@ impl Geist {
             m.bild_zeit = Instant::now();
         }
         if f.hinein {
-            f.buehne.verstecke();
+            self.lege_zurueck(f.buehne);
             self.schrumpfe(k);
             return;
         }
@@ -486,7 +497,7 @@ impl Geist {
             // Erst das echte Fenster darunter zeigen, dann das Bild wegnehmen.
             fenster::zeige(f.hwnd);
             unsafe { let _ = DwmFlush(); let _ = DwmFlush(); }
-            f.buehne.verstecke();
+            self.lege_zurueck(f.buehne);
             fenster::ebene_weg(f.hwnd);
             if let Some(m) = self.fenster.get_mut(&k) { m.ebene_bis = Some(Instant::now() + ms(5000)); }
             self.setze_animationen();
@@ -533,7 +544,8 @@ impl Geist {
             }
         }
         let alt = taste(VK_MENU);
-        if alt || taste(VK_LWIN) || taste(VK_RWIN) { wach = Some(vorne); }
+        let win = taste(VK_LWIN) || taste(VK_RWIN);
+        if alt || win { wach = Some(vorne); }
         let wach = wach.filter(|&h| ruhe < 5000 && self.brauchbar(h));
         let knopf = knopf.filter(|_| wach.is_some());
 
@@ -555,7 +567,16 @@ impl Geist {
         if self.foto_faellig.is_some() && !self.brauchbar(vorne) { self.foto_faellig = None; }
         let will = wach.or(foto.then_some(vorne)).filter(|_| self.fluege.is_empty());
         if let Err(e) = self.fotografiere(will, wach.is_none()) { log!("Foto: {e:?}"); self.live = None; self.foto_faellig = None; }
-        if let Err(e) = self.halte_bereit(knopf) { log!("Bereit: {e:?}"); self.bereit = None; }
+        if ruhe > 60_000 { self.vorrat = None; }
+        else if ruhe < 5000 && self.vorrat.is_none() && self.bereit.is_none() && self.fluege.is_empty() {
+            if let Some(m) = self.fenster.get(&(vorne.0 as isize)) {
+                let flaeche = umfasse(fenster::bildschirm(&m.rahmen).ganz, m.rahmen);
+                self.vorrat = Buehne::neu(self.g.as_ref().unwrap(), flaeche).ok();
+            }
+        }
+        // Auch Alt+F4 und der Klick in die Leiste treffen das vordere Fenster gleich.
+        let hinter = knopf.or(wach.filter(|_| titel.is_none() && !win));
+        if let Err(e) = self.halte_bereit(hinter) { log!("Bereit: {e:?}"); self.bereit = None; }
 
         if self.live.is_some() { 30 } else if ruhe < 1500 { 60 } else if ruhe < 10000 { 200 } else { 500 }
     }
@@ -600,7 +621,11 @@ impl Geist {
         let frisch = self.bereit.is_none();
         if frisch {
             let flaeche = umfasse(fenster::bildschirm(&m.rahmen).ganz, m.rahmen);
-            self.bereit = Some(Bereit { hwnd: h, rahmen: m.rahmen, buehne: Buehne::neu(g, flaeche)? });
+            let buehne = match self.vorrat.take_if(|b| b.rechteck == flaeche) {
+                Some(b) => b,
+                None => Buehne::neu(g, flaeche)?,
+            };
+            self.bereit = Some(Bereit { hwnd: h, rahmen: m.rahmen, buehne });
         } else if m.bild_zeit.elapsed() > ms(50) {
             return Ok(());
         }

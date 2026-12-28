@@ -5,6 +5,7 @@
 
 use crate::grafik::{Bild, Grafik};
 use windows::core::*;
+use windows::Security::Authorization::AppCapabilityAccess::AppCapabilityAccessStatus;
 use windows::Graphics::Capture::*;
 use windows::Graphics::DirectX::DirectXPixelFormat;
 use windows::Graphics::SizeInt32;
@@ -12,6 +13,14 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Direct3D11::ID3D11Texture2D;
 use windows::Win32::System::WinRT::Direct3D11::IDirect3DDxgiInterfaceAccess;
 use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemInterop;
+
+/// Fragt einmal, ob ohne den gelben Rahmen aufgenommen werden darf. Windows erlaubt das ohne Rückfrage.
+pub fn erlaube_rahmenlos() {
+    std::thread::spawn(|| {
+        let r = GraphicsCaptureAccess::RequestAccessAsync(GraphicsCaptureAccessKind::Borderless).and_then(|a| a.join());
+        crate::log!("rahmenlos erlaubt: {:?}", r.map(|s| s == AppCapabilityAccessStatus::Allowed));
+    });
+}
 
 pub struct Aufnahme {
     pub hwnd: HWND,
@@ -30,7 +39,7 @@ impl Aufnahme {
         )?;
         let sitzung = vorrat.CreateCaptureSession(&was)?;
         let _ = sitzung.SetIsCursorCaptureEnabled(false);
-        let _ = sitzung.SetIsBorderRequired(false);
+        if let Err(e) = sitzung.SetIsBorderRequired(false) { crate::log!("Rahmen bleibt: {e:?}"); }
         sitzung.StartCapture()?;
         Ok(Self { hwnd, vorrat, sitzung, groesse })
     }

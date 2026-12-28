@@ -212,6 +212,12 @@ fn main() { unsafe {
     let _ = fg.kill(); pump(Duration::from_millis(800)); let w = zustand("nach absturz", o); println!("Waechter hat aufgeraeumt: {w}"); alles &= w;
     let _ = k2.kill(); pump(Duration::from_millis(500));
 
+    println!("== Alt+F4");
+    let mut fg = geist("1", "aus/geist4.txt"); pump(Duration::from_millis(2000)); let mut k4 = opfer(); let o4 = finde(w!("Opfer"), 5); pump(Duration::from_millis(1800));
+    let _ = SetForegroundWindow(o4); pump(Duration::from_millis(300));
+    let f = film(&g, 1200, || { keybd_event(VK_MENU.0 as u8, 0, KEYBD_EVENT_FLAGS(0), 0); pump(Duration::from_millis(180)); keybd_event(VK_F4.0 as u8, 0, KEYBD_EVENT_FLAGS(0), 0); keybd_event(VK_F4.0 as u8, 0, KEYEVENTF_KEYUP, 0); keybd_event(VK_MENU.0 as u8, 0, KEYEVENTF_KEYUP, 0); });
+    sichere("p_alt_f4", &f); zustand("alt+f4", o4); let _ = k4.kill();
+    let _ = fg.kill(); pump(Duration::from_millis(500));
     println!("== Zeitlupe, damit jede Phase zu sehen ist");
     let mut fg = geist("5", "aus/geist2.txt"); pump(Duration::from_millis(2000));
     let mut k3 = opfer(); o = finde(w!("Opfer"), 5); pump(Duration::from_millis(4500));
