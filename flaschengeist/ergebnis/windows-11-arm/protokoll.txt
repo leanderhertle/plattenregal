@@ -1,70 +1,103 @@
-WWAHost.exe                   5444 Console                    2    328,596 K
-SUCCESS: The process "WWAHost.exe" with PID 5444 has been terminated.
+WWAHost.exe                   8696 Console                    2    332,428 K
+SUCCESS: The process "WWAHost.exe" with PID 8696 has been terminated.
 ERROR: The process "UserOOBEBroker.exe" not found.
 ERROR: The process "CloudExperienceHostBroker.exe" not found.
 vorne: "Progman"
+== Zumachen, alt
+film z_alt_min0: 27 bilder, ms: 0 93 133 137 141 158 189 250 318 333 445 454 457 478 487 533 592 599 647 650 703 711 754 775 785 865 868
+  FOLGE min: 0@= 158@L 487@= 592@x 865@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_alt_zu0: 26 bilder, ms: 0 89 93 147 181 192 287 309 352 402 439 485 545 548 602 625 652 669 699 749 757 794 827 831 871 889
+  FOLGE zu: 0@= 147@W 625@x 652@L
+film z_alt_min1: 22 bilder, ms: 0 90 95 99 138 170 418 450 464 518 554 574 590 638 667 684 731 761 797 811 860 876
+  FOLGE min: 0@= 138@L 450@= 554@x 797@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_alt_zu1: 29 bilder, ms: 0 93 99 117 120 167 181 274 290 298 351 355 370 402 462 465 513 560 577 600 623 675 738 742 761 783 813 845 888
+  FOLGE zu: 0@= 120@W 623@x 675@L
+film z_alt_min2: 18 bilder, ms: 0 91 95 157 389 435 498 514 576 594 624 686 702 753 767 816 831 874
+  FOLGE min: 0@= 157@L 389@= 514@x 753@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_alt_zu2: 25 bilder, ms: 0 91 95 107 162 207 258 276 330 389 392 445 453 504 534 565 584 655 661 722 738 753 817 831 879
+  FOLGE zu: 0@= 107@W 655@x 661@L
+== Zumachen, neu
+film z_neu_min0: 25 bilder, ms: 0 97 102 106 109 122 168 197 215 289 356 403 425 464 523 530 583 618 652 684 717 748 780 808 840
+  FOLGE min: 0@= 523@x 684@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_neu_zu0: 26 bilder, ms: 0 89 93 97 162 265 285 317 332 396 432 441 492 530 563 566 616 642 660 720 749 766 813 844 875 889
+  FOLGE zu: 0@= 432@x 530@L
+film z_neu_min1: 21 bilder, ms: 0 97 104 122 182 367 419 473 495 532 554 585 630 651 664 710 730 804 810 820 881
+  FOLGE min: 0@= 532@x 664@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_neu_zu1: 25 bilder, ms: 0 90 94 98 119 263 275 321 336 368 430 434 463 494 563 593 635 652 681 697 758 774 789 837 852
+  FOLGE zu: 0@= 368@x 563@L
+film z_neu_min2: 21 bilder, ms: 0 96 100 104 149 241 416 446 512 524 569 600 618 651 694 727 760 799 802 865 893
+  FOLGE min: 0@= 149@L 416@= 524@x 727@L
+  zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
+film z_neu_zu2: 28 bilder, ms: 0 104 108 112 132 192 265 284 337 351 401 417 465 482 530 558 601 605 630 654 700 715 730 792 809 854 870 902
+  FOLGE zu: 0@= 351@x 558@L
 == Ablauf mit normalem Tempo
 laeuft noch: true
-film 1_oeffnen: 57 bilder, ms: 0 12 19 25 100 129 160 193 222 253 283 313 343 373 444 448 463 500 523 553 583 598 614 661 678 725 757 787 802 848 865 925 942 973 1003 1031 1039 1087 1139 1170 1199 1223 1236 1269 1319 1332 1366 1381 1443 1458 1505 1536 1582 1599 1661 1708 1771
+film 1_oeffnen: 51 bilder, ms: 0 21 100 134 149 205 215 253 269 300 320 323 358 415 419 451 460 522 525 555 633 636 666 697 712 760 776 838 869 899 915 946 963 1024 1038 1087 1103 1181 1212 1275 1305 1351 1429 1461 1523 1553 1570 1631 1662 1726 1755
   zustand nach oeffnen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 2_minimieren_klick: 20 bilder, ms: 0 108 112 115 180 200 214 278 312 324 371 431 447 496 525 545 558 591 666 873
+film 2_minimieren_klick: 22 bilder, ms: 0 113 142 156 164 205 226 256 287 307 372 376 398 420 461 493 496 538 600 604 694 849
   zustand minimiert: lebt=true iconic=true sichtbar=true ebene=true deckung=0
-film 3_zurueck: 20 bilder, ms: 0 19 83 99 156 172 201 207 268 298 327 331 389 411 416 474 506 522 568 816
+film 3_zurueck: 21 bilder, ms: 0 101 130 157 178 185 209 220 259 285 316 331 347 368 411 443 535 553 585 613 893
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 4_umgedreht: 19 bilder, ms: 0 237 241 245 286 322 328 389 420 451 482 486 541 556 574 589 637 640 1040
+film 4_umgedreht: 19 bilder, ms: 0 237 241 245 302 307 334 367 384 413 429 444 492 524 544 590 618 788 1324
   zustand umgedreht: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 5_maximieren: 20 bilder, ms: 0 9 24 72 87 119 164 212 259 321 368 414 461 478 494 814 845 861 908 954
+film 5_maximieren: 18 bilder, ms: 0 27 61 83 167 328 593 627 633 705 718 826 832 877 923 927 930 1012
   zustand maximiert: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 6_max_minimieren: 20 bilder, ms: 0 77 107 167 187 229 250 266 329 353 389 408 451 471 514 531 588 672 704 736
-film 7_max_zurueck: 23 bilder, ms: 0 76 91 124 155 171 188 223 235 268 319 345 375 392 422 470 518 565 599 649 702 754 784
+film 6_max_minimieren: 20 bilder, ms: 0 91 118 179 183 229 247 269 326 339 392 404 418 481 568 575 716 880 940 983
+film 7_max_zurueck: 27 bilder, ms: 0 27 42 95 346 357 361 408 441 453 457 496 531 535 594 667 678 683 747 760 770 840 844 847 894 898 940
   zustand max zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-ANIMATION: 83.2 % eines Kerns, speicher 30.8 MB
-film l_leiste_min: 29 bilder, ms: 0 88 92 133 136 149 175 215 221 224 259 318 349 365 425 455 487 491 519 584 598 663 666 723 754 784 814 876 891
-film m_leiste_zurueck: 23 bilder, ms: 0 85 92 135 144 199 217 265 279 329 341 398 403 446 475 528 540 568 637 656 682 750 791
+ANIMATION: 84.7 % eines Kerns, speicher 33.5 MB
+film l_leiste_min: 27 bilder, ms: 0 102 106 161 165 179 241 262 273 314 318 348 395 428 466 526 551 610 613 645 676 692 751 754 801 817 878
+film m_leiste_zurueck: 23 bilder, ms: 0 114 118 122 162 185 224 244 272 354 357 410 431 445 475 522 569 618 679 694 726 944 989
 Leistenklick: minimiert=true zurueck=true
   zustand leistenklick: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film n_win_d: 26 bilder, ms: 0 39 52 96 154 185 218 231 274 313 320 374 407 418 470 493 517 579 607 617 644 676 706 739 754 802
+film n_win_d: 21 bilder, ms: 0 52 63 122 165 180 225 296 326 334 401 430 444 475 480 537 540 590 616 634 666
   zustand win+d: lebt=true iconic=true sichtbar=true ebene=true deckung=0
-film o_win_d_zurueck: 25 bilder, ms: 0 56 71 147 151 190 224 228 261 330 342 397 401 470 482 537 543 569 577 618 622 638 684 716 776
+film o_win_d_zurueck: 22 bilder, ms: 0 6 40 105 117 171 215 275 319 350 372 387 430 445 496 549 557 621 636 667 700 746
   zustand win+d zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 8_schliessen_klick: 22 bilder, ms: 0 107 119 190 217 222 274 287 341 352 382 429 489 513 528 558 590 638 687 713 742 772
+film 8_schliessen_klick: 23 bilder, ms: 0 113 117 177 216 235 251 315 328 377 391 438 502 523 548 604 610 626 656 686 717 748 778
   zustand geschlossen: lebt=false iconic=false sichtbar=false ebene=false deckung=255
-bisher cpu 17375 ms, speicher 31.2 MB
-RUHE: 0.00 ms cpu in 12.0 s = 0.0000 % eines Kerns, speicher 29.0 MB
-MAUS: 0.7810 % eines Kerns
+bisher cpu 16422 ms, speicher 34.1 MB
+RUHE: 0.00 ms cpu in 12.0 s = 0.0000 % eines Kerns, speicher 28.1 MB
+MAUS: 0.0000 % eines Kerns
 == Absturz mit minimiertem Fenster
   zustand vor absturz: lebt=true iconic=true sichtbar=true ebene=true deckung=0
   zustand nach absturz: lebt=true iconic=true sichtbar=true ebene=false deckung=255
 Waechter hat aufgeraeumt: true
 == Alt+F4
-film p_alt_f4: 26 bilder, ms: 0 189 195 199 236 252 299 326 349 388 422 440 458 515 521 567 570 610 644 647 724 727 780 801 816 863
+film p_alt_f4: 27 bilder, ms: 0 207 227 234 256 267 296 320 334 380 428 444 501 508 522 570 574 629 646 690 701 739 755 772 789 835 865
   zustand alt+f4: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 == Zeitlupe, damit jede Phase zu sehen ist
-film 9_zeitlupe: 30 bilder, ms: 0 34 111 186 264 341 374 454 532 658 801 894 939 1052 1163 1256 1348 1471 1561 1671 1754 1837 1929 2093 2221 2318 2388 2470 2650 2930
+film 9_zeitlupe: 29 bilder, ms: 0 109 156 242 328 387 503 576 639 743 853 931 1039 1132 1263 1304 1412 1447 1532 1593 1653 1687 1806 1866 1927 2021 2128 2193 2270
 == Echte Programme
 - notepad.exe
-film a_notepad.exe_auf: 89 bilder, ms: 0 216 219 223 238 285 316 377 425 485 517 579 625 673 733 769 828 858 921 969 1017 1078 1125 1142 1190 1220 1280 1327 1375 1435 1469 1529 1577 1608 1685 1701 1718 1765 1812 1858 1936 1983 2051 2077 2092 2153 2183 2200 2247 2277 2310 2340 2352 2382 2403 2426 2450 2501 2557 2565 2576 2629 2670 2689 2762 2793 2827 2839 2871 2962 3009 3055 3086 3133 3150 3197 3243 3290 3337 3384 3430 3477 3525 3571 3618 3681 3728 3821 3837
+film a_notepad.exe_auf: 87 bilder, ms: 0 204 209 213 217 276 353 383 400 461 522 553 614 645 676 707 753 814 845 906 968 1029 1060 1121 1154 1214 1245 1275 1306 1369 1431 1462 1494 1560 1616 1678 1709 1770 1801 1879 1909 1970 2001 2048 2109 2170 2202 2262 2292 2309 2370 2431 2462 2523 2553 2614 2677 2707 2725 2756 2815 2877 2908 2969 3000 3061 3122 3183 3214 3276 3307 3398 3460 3475 3536 3567 3582 3614 3645 3691 3752 3782 3800 3860 3891 3906 3955
   zustand offen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film b_notepad.exe_min: 28 bilder, ms: 0 69 100 116 163 180 195 242 259 290 308 323 384 400 417 541 556 589 622 654 689 753 797 831 863 896 942 991
-film c_notepad.exe_zurueck: 31 bilder, ms: 0 20 80 95 157 172 232 264 294 325 355 386 414 560 588 606 635 699 735 798 810 869 872 906 967 982 1000 1044 1060 1077 1125
+film b_notepad.exe_min: 22 bilder, ms: 0 15 85 117 132 148 165 212 227 285 288 326 399 405 455 468 526 540 592 627 660 731
+film c_notepad.exe_zurueck: 31 bilder, ms: 0 58 74 118 150 165 226 257 272 289 305 338 359 385 401 418 492 509 555 575 620 638 682 698 728 762 822 839 871 931 1145
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film d_notepad.exe_zu: 21 bilder, ms: 0 91 95 122 155 221 237 293 297 358 361 405 424 495 512 563 566 621 651 683 1122
+film d_notepad.exe_zu: 22 bilder, ms: 0 43 96 111 142 194 217 248 275 315 339 367 381 395 434 482 534 566 582 613 644 1117
   zustand zu: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 - explorer.exe
-film a_explorer.exe_auf: 79 bilder, ms: 0 288 428 432 475 538 556 617 631 693 706 754 784 801 831 892 907 954 1001 1063 1124 1140 1203 1267 1299 1329 1376 1438 1502 1532 1578 1625 1690 1705 1767 1782 1842 1889 1906 1936 1968 1998 2076 2092 2109 2156 2203 2207 2234 2251 2267 2315 2392 2425 2472 2520 2567 2646 2676 2723 2772 2819 2896 2944 2991 3007 3055 3101 3116 3134 3197 3242 3259 3277 3538 3569 3597 3676 3691
+film a_explorer.exe_auf: 80 bilder, ms: 0 285 423 490 504 569 613 650 659 679 723 786 800 862 877 939 955 1001 1050 1109 1140 1172 1280 1296 1373 1388 1418 1479 1540 1601 1632 1693 1754 1784 1846 1879 1895 1941 1955 1986 2048 2079 2094 2142 2173 2266 2282 2329 2390 2422 2456 2502 2564 2613 2659 2722 2750 2812 2873 2904 2965 2995 3042 3120 3181 3228 3259 3320 3336 3399 3402 3417 3450 3466 3511 3528 3544 3898 3929 3991
   zustand offen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film b_explorer.exe_min: 28 bilder, ms: 0 65 82 112 128 144 161 178 208 224 240 257 289 320 342 360 367 400 454 488 529 592 621 640 708 751 816 874
-film c_explorer.exe_zurueck: 26 bilder, ms: 0 60 91 119 136 152 169 185 202 233 250 282 316 345 349 409 470 514 551 628 646 691 708 754 771 830
+film b_explorer.exe_min: 26 bilder, ms: 0 86 104 119 164 195 225 256 286 317 332 393 410 513 529 570 599 616 692 711 755 777 848 867 926 941
+film c_explorer.exe_zurueck: 28 bilder, ms: 0 36 83 144 177 190 240 254 301 332 349 379 409 553 606 689 693 753 770 818 822 878 940 957 1021 1053 1084 1113
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film d_explorer.exe_zu: 30 bilder, ms: 0 64 96 112 128 174 189 205 252 269 285 302 319 334 381 413 428 474 492 555 604 635 681 714 762 826 873 921 924 1121
+film d_explorer.exe_zu: 20 bilder, ms: 0 65 100 127 158 189 204 269 286 333 339 401 415 427 479 558 606 653 675 1111
   zustand zu: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 - C:\Program Files\Google\Chrome\Application\chrome.exe
-film a_chrome.exe_auf: 8 bilder, ms: 0 348 871 1390 1917 2456 2999 3526
+film a_chrome.exe_auf: 77 bilder, ms: 0 49 65 82 127 143 190 207 222 269 300 316 347 377 394 410 427 458 473 521 551 568 599 628 660 691 707 935 1060 1077 1107 1123 1139 1186 1203 1233 1476 1966 1969 2043 2073 2104 2134 2164 2181 2211 2242 2272 2302 2332 2349 2410 2440 2456 2533 2811 2827 2843 2859 2920 2951 2981 3073 3592 3670 3701 3716 3750 3796 3799 3843 3846 3873 3936 3951 3986 4000
   zustand offen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film b_chrome.exe_min: 27 bilder, ms: 0 12 35 50 96 111 159 174 222 241 267 287 321 339 368 402 461 495 503 546 588 606 675 678 724 777 780
-film c_chrome.exe_zurueck: 30 bilder, ms: 0 37 41 52 89 104 151 166 184 200 216 232 247 298 327 393 405 488 624 650 659 664 710 755 799 815 846 876 891 938
+film b_chrome.exe_min: 24 bilder, ms: 0 62 97 129 144 160 191 206 238 301 351 377 380 434 472 492 536 562 620 623 629 691 740 981
+film c_chrome.exe_zurueck: 24 bilder, ms: 0 41 45 88 119 150 153 228 242 304 336 367 440 459 528 602 676 756 820 881 945 977 1005 1044
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film d_chrome.exe_zu: 42 bilder, ms: 0 5 29 71 74 149 152 194 210 272 287 307 371 401 410 462 492 523 538 566 616 647 677 694 758 765 781 821 855 870 898 913 933 963 981 995 1044 1060 1074 1124 1139 1156
+[1088:2496:1228/044157.784:ERROR:mojo\public\cpp\bindings\lib\interface_endpoint_client.cc:647] Message 1640661726 rejected by interface blink.mojom.FrameWidgetHost
+film d_chrome.exe_zu: 24 bilder, ms: 0 60 108 137 166 169 206 266 290 325 337 357 387 418 435 465 484 536 574 577 607 637 666 1154
   zustand zu: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 sauber beendet: true
 ERGEBNIS: alle Fenster wieder normal
@@ -72,13 +105,13 @@ ERGEBNIS: alle Fenster wieder normal
 - erst installiert
 Entfernen.exe flaschengeist.exe 
     Flaschengeist    REG_SZ    "C:\Users\runneradmin\AppData\Local\Programs\Flaschengeist\flaschengeist.exe"
-flaschengeist.exe            10500 Console                    2     51,948 K
-flaschengeist.exe             2492 Console                    2     17,708 K
+flaschengeist.exe             1816 Console                    2     50,972 K
+flaschengeist.exe             6080 Console                    2     17,256 K
 - nochmal installiert
 Entfernen.exe flaschengeist.exe 
     Flaschengeist    REG_SZ    "C:\Users\runneradmin\AppData\Local\Programs\Flaschengeist\flaschengeist.exe"
-flaschengeist.exe             8300 Console                    2     51,652 K
-flaschengeist.exe             3368 Console                    2     17,444 K
+flaschengeist.exe             3900 Console                    2     50,944 K
+flaschengeist.exe             9560 Console                    2     17,316 K
 - entfernt
 ls: cannot access 'C:\Users\runneradmin\AppData\Local/Programs/Flaschengeist': No such file or directory 
 kein Autostart
