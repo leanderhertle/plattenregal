@@ -398,6 +398,7 @@ impl Geist {
         m.rahmen = rahmen;
         m.massstab = massstab;
         m.offen = true;
+        m.geflogen = false;
         let bild = if neu { None } else { m.bild.clone() };
         let ziel = self.ziel_fuer(h, if neu { ms(6000) } else { ms(1200) }, !neu);
         let live = Aufnahme::neu(self.g.as_ref().unwrap(), h);
