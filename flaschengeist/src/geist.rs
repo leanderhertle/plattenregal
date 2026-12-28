@@ -35,6 +35,8 @@ struct Merker {
     massstab: f32,
     symbol: Option<POINT>,
     offen: bool,
+    /// Fürs Minimieren schon geflogen. Träge Programme melden es erst, wenn der Flug längst läuft.
+    geflogen: bool,
     zweifel: u8,
     /// So lange wird nachgesehen, ob das Programm unseren Ebenen-Stil versehentlich wieder gesetzt hat.
     ebene_bis: Option<Instant>,
@@ -199,7 +201,7 @@ impl Geist {
             bild: None, bild_zeit: Instant::now(),
             rahmen: fenster::rahmen(h).unwrap_or_default(),
             massstab: fenster::massstab(h),
-            symbol: None, offen, zweifel: 0, ebene_bis: None,
+            symbol: None, offen, geflogen: false, zweifel: 0, ebene_bis: None,
         })
     }
 
@@ -225,7 +227,10 @@ impl Geist {
         match e {
             Ereignis::Vorne(h) => self.nach_vorne(h),
             Ereignis::Minimiert(h) => self.hinein(h, true),
-            Ereignis::Zurueck(h) => self.heraus(h, false),
+            Ereignis::Zurueck(h) => {
+                if let Some(m) = self.fenster.get_mut(&(h.0 as isize)) { m.geflogen = false; }
+                self.heraus(h, false)
+            }
             Ereignis::Erschienen(h) => {
                 let k = h.0 as isize;
                 if self.fenster.get(&k).is_some_and(|m| m.offen) { return; }
@@ -327,6 +332,7 @@ impl Geist {
         let start = Instant::now();
         let k = h.0 as isize;
         if !self.fenster.contains_key(&k) || self.ausgenommen(h) { return; }
+        if minimieren && std::mem::replace(&mut self.fenster.get_mut(&k).unwrap().geflogen, true) { return; }
         // Mitten im Herauskommen umgedreht: einfach zurückfliegen.
         if let Some(i) = self.fluege.iter().position(|f| f.hwnd == h) {
             let f = &mut self.fluege[i];
@@ -537,6 +543,12 @@ impl Geist {
             if let Some(m) = self.fenster.get_mut(&h) { m.symbol = Some(p); }
         }
         self.pruefe_versteckte();
+        // Nicht auf die Meldung warten: Die kommt erst, wenn das Programm mit dem Minimieren fertig ist.
+        for h in [Some(self.vorne), self.bereit.as_ref().map(|b| b.hwnd)].into_iter().flatten() {
+            if self.fenster.get(&(h.0 as isize)).is_some_and(|m| m.offen && !m.geflogen) && fenster::minimiert(h) {
+                self.hinein(h, true);
+            }
+        }
         let faellig: Vec<_> = self.schrumpfen.extract_if(.., |s| s.0 <= Instant::now()).collect();
         for (_, k) in faellig {
             if k != self.vorne.0 as isize && !self.fluege.iter().any(|f| f.hwnd.0 as isize == k) { self.schrumpfe(k); }
