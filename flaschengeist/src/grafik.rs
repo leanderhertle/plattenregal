@@ -127,6 +127,13 @@ impl Grafik {
                 Some(&mut s),
             )?;
             ctx.PSSetSamplers(0, Some(&[s]));
+            // Das Rechteck darf in jede Richtung aufgespannt sein.
+            let mut r = None;
+            geraet.CreateRasterizerState(
+                &D3D11_RASTERIZER_DESC { FillMode: D3D11_FILL_SOLID, CullMode: D3D11_CULL_NONE, ..Default::default() },
+                Some(&mut r),
+            )?;
+            ctx.RSSetState(r.as_ref());
             Ok(Self {
                 geraet, ctx, winrt, dxgi, fabrik, dcomp,
                 vs: vs.unwrap(), ps: ps.unwrap(), konstanten: konstanten.unwrap(),

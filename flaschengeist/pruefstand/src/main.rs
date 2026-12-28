@@ -146,6 +146,10 @@ fn main() { unsafe {
     let g = g.unwrap();
     let b = GetSystemMetrics(SM_CXSCREEN); let hh = GetSystemMetrics(SM_CYSCREEN);
     maus(b/2, hh/2);
+    // Startmenü zu, falls es nach dem Anmelden offen steht.
+    let esc = || { keybd_event(VK_ESCAPE.0 as u8, 0, KEYBD_EVENT_FLAGS(0), 0); keybd_event(VK_ESCAPE.0 as u8, 0, KEYEVENTF_KEYUP, 0); };
+    esc(); pump(Duration::from_millis(600)); 
+    println!("vorne: {:?}", { let mut p = [0u16; 128]; let n = GetClassNameW(GetForegroundWindow(), &mut p); String::from_utf16_lossy(&p[..n as usize]) });
     let mut alles = true;
 
     println!("== Ablauf mit normalem Tempo");

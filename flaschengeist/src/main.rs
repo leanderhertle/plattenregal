@@ -181,20 +181,28 @@ fn main() {
             SetWinEventHook(a, b, None, Some(hoere), 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
         }
         let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
-        let mut takt = 60;
+        let (mut takt, mut faellig) = (60, false);
         SetTimer(Some(h), 1, takt, None);
         let mut m = MSG::default();
         'lauf: loop {
             if !geist.fliegt() {
                 // Schläft, bis Windows etwas meldet.
                 if !GetMessageW(&mut m, None, 0, 0).as_bool() { break; }
-                verteile(&m, h, &mut geist, &mut takt);
+                faellig |= verteile(&m, h);
             }
             while PeekMessageW(&mut m, None, 0, 0, PM_REMOVE).as_bool() {
                 if m.message == WM_QUIT { break 'lauf; }
-                verteile(&m, h, &mut geist, &mut takt);
+                faellig |= verteile(&m, h);
             }
             while let Some(e) = POST.with(|p| p.borrow_mut().pop_front()) { geist.ereignis(e); }
+            // Erst die Ereignisse, dann der Blick: Sonst räumt er weg, was der Flug gleich braucht.
+            if std::mem::take(&mut faellig) {
+                let neu = geist.blick();
+                if neu != takt {
+                    takt = neu;
+                    SetTimer(Some(h), 1, takt, None);
+                }
+            }
             while let Some(w) = WUNSCH.with(|q| q.borrow_mut().pop_front()) {
                 let w = if w == WM_MENUE as usize { menue(h, &geist) } else { w };
                 match w {
@@ -223,17 +231,12 @@ fn main() {
     }
 }
 
-unsafe fn verteile(m: &MSG, h: HWND, geist: &mut Geist, takt: &mut u32) {
+/// Gibt weiter, was Windows meldet. Wahr, wenn der Wecker für den nächsten Blick geklingelt hat.
+unsafe fn verteile(m: &MSG, h: HWND) -> bool {
     unsafe {
-        if m.message == WM_TIMER && m.hwnd == h {
-            let neu = geist.blick();
-            if neu != *takt {
-                *takt = neu;
-                SetTimer(Some(h), 1, neu, None);
-            }
-            return;
-        }
+        if m.message == WM_TIMER && m.hwnd == h { return true; }
         let _ = TranslateMessage(m);
         DispatchMessageW(m);
+        false
     }
 }

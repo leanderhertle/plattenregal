@@ -113,6 +113,7 @@ fn suche(uia: &IUIAutomation, f: &Frage) -> Result<Option<POINT>> {
         )?;
         for h in leistenfenster(&f.streifen) {
             let Ok(e) = uia.ElementFromHandle(h) else { continue };
+            crate::log!("  Leiste {}", fenster::klasse(h));
             let Ok(alle) = e.FindAllBuildCache(TreeScope_Descendants, &was, &merk) else { continue };
             for i in 0..alle.Length()?.min(400) {
                 let k = alle.GetElement(i)?;
@@ -122,6 +123,7 @@ fn suche(uia: &IUIAutomation, f: &Frage) -> Result<Option<POINT>> {
                 }
                 let name = k.CachedName().map(|s| String::from_utf16_lossy(&s).to_lowercase()).unwrap_or_default();
                 let id = k.CachedAutomationId().map(|s| String::from_utf16_lossy(&s).to_lowercase()).unwrap_or_default();
+                crate::log!("    {name} | {id} | {r:?}");
                 let mut punkte = 0;
                 if !kennung.is_empty() && id.ends_with(&kennung) { punkte += 100; }
                 if !datei.is_empty() && id.ends_with(&datei) { punkte += 90; }
@@ -134,6 +136,7 @@ fn suche(uia: &IUIAutomation, f: &Frage) -> Result<Option<POINT>> {
             }
         }
     }
+    crate::log!("  gesucht {datei} {namen:?} {kennung:?} -> {bester:?}");
     Ok(bester.map(|b| mitte(&b.1)))
 }
 
