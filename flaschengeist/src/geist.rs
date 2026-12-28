@@ -79,6 +79,12 @@ pub struct Geist {
     bereit: Option<Bereit>,
     /// Leere Bühne auf Vorrat, damit ein Flug ohne Anlauf beginnt. Wird nach einer Minute Ruhe weggeräumt.
     vorrat: Option<Buehne>,
+    /// Knopf gedrückt: Ab jetzt gilt das Bild von davor. Viele Programme leeren ihr Fenster,
+    /// bevor sie es schließen, und das ergäbe ein weißes Aufblitzen.
+    eingefroren: Option<Instant>,
+    /// Die bereite Bühne liegt schon vorn, seit der Knopf gedrückt ist. Zeitpunkt des Loslassens, falls schon geschehen.
+    gehoben: Option<Option<Instant>>,
+    schrumpfen: Vec<(Instant, isize)>,
     vorne: HWND,
     foto_faellig: Option<Instant>,
     klick: Option<(Instant, POINT)>,
@@ -140,7 +146,7 @@ impl Geist {
         let mut s = Self {
             g: None, e,
             fenster: HashMap::new(), fluege: vec![],
-            live: None, live_seit: jetzt, live_hat_bild: false, bereit: None, vorrat: None,
+            live: None, live_seit: jetzt, live_hat_bild: false, bereit: None, vorrat: None, eingefroren: None, gehoben: None, schrumpfen: vec![],
             vorne: HWND::default(), foto_faellig: None, klick: None, sonderfall: None,
             gemerkt: HashMap::new(), sucher: Sucher::neu(),
             dehnung: std::env::var("FLASCHENGEIST_DEHNUNG").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0),
@@ -171,6 +177,8 @@ impl Geist {
         self.fluege.clear();
         self.bereit = None;
         self.vorrat = None;
+        self.gehoben = None;
+        self.eingefroren = None;
         self.live = None;
         fenster::alles_zurueck();
         self.sonderfall = None;
@@ -250,9 +258,14 @@ impl Geist {
     fn nach_vorne(&mut self, h: HWND) {
         if !fenster::ist_programm(h) || fenster::verhuellt(h) { return; }
         if self.vorne != h {
-            // Das Bild des bisherigen Fensters bleibt klein im Speicher.
-            let alt = self.vorne.0 as isize;
-            self.schrumpfe(alt);
+            // Das Bild des bisherigen Fensters bleibt klein im Speicher. Aber erst gleich: Beim Schließen
+            // kommt das nächste Fenster oft nach vorn, bevor das alte ganz weg ist.
+            self.schrumpfen.push((Instant::now() + ms(1500), self.vorne.0 as isize));
+            // Zum Beispiel die Frage, ob gespeichert werden soll. Die darf nicht verdeckt sein.
+            if self.gehoben.is_some() && fenster::lebt(self.vorne) && fenster::prozess(self.vorne) == fenster::prozess(h) {
+                self.bereit = None;
+                self.gehoben = None;
+            }
         }
         self.vorne = h;
         self.merke(h);
@@ -316,7 +329,6 @@ impl Geist {
         if !self.fenster.contains_key(&k) || self.ausgenommen(h) { return; }
         // Mitten im Herauskommen umgedreht: einfach zurückfliegen.
         if let Some(i) = self.fluege.iter().position(|f| f.hwnd == h) {
-            if minimieren && !fenster::verstecke(h) { self.fluege.remove(i); return; }
             let f = &mut self.fluege[i];
             f.hinein = true;
             f.live = None;
@@ -325,18 +337,25 @@ impl Geist {
             self.fluege.remove(i);
         }
         if minimieren {
-            if !fenster::verstecke(h) { return; }
-            fenster::windows_animation(h, false);
+            // Durchsichtig wird das Fenster erst nach der Landung, denn dabei muss das Programm mitmachen,
+            // und das ist beim Minimieren oft noch beschäftigt. Der Flug würde so lange stehen bleiben.
+            if !fenster::windows_animation(h, false) { return; }
         }
         // Allerneuestes Bild, falls gerade aufgenommen wird.
         let g = self.g.as_ref().unwrap();
         let m = self.fenster.get_mut(&k).unwrap();
         if let Some(mut l) = self.live.take_if(|l| l.hwnd == h) {
-            let _ = l.hole(g, &mut m.bild);
+            if minimieren && self.eingefroren.is_none() { let _ = l.hole(g, &mut m.bild); }
         }
-        let Some(bild) = m.bild.clone() else { log!("kein Bild von {}", m.programm); return };
+        self.eingefroren = None;
+        self.gehoben = None;
         let rahmen = m.rahmen;
-        if fenster::breite(&rahmen) < 120 || fenster::hoehe(&rahmen) < 60 || self.fluege.len() >= 4 { return; }
+        let klein = fenster::breite(&rahmen) < 120 || fenster::hoehe(&rahmen) < 60;
+        let Some(bild) = m.bild.clone().filter(|_| !klein && self.fluege.len() < 4) else {
+            log!("kein Flug von {}", m.programm);
+            if minimieren { fenster::verstecke(h); }
+            return;
+        };
         let ziel = self.ziel_fuer(h, ms(1200), minimieren);
         let bereit = self.bereit.take().filter(|b| b.hwnd == h && b.rahmen == rahmen).map(|b| b.buehne);
         let vorbereitet = bereit.is_some();
@@ -349,6 +368,7 @@ impl Geist {
         if let Some(f) = self.fluege.iter_mut().find(|f| f.hwnd == h) {
             f.hinein = false;
             f.echt = true;
+            fenster::verstecke(h);
             if f.live.is_none() { f.live = Aufnahme::neu(self.g.as_ref().unwrap(), h).ok(); }
             return;
         }
@@ -447,7 +467,9 @@ impl Geist {
             let dt = f.zuletzt.elapsed().min(ms(100));
             f.zuletzt = Instant::now();
             if f.bilder > 0 { f.laengstes = f.laengstes.max(dt); }
-            let weg = if f.bilder == 0 { 0.0 } else { dt.as_secs_f32() / dauer };
+            let weg = if f.bilder == 0 && !f.hinein { 0.0 } else { dt.as_secs_f32() / dauer };
+            // Beim Zumachen zügig loslegen, sonst wirkt der sanfte Anfang wie ein Haken.
+            let weg = if f.hinein { weg * (1.0 + 1.5 * (1.0 - f.lage / 0.3).max(0.0)) } else { weg };
             f.bilder += 1;
             f.lage = (f.lage + if f.hinein { weg } else { -weg }).clamp(0.0, 1.0);
             let k = form(f.lage, f.rahmen, f.ziel, f.buehne.rechteck, m);
@@ -491,6 +513,8 @@ impl Geist {
         if f.hinein {
             self.lege_zurueck(f.buehne);
             self.schrumpfe(k);
+            // Jetzt in Ruhe durchsichtig machen, damit es beim Zurückholen nicht vorblitzt.
+            if f.echt && fenster::minimiert(f.hwnd) { fenster::verstecke(f.hwnd); }
             return;
         }
         if f.echt && fenster::lebt(f.hwnd) {
@@ -513,6 +537,10 @@ impl Geist {
             if let Some(m) = self.fenster.get_mut(&h) { m.symbol = Some(p); }
         }
         self.pruefe_versteckte();
+        let faellig: Vec<_> = self.schrumpfen.extract_if(.., |s| s.0 <= Instant::now()).collect();
+        for (_, k) in faellig {
+            if k != self.vorne.0 as isize && !self.fluege.iter().any(|f| f.hwnd.0 as isize == k) { self.schrumpfe(k); }
+        }
 
         let ruhe = unsafe {
             let mut l = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
@@ -563,10 +591,30 @@ impl Geist {
                 self.foto_faellig = Some(Instant::now());
             }
         }
+        let gedrueckt = taste(VK_LBUTTON);
+        if wach.is_some() && (gedrueckt && titel.is_none_or(|_| knopf.is_some()) || alt && taste(VK_F4)) {
+            self.eingefroren = Some(Instant::now());
+        }
+        if self.eingefroren.is_some_and(|t| t.elapsed() > ms(1500)) { self.eingefroren = None; }
+        // Mit dem Drücken kommt die Bühne mit dem gleichen Bild nach vorn. Wenn das Fenster dann verschwindet,
+        // ist sie schon da, auch wenn sich sofort ein anderes Fenster davor drängt.
+        match (self.gehoben, knopf) {
+            (None, Some(h)) if gedrueckt && self.bereit.as_ref().is_some_and(|b| b.hwnd == h) => {
+                self.bereit.as_ref().unwrap().buehne.zeige();
+                self.gehoben = Some(None);
+            }
+            (Some(None), Some(_)) if !gedrueckt => self.gehoben = Some(Some(Instant::now())),
+            (Some(Some(t)), _) if t.elapsed() < ms(250) => {}
+            (Some(None), Some(_)) | (None, _) => {}
+            // Daneben losgelassen, oder das Programm lässt sich Zeit.
+            _ => { self.gehoben = None; self.bereit = None; }
+        }
+
         let foto = self.foto_faellig.is_some_and(|t| t <= Instant::now()) && wach.is_none() && self.brauchbar(vorne);
         if self.foto_faellig.is_some() && !self.brauchbar(vorne) { self.foto_faellig = None; }
         let will = wach.or(foto.then_some(vorne)).filter(|_| self.fluege.is_empty());
-        if let Err(e) = self.fotografiere(will, wach.is_none()) { log!("Foto: {e:?}"); self.live = None; self.foto_faellig = None; }
+        if self.eingefroren.is_some() {}
+        else if let Err(e) = self.fotografiere(will, wach.is_none()) { log!("Foto: {e:?}"); self.live = None; self.foto_faellig = None; }
         if ruhe > 60_000 { self.vorrat = None; }
         else if ruhe < 5000 && self.vorrat.is_none() && self.bereit.is_none() && self.fluege.is_empty() {
             if let Some(m) = self.fenster.get(&(vorne.0 as isize)) {
@@ -576,9 +624,10 @@ impl Geist {
         }
         // Auch Alt+F4 und der Klick in die Leiste treffen das vordere Fenster gleich.
         let hinter = knopf.or(wach.filter(|_| titel.is_none() && !win));
-        if let Err(e) = self.halte_bereit(hinter) { log!("Bereit: {e:?}"); self.bereit = None; }
+        if self.gehoben.is_some() {}
+        else if let Err(e) = self.halte_bereit(hinter) { log!("Bereit: {e:?}"); self.bereit = None; }
 
-        if self.live.is_some() { 30 } else if ruhe < 1500 { 60 } else if ruhe < 10000 { 200 } else { 500 }
+        if knopf.is_some() { 15 } else if self.live.is_some() { 30 } else if ruhe < 1500 { 60 } else if ruhe < 10000 { 200 } else { 500 }
     }
 
     fn brauchbar(&self, h: HWND) -> bool {
@@ -626,7 +675,7 @@ impl Geist {
                 None => Buehne::neu(g, flaeche)?,
             };
             self.bereit = Some(Bereit { hwnd: h, rahmen: m.rahmen, buehne });
-        } else if m.bild_zeit.elapsed() > ms(50) {
+        } else if self.eingefroren.is_some() || m.bild_zeit.elapsed() > ms(50) {
             return Ok(());
         }
         let b = self.bereit.as_ref().unwrap();

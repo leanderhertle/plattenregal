@@ -26,7 +26,7 @@ jobs:
           taskkill //F //IM CloudExperienceHostBroker.exe >> protokoll.txt 2>&1 || true
           reg add "HKCU\Control Panel\Desktop\WindowMetrics" //v MinAnimate //t REG_SZ //d 1 //f > /dev/null
           sleep 3
-          timeout 300 ./pruefstand.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
+          timeout 400 ./pruefstand.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
           echo "== Installer" >> protokoll.txt
           S=$(ls Flaschengeist_*_Setup.exe); O="$LOCALAPPDATA/Programs/Flaschengeist"
           pruefe() { (ls "$O" 2>&1 || true) | tr '\n' ' '; echo; reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" 2>&1 | grep -i flasch || echo "kein Autostart"; tasklist | grep -i flasch || echo "laeuft nicht"; }

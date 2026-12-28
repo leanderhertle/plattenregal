@@ -191,19 +191,21 @@ pub fn loese_fremde_ebene(h: HWND) -> bool {
 }
 
 /// Schaltet die Windows-eigene Animation für ein Fenster ab, solange unsere sie ersetzt.
-pub fn windows_animation(h: HWND, an: bool) {
+/// Falsch, wenn wir an das Fenster nicht herankommen, etwa bei Administratorrechten.
+pub fn windows_animation(h: HWND, an: bool) -> bool {
     unsafe {
         let ist_aus = !GetPropW(h, ANIMATION_AUS).is_invalid();
         if ist_aus != an {
-            return;
+            return true;
         }
         let aus = BOOL::from(!an);
         if an {
             let _ = RemovePropW(h, ANIMATION_AUS);
         } else if SetPropW(h, ANIMATION_AUS, Some(HANDLE(1 as _))).is_err() {
-            return;
+            return false;
         }
         let _ = DwmSetWindowAttribute(h, DWMWA_TRANSITIONS_FORCEDISABLED, &aus as *const _ as _, 4);
+        true
     }
 }
 

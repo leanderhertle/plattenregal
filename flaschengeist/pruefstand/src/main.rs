@@ -36,6 +36,13 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 let _ = EndPaint(h, &ps);
                 LRESULT(0)
             }
+            // Träges Programm: beim Minimieren beschäftigt, beim Schließen erst weiß und dann weg.
+            WM_SIZE if w.0 == 1 && std::env::var_os("TRAEGE").is_some() => { std::thread::sleep(Duration::from_millis(250)); LRESULT(0) }
+            WM_CLOSE if std::env::var_os("TRAEGE").is_some() => {
+                let dc = GetDC(Some(h)); let mut r = RECT::default(); let _ = GetClientRect(h, &mut r);
+                FillRect(dc, &r, HBRUSH(GetStockObject(WHITE_BRUSH).0)); ReleaseDC(Some(h), dc); let _ = GdiFlush();
+                std::thread::sleep(Duration::from_millis(120)); let _ = DestroyWindow(h); LRESULT(0)
+            }
             WM_DESTROY => { PostQuitMessage(0); LRESULT(0) }
             _ => DefWindowProcW(h, m, w, l),
         }
@@ -112,6 +119,19 @@ fn voll(name: &str, f: &Film) {
     let mut e = png::Encoder::new(std::fs::File::create(format!("aus/{name}.png")).unwrap(), f.w, f.h); e.set_color(png::ColorType::Rgb);
     e.write_header().unwrap().write_image_data(&v).unwrap();
 }
+/// Ein Zeichen je Bild: = unverändert, W weiß, L Lücke (Hintergrund ohne Fenster), x Flug.
+fn folge(was: &str, f: &Film) {
+    let px = |b: &Vec<u8>, x: u32, y: u32| { let i = ((y * f.w + x) * 4) as usize; [b[i], b[i + 1], b[i + 2]] };
+    let orte = [(150, 150), (400, 300), (650, 460)];
+    let letzt = &f.bilder.last().unwrap().1; let erst = &f.bilder[0].1;
+    let gleich = |a: &Vec<u8>, b: &Vec<u8>| orte.iter().all(|&(x, y)| px(a, x, y).iter().zip(px(b, x, y)).all(|(p, q)| p.abs_diff(q) < 12));
+    let mut s = String::new(); let mut vorher = ' ';
+    for (t, b) in &f.bilder {
+        let c = if gleich(b, erst) { '=' } else if orte.iter().filter(|&&(x, y)| px(b, x, y).iter().all(|&v| v > 235)).count() >= 2 { 'W' } else if gleich(b, letzt) { 'L' } else { 'x' };
+        if c != vorher { s += &format!(" {}@{c}", t.as_millis()); vorher = c; }
+    }
+    println!("  FOLGE {was}:{s}");
+}
 unsafe fn zustand(was: &str, h: HWND) -> bool { unsafe {
     let ex = GetWindowLongPtrW(h, GWL_EXSTYLE); let mut a = 255u8;
     let _ = GetLayeredWindowAttributes(h, None, Some(&mut a), None);
@@ -159,6 +179,21 @@ fn main() { unsafe {
     println!("vorne: {:?}", { let mut p = [0u16; 128]; let n = GetClassNameW(GetForegroundWindow(), &mut p); String::from_utf16_lossy(&p[..n as usize]) });
     let mut alles = true;
 
+    for (exe, art) in [("./alt.exe", "alt"), ("./flaschengeist.exe", "neu")] {
+        println!("== Zumachen, {art}");
+        let mut fg = std::process::Command::new(exe).env("FLASCHENGEIST_PROTOKOLL", format!("aus/zu_{art}.txt")).spawn().unwrap(); pump(Duration::from_millis(1800));
+        for runde in 0..3 {
+            let mut k = std::process::Command::new(std::env::current_exe().unwrap()).arg("opfer").env("TRAEGE", "1").spawn().unwrap();
+            let o = finde(w!("Opfer"), 5); pump(Duration::from_millis(1500));
+            let r = rahmen(o); maus(r.right - 115, r.top + 15); pump(Duration::from_millis(500));
+            let f = film(&g, 900, || klick()); sichere(&format!("z_{art}_min{runde}"), &f); folge("min", &f);
+            maus(b/2, hh/2); let _ = ShowWindowAsync(o, SW_RESTORE); pump(Duration::from_millis(1300)); let ok = zustand("zurueck", o); if art == "neu" { alles &= ok; }
+            maus(r.right - 20, r.top + 15); pump(Duration::from_millis(500));
+            let f = film(&g, 900, || klick()); sichere(&format!("z_{art}_zu{runde}"), &f); folge("zu", &f);
+            maus(b/2, hh/2); let _ = k.kill(); pump(Duration::from_millis(300));
+        }
+        let h = FindWindowW(w!("FlaschengeistZentrale"), None).unwrap_or_default(); let _ = PostMessageW(Some(h), WM_CLOSE, WPARAM(0), LPARAM(0)); pump(Duration::from_millis(700)); let _ = fg.kill();
+    }
     println!("== Ablauf mit normalem Tempo");
     let mut fg = geist("1", "aus/geist1.txt"); let ph = HANDLE(std::os::windows::io::AsRawHandle::as_raw_handle(&fg));
     pump(Duration::from_millis(2500));
