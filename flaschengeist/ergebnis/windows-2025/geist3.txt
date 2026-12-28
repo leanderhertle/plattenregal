@@ -1,445 +1,446 @@
-      0.0   Leiste Shell_TrayWnd
-     16.7     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-     16.8     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-     17.0     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-     17.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-     17.4     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-     17.5     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-     17.7     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-     17.9     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-     17.9      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-     18.0     network network
+      0.0 rahmenlos erlaubt: Ok(false)
+      7.5   Leiste Shell_TrayWnd
+     36.9     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+     37.2     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+     37.3     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+     37.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+     37.6     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+     37.8     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+     38.1     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+     38.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+     38.2      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+     38.2     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-     18.0     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-     18.0     clock 4:04 am
+     38.3     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+     38.3     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-     18.1     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-     18.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-     18.4   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-   2645.8   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-   2660.0 heraus c:\windows\system32\notepad.exe neu=true
-   2662.3   Leiste Shell_TrayWnd
-   2678.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-   2678.7     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-   2678.8     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-   2678.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-   2678.9     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-   2678.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-   2678.9     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-   2679.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-   2679.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-   2679.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-   2679.1     network network
+     38.4     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+     38.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+     38.8   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   3667.5   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   3688.8 heraus c:\windows\system32\notepad.exe neu=true
+   3691.8   Leiste Shell_TrayWnd
+   3729.1     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   3729.2     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   3729.3     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   3729.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   3729.4     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   3729.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   3729.5     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   3729.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   3729.6     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   3729.6      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   3729.7     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-   2679.1     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-   2679.2     clock 4:04 am
+   3729.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   3729.8     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-   2679.2     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-   2679.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   2679.5   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-   3145.3 fertig hinein=false bilder=15 in 485.2839ms laengstes=45.7517ms
-   3172.2   Leiste Shell_TrayWnd
-   3190.8     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-   3190.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-   3190.9     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-   3191.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-   3191.6     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-   3191.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-   3191.7     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-   3191.8     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-   3191.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-   3191.9      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-   3191.9     network network
+   3729.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   3729.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   3730.2   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   4226.2 fertig hinein=false bilder=14 in 537.4219ms laengstes=38.5805ms
+   4270.1   Leiste Shell_TrayWnd
+   4306.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   4306.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   4307.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   4307.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   4307.2     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   4307.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   4307.3     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   4307.4     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   4307.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   4307.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   4307.6     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-   3192.0     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-   3192.0     clock 4:04 am
+   4307.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   4307.8     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-   3192.0     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-   3192.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   3192.4   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-   8658.8   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-   8660.1 hinein c:\windows\system32\notepad.exe nach 1.554ms vorbereitet=false
-   8666.9   Leiste Shell_TrayWnd
-   8686.1     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-   8686.2     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-   8686.2     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-   8686.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-   8686.3     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-   8686.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-   8686.4     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-   8686.4     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-   8686.4     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-   8686.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-   8686.5     network network
+   4307.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   4308.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   4308.5   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   8677.8   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   8678.5 hinein c:\windows\system32\notepad.exe nach 1.228ms vorbereitet=false
+   8693.4   Leiste Shell_TrayWnd
+   8732.3     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   8732.4     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   8732.5     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   8732.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   8732.6     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   8732.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   8732.7     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   8732.7     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   8732.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   8732.8      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   8732.9     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-   8686.5     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-   8686.6     clock 4:04 am
+   8732.9     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   8733.0     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-   8686.6     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-   8686.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   8686.9   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
-   9159.0 fertig hinein=true bilder=15 in 499.3668ms laengstes=74.8478ms
-  10252.7   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  10254.7   Leiste Shell_TrayWnd
-  10269.2 heraus c:\windows\system32\notepad.exe neu=false
-  10277.5     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  10277.6     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  10277.7     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  10277.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  10277.8     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  10277.8     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  10277.9     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  10277.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  10278.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  10278.0      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  10278.0     network network
+   8733.0     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   8733.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   8733.5   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+   9182.3 fertig hinein=true bilder=11 in 504.3859ms laengstes=63.8316ms
+  10296.9   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  10300.3   Leiste Shell_TrayWnd
+  10323.0 heraus c:\windows\system32\notepad.exe neu=false
+  10340.6     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  10340.7     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  10340.7     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  10340.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  10340.9     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  10340.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  10341.0     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  10341.1     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  10341.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  10341.2      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  10341.3     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  10278.1     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  10278.1     clock 4:04 am
+  10341.3     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  10341.4     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  10278.2     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  10278.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  10278.8   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  10715.8 fertig hinein=false bilder=22 in 446.5629ms laengstes=31.2125ms
-  10765.3   Leiste Shell_TrayWnd
-  10782.4     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  10782.5     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  10782.5     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  10782.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  10782.6     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  10782.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  10782.7     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  10782.7     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  10782.7     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  10782.8      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  10782.8     network network
+  10341.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  10341.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  10342.0   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  10783.6 fertig hinein=false bilder=13 in 460.6502ms laengstes=47.0143ms
+  10842.8   Leiste Shell_TrayWnd
+  10885.6     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  10885.7     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  10885.7     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  10885.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  10885.8     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  10885.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  10886.0     notepad - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\notepad.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  10886.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  10886.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  10886.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  10886.2     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  10782.8     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  10782.9     clock 4:04 am
+  10886.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  10886.3     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  10782.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  10783.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  10783.2   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  12267.3   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  12268.4 hinein c:\windows\system32\notepad.exe nach 1.1705ms vorbereitet=false
-  12274.9   Leiste Shell_TrayWnd
-  12293.3     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  12293.4     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  12293.4     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  12293.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  12293.5     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  12293.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  12293.6     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  12293.6     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  12293.7      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  12293.7     network network
+  10886.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  10886.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  10886.8   gesucht notepad.exe ["notepad", "notepad"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  12309.2   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  12310.0 hinein c:\windows\system32\notepad.exe nach 729.6µs vorbereitet=false
+  12313.1   Leiste Shell_TrayWnd
+  12350.6     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  12350.7     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  12350.8     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  12350.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  12350.9     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  12351.0     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  12351.1     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  12351.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  12351.2      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  12351.3     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  12293.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  12293.8     clock 4:04 am
+  12351.3     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  12351.4     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  12293.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  12293.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  12294.1   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  12757.2 fertig hinein=true bilder=17 in 489.0887ms laengstes=46.5174ms
-  14359.0   Leiste Shell_TrayWnd
-  14380.0     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  14380.1     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  14380.1     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  14380.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  14380.2     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  14380.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  14380.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  14380.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  14380.4      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  14380.4     network network
+  12351.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  12351.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  12352.0   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  12850.2 fertig hinein=true bilder=15 in 540.8605ms laengstes=48.1497ms
+  14361.7   Leiste Shell_TrayWnd
+  14393.4     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  14393.4     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  14393.5     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  14393.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  14393.6     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  14393.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  14393.7     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  14393.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  14393.8      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  14393.9     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  14380.5     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  14380.5     clock 4:04 am
+  14394.0     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  14394.0     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  14380.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  14380.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  14380.9   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((90, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
-  16685.6   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
-  16703.9 heraus c:\windows\explorer.exe neu=true
-  17195.7 fertig hinein=false bilder=15 in 491.8281ms laengstes=48.1394ms
-  17245.2   Leiste Shell_TrayWnd
-  17263.6     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  17263.7     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  17263.7     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  17263.7     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  17263.8     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  17263.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  17263.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  17263.9     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  17264.0      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  17264.0     network network
+  14394.1     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  14394.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  14394.7   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((90, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
+  16359.9   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  16428.7 heraus c:\windows\explorer.exe neu=true
+  16951.2 fertig hinein=false bilder=13 in 522.4102ms laengstes=46.8073ms
+  17070.5   Leiste Shell_TrayWnd
+  17114.4     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  17114.5     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  17114.6     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  17114.7     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  17114.8     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  17114.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  17114.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  17115.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  17115.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  17115.1     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  17264.0     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  17264.1     clock 4:04 am
+  17115.1     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  17115.2     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  17264.1     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  17264.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  17264.4   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
-  19903.1   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
-  19904.4 hinein c:\windows\explorer.exe nach 1.8243ms vorbereitet=false
-  19911.3   Leiste Shell_TrayWnd
-  19930.2     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  19930.3     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  19930.3     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  19930.4     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  19930.4     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  19930.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  19930.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  19930.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  19930.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  19930.6     network network
+  17115.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  17115.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  17115.8   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
+  20369.9   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  20370.7 hinein c:\windows\explorer.exe nach 1.223ms vorbereitet=false
+  20381.7   Leiste Shell_TrayWnd
+  20413.5     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  20413.6     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  20413.7     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  20413.8     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  20413.9     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  20413.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  20414.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  20414.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  20414.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  20414.2     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  19930.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  19930.6     clock 4:04 am
+  20414.3     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  20414.4     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  19930.7     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  19930.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  19931.0   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  20419.7 fertig hinein=true bilder=18 in 515.6975ms laengstes=31.8898ms
-  21499.6   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
-  21501.8   Leiste Shell_TrayWnd
-  21516.2 heraus c:\windows\explorer.exe neu=false
-  21524.9     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  21525.0     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  21525.0     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  21525.1     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  21525.1     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  21525.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  21525.2     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  21525.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  21525.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  21525.4     network network
+  20414.4     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  20414.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  20415.0   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  20875.0 fertig hinein=true bilder=17 in 504.9857ms laengstes=45.9204ms
+  21519.5   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  21528.1   Leiste Shell_TrayWnd
+  21548.9 heraus c:\windows\explorer.exe neu=false
+  21586.8     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  21586.9     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  21586.9     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  21587.0     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  21587.1     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  21587.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  21587.2     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  21587.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  21587.4      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  21587.4     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  21525.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  21525.5     clock 4:04 am
+  21587.5     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  21587.6     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  21525.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  21525.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  21526.2   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
-  21975.9 fertig hinein=false bilder=14 in 459.7036ms laengstes=48.8598ms
-  22040.0   Leiste Shell_TrayWnd
-  22058.5     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  22058.6     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  22058.6     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  22058.7     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  22058.7     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  22058.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  22058.8     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  22058.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  22058.8      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  22058.9     network network
+  21587.7     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  21587.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  21588.2   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
+  21988.3 fertig hinein=false bilder=12 in 439.4273ms laengstes=80.7904ms
+  22028.9   Leiste Shell_TrayWnd
+  22065.0     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  22065.0     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  22065.1     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  22065.1     file explorer - 1 running window pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  22065.2     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  22065.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  22065.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  22065.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  22065.4      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  22065.4     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  22058.9     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  22058.9     clock 4:04 am
+  22065.5     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  22065.5     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  22059.0     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  22059.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  22059.2   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
-  24004.8   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
-  24009.3 hinein c:\windows\explorer.exe nach 4.547ms vorbereitet=false
-  24021.2   Leiste Shell_TrayWnd
-  24072.3     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  24072.4     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  24072.4     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  24072.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  24072.5     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  24072.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  24072.6     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  24072.7     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  24072.7      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  24072.8     network network
+  22065.6     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  22065.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  22066.0   gesucht explorer.exe ["windows explorer", "explorer"] "" -> Some((30, RECT { left: 600, top: 720, right: 644, bottom: 768 }))
+  24017.7   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  24018.4 hinein c:\windows\explorer.exe nach 748µs vorbereitet=false
+  24029.2   Leiste Shell_TrayWnd
+  24061.6     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  24061.7     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  24061.7     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  24061.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  24061.8     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  24061.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  24061.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  24062.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  24062.0      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  24062.1     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  24072.8     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  24072.9     clock 4:04 am
+  24062.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  24062.2     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  24072.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  24073.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  24073.4   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  24529.8 fertig hinein=true bilder=20 in 521.9113ms laengstes=66.8747ms
-  30639.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-  30678.2 heraus c:\program files\google\chrome\application\chrome.exe neu=true
-  30680.0   Leiste Shell_TrayWnd
-  30697.8     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  30697.8     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  30697.8     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  30697.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  30697.9     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  30697.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  30698.0     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  30698.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  30698.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  30698.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  30698.1     network network
+  24062.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  24062.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  24062.7   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  24570.3 fertig hinein=true bilder=15 in 552.556ms laengstes=64.6932ms
+  30687.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  30740.5 heraus c:\program files\google\chrome\application\chrome.exe neu=true
+  30744.1   Leiste Shell_TrayWnd
+  30780.8     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  30780.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  30781.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  30781.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  30781.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  30781.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  30781.2     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  30781.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  30781.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  30781.4      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  30781.4     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  30698.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  30698.2     clock 4:05 am
+  30781.5     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  30781.5     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  30698.2     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  30698.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  30698.5   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  31215.7 fertig hinein=false bilder=16 in 537.4573ms laengstes=46.9131ms
-  31251.0   Leiste Shell_TrayWnd
-  31271.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  31271.7     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  31271.8     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  31271.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  31271.8     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  31271.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  31271.9     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  31272.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  31272.0     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  31272.0      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  31272.1     network network
+  30781.6     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  30781.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  30782.0   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  31329.6 fertig hinein=false bilder=11 in 589.1254ms laengstes=48.2184ms
+  31378.7   Leiste Shell_TrayWnd
+  31424.5     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  31424.6     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  31424.7     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  31424.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  31424.8     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  31424.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  31425.0     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  31425.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  31425.2     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  31425.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  31425.3     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  31272.1     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  31272.1     clock 4:05 am
+  31425.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  31425.5     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  31272.2     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  31272.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  31272.5   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  32670.3   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  32672.2 hinein c:\program files\google\chrome\application\chrome.exe nach 2.2486ms vorbereitet=false
-  32680.9   Leiste Shell_TrayWnd
-  32701.9     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  32701.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  32702.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  32702.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  32702.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  32702.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  32702.2     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  32702.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  32702.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  32702.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  32702.4     network network
+  31425.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  31425.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  31426.5   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  32718.4   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  32719.1 hinein c:\program files\google\chrome\application\chrome.exe nach 1.2911ms vorbereitet=false
+  32731.9   Leiste Shell_TrayWnd
+  32764.9     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  32765.0     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  32765.1     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  32765.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  32765.3     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  32765.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  32765.5     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  32765.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  32765.6     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  32765.7      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  32765.7     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  32702.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  32702.5     clock 4:05 am
+  32765.8     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  32765.9     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  32702.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  32702.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  32702.9   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
-  33174.4 fertig hinein=true bilder=19 in 502.5831ms laengstes=46.8847ms
-  34262.8   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  34265.6   Leiste Shell_TrayWnd
-  34281.6 heraus c:\program files\google\chrome\application\chrome.exe neu=false
-  34289.1     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  34289.1     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  34289.2     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  34289.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  34289.3     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  34289.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  34289.4     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  34289.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  34289.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  34289.6      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  34289.6     network network
+  32765.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  32766.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  32766.5   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+  33282.4 fertig hinein=true bilder=15 in 563.9155ms laengstes=62.3396ms
+  33949.1   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  33952.2   Leiste Shell_TrayWnd
+  33976.6 heraus c:\program files\google\chrome\application\chrome.exe neu=false
+  33995.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  33995.8     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  33995.8     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  33995.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  33996.0     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  33996.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  33996.1     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  33996.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  33996.4     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  33996.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  33996.6     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  34289.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  34289.7     clock 4:05 am
+  33996.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  33996.8     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  34289.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  34289.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  34290.2   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  34731.9 fertig hinein=false bilder=13 in 450.3395ms laengstes=79.2569ms
-  34768.9   Leiste Shell_TrayWnd
-  34789.5     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
-  34789.6     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
-  34789.6     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
-  34789.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  34789.7     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  34789.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  34789.8     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  34789.8     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  34789.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  34789.9      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  34789.9     network network
+  33996.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  33996.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  33997.5   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  34419.7 fertig hinein=false bilder=13 in 443.15ms laengstes=49.4622ms
+  34474.5   Leiste Shell_TrayWnd
+  34519.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  34519.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  34520.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  34520.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  34520.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  34520.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  34520.3     google chrome - 1 running window | appid: chrome.cp.default | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  34520.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  34520.4     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  34520.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  34520.6     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  34789.9     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  34790.0     clock 4:05 am
+  34520.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  34520.7     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  34790.0     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  34790.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  34790.3   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  36288.9   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  36290.3 hinein c:\program files\google\chrome\application\chrome.exe nach 1.3674ms vorbereitet=false
-  36298.9   Leiste Shell_TrayWnd
-  36317.7     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
-  36317.7     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
-  36317.8     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
-  36317.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
-  36317.8     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
-  36317.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
-  36317.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
-  36317.9     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
-  36318.0      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
-  36318.0     network network
+  34520.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  34520.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  34521.5   gesucht chrome.exe ["google chrome", "chrome"] "chrome.cp.default" -> Some((150, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  36453.0   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  36453.9 hinein c:\program files\google\chrome\application\chrome.exe nach 854.9µs vorbereitet=false
+  36466.9   Leiste Shell_TrayWnd
+  36507.8     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  36507.9     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  36508.0     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  36508.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  36508.2     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  36508.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  36508.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  36508.4     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  36508.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  36508.6     network network
 internet access
 
 ethernet 4
 no internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
-  36318.1     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
-  36318.1     clock 4:05 am
+  36508.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  36508.7     clock 4:10 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
-  36318.1     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
-  36318.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  36318.5   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
-  36789.4 fertig hinein=true bilder=18 in 499.4407ms laengstes=46.2207ms
+  36508.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  36508.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  36509.3   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  36981.1 fertig hinein=true bilder=13 in 527.9874ms laengstes=60.605ms
