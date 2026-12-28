@@ -5,28 +5,32 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
+  pruefen:
     strategy:
       fail-fast: false
       matrix:
         os: [windows-11-arm, windows-2025]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 12
     defaults:
       run:
         shell: bash
-        working-directory: flaschengeist/probe
+        working-directory: flaschengeist/bin
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cargo build --release > bau.txt 2>&1 || true
-          tail -40 bau.txt > protokoll.txt
-          powershell -c "(Get-CimInstance Win32_OperatingSystem).Caption + ' ' + [Environment]::OSVersion.Version" >> protokoll.txt
-          timeout 120 ./target/release/probe.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
+          # Der Einrichtungsbildschirm der frischen Maschine liegt sonst über allem.
+          tasklist | grep -iE "wwa|oobe|cloudexp" > protokoll.txt || true
+          taskkill //F //IM WWAHost.exe >> protokoll.txt 2>&1 || true
+          taskkill //F //IM UserOOBEBroker.exe >> protokoll.txt 2>&1 || true
+          taskkill //F //IM CloudExperienceHostBroker.exe >> protokoll.txt 2>&1 || true
+          reg add "HKCU\Control Panel\Desktop\WindowMetrics" //v MinAnimate //t REG_SZ //d 1 //f > /dev/null
+          sleep 3
+          timeout 200 ./pruefstand.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
           cat protokoll.txt
       - if: always()
         run: |
-          Z=../ergebnis/probe-${{ matrix.os }}; rm -rf $Z; mkdir -p $Z; cp protokoll.txt $Z/; cp aus/*.png $Z/ || true
+          Z=../ergebnis/${{ matrix.os }}; rm -rf $Z; mkdir -p $Z; cp protokoll.txt aus/* $Z/ || true
           git config user.name testlauf; git config user.email testlauf@users.noreply.github.com
           git add -A ../ergebnis; git commit -qm "Ergebnis ${{ matrix.os }}"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 3; done
