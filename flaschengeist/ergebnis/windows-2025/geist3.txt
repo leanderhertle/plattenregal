@@ -1,0 +1,24 @@
+      0.0   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+     21.2 heraus c:\windows\system32\notepad.exe neu=true
+    582.8 fertig hinein=false bilder=22 in 561.5895ms laengstes=32.7999ms
+   6037.4   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   6039.2 hinein c:\windows\system32\notepad.exe nach 2.0505ms vorbereitet=false
+   6534.6 fertig hinein=true bilder=18 in 495.9331ms laengstes=58.7654ms
+   7663.7   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   7689.8 heraus c:\windows\system32\notepad.exe neu=false
+   8173.5 fertig hinein=false bilder=23 in 483.6944ms laengstes=32.9846ms
+   9827.8   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   9829.8 hinein c:\windows\system32\notepad.exe nach 1.9298ms vorbereitet=false
+  10299.7 fertig hinein=true bilder=23 in 470.5658ms laengstes=45.3118ms
+  14349.0   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  14375.0 heraus c:\windows\explorer.exe neu=true
+  14962.3 fertig hinein=false bilder=22 in 587.2745ms laengstes=59.8065ms
+  17468.9   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  17470.5 hinein c:\windows\explorer.exe nach 2.0633ms vorbereitet=false
+  17940.5 fertig hinein=true bilder=20 in 470.5495ms laengstes=46.0179ms
+  19026.2   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  19052.4 heraus c:\windows\explorer.exe neu=false
+  19529.5 fertig hinein=false bilder=22 in 477.1191ms laengstes=33.3386ms
+  21140.4   Ziel POINT { x: 622, y: 744 } klick=None symbol=Some(POINT { x: 622, y: 744 }) gemerkt=None
+  21141.7 hinein c:\windows\explorer.exe nach 1.3819ms vorbereitet=false
+  21621.1 fertig hinein=true bilder=22 in 479.9013ms laengstes=73.702ms

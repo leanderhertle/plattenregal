@@ -1,0 +1,6 @@
+      0.0   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+     56.4 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+   2466.3 fertig hinein=false bilder=89 in 2.4098954s laengstes=59.53ms
+   5190.5   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   5192.3 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.1022ms vorbereitet=false
+   7469.7 fertig hinein=true bilder=104 in 2.2779936s laengstes=75.4033ms
