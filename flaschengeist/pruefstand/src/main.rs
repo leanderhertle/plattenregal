@@ -107,6 +107,11 @@ fn sichere(name: &str, f: &Film) {
     let mut e = png::Encoder::new(std::io::BufWriter::new(d), w*sp, h*ze); e.set_color(png::ColorType::Rgb); e.set_filter(png::FilterType::Sub);
     e.write_header().unwrap().write_image_data(&o).unwrap();
 }
+fn voll(name: &str, f: &Film) {
+    let v: Vec<u8> = f.bilder[0].1.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
+    let mut e = png::Encoder::new(std::fs::File::create(format!("aus/{name}.png")).unwrap(), f.w, f.h); e.set_color(png::ColorType::Rgb);
+    e.write_header().unwrap().write_image_data(&v).unwrap();
+}
 unsafe fn zustand(was: &str, h: HWND) -> bool { unsafe {
     let ex = GetWindowLongPtrW(h, GWL_EXSTYLE); let mut a = 255u8;
     let _ = GetLayeredWindowAttributes(h, None, Some(&mut a), None);
@@ -123,7 +128,9 @@ unsafe fn verbrauch(p: HANDLE) -> (f64, f64) { unsafe {
 unsafe fn rahmen(h: HWND) -> RECT { unsafe { let mut r = RECT::default(); let _ = windows::Win32::Graphics::Dwm::DwmGetWindowAttribute(h, windows::Win32::Graphics::Dwm::DWMWA_EXTENDED_FRAME_BOUNDS, &mut r as *mut _ as _, 16); r }}
 unsafe fn maus(x: i32, y: i32) { unsafe { let _ = SetCursorPos(x, y); mouse_event(MOUSEEVENTF_MOVE, 1, 0, 0, 0); pump(Duration::from_millis(30)); let _ = SetCursorPos(x, y); }}
 unsafe fn klick() { unsafe { mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0); std::thread::sleep(Duration::from_millis(70)); mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0); }}
-unsafe fn finde(k: PCWSTR, sek: u64) -> HWND { unsafe { let t = Instant::now(); loop { pump(Duration::from_millis(5)); if let Ok(h) = FindWindowW(k, None) { if IsWindowVisible(h).as_bool() { return h } } if t.elapsed().as_secs() > sek { println!("  Fenster nicht gefunden"); return HWND::default() } } }}
+unsafe fn finde(k: PCWSTR, sek: u64) -> HWND { unsafe { let t = Instant::now(); loop { pump(Duration::from_millis(5)); let mut h = HWND::default();
+    while let Ok(n) = FindWindowExW(None, Some(h), k, None) { h = n; let r = rahmen(h); let mut a = 255u8; let _ = GetLayeredWindowAttributes(h, None, Some(&mut a), None);
+        if IsWindowVisible(h).as_bool() && r.right - r.left > 300 && GetWindowTextLengthW(h) > 0 && !(a == 0 && GetPropW(h, w!("Flaschengeist.Versteckt")).is_invalid()) { return h } } if t.elapsed().as_secs() > sek { println!("  Fenster nicht gefunden"); return HWND::default() } } }}
 fn opfer() -> std::process::Child { std::process::Command::new(std::env::current_exe().unwrap()).arg("opfer").spawn().unwrap() }
 fn geist(dehnung: &str, log: &str) -> std::process::Child { std::process::Command::new("./flaschengeist.exe").env("FLASCHENGEIST_PROTOKOLL", log).env("FLASCHENGEIST_DEHNUNG", dehnung).spawn().unwrap() }
 
@@ -209,7 +216,9 @@ fn main() { unsafe {
     let mut fg = geist("5", "aus/geist2.txt"); pump(Duration::from_millis(2000));
     let mut k3 = opfer(); o = finde(w!("Opfer"), 5); pump(Duration::from_millis(4500));
     let f = film(&g, 3000, || { let _ = ShowWindowAsync(o, SW_MINIMIZE); }); 
-    let n = f.bilder.len(); let teil = Film { w: f.w, h: f.h, bilder: f.bilder.into_iter().step_by((n / 24).max(1)).collect() }; sichere("9_zeitlupe", &teil);
+    let n = f.bilder.len(); 
+    let einzel = Film { w: f.w, h: f.h, bilder: vec![f.bilder[n * 2 / 5].clone()] }; voll("9_einzelbild", &einzel);
+    let teil = Film { w: f.w, h: f.h, bilder: f.bilder.into_iter().step_by((n / 24).max(1)).collect() }; sichere("9_zeitlupe", &teil);
     let _ = fg.kill(); let _ = k3.kill(); pump(Duration::from_millis(800));
 
     println!("== Echte Programme");
