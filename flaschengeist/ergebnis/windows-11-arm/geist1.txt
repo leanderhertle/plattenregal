@@ -1,0 +1,21 @@
+      0.0   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+     44.2 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+    624.9 fertig hinein=false bilder=13 in 580.8004ms laengstes=89.3696ms
+   5756.2   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   5758.3 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.5916ms vorbereitet=false
+   5963.7 fertig hinein=false bilder=9 in 206.2193ms laengstes=46.9741ms
+  10482.7   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  10484.5 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 12.8855ms vorbereitet=false
+  11022.2 fertig hinein=true bilder=20 in 538.2362ms laengstes=53.2432ms
+  12105.9   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  12128.2 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+  12610.7 fertig hinein=false bilder=18 in 482.5914ms laengstes=67.7719ms
+  43940.5   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  43942.1 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.5849ms vorbereitet=false
+  43994.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  44083.0 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+  44432.8 fertig hinein=true bilder=19 in 491.2207ms laengstes=100ms
+  44625.8 fertig hinein=false bilder=25 in 542.7835ms laengstes=32.6186ms
+  45864.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  45866.2 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.9085ms vorbereitet=false
+  46356.8 fertig hinein=true bilder=24 in 491.1014ms laengstes=41.1893ms

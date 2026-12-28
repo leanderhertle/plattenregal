@@ -1,0 +1,19 @@
+      0.0 kein Bild von c:\program files\windowsapps\microsoft.windowsterminal_1.25.3131.0_arm64__8wekyb3d8bbwe\windowsterminal.exe
+   8390.5   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   8423.7 heraus c:\program files\windowsapps\microsoft.windowsnotepad_11.2609.11.0_arm64__8wekyb3d8bbwe\notepad\notepad.exe neu=true
+   8956.7 fertig hinein=true bilder=19 in 533.0507ms laengstes=68.8047ms
+  10210.3   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  10226.4 heraus c:\program files\windowsapps\microsoft.windowsnotepad_11.2609.11.0_arm64__8wekyb3d8bbwe\notepad\notepad.exe neu=false
+  10718.1 fertig hinein=false bilder=18 in 491.721ms laengstes=40.2618ms
+  12743.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  12755.3 hinein c:\program files\windowsapps\microsoft.windowsnotepad_11.2609.11.0_arm64__8wekyb3d8bbwe\notepad\notepad.exe nach 11.6765ms vorbereitet=false
+  13237.8 fertig hinein=true bilder=22 in 483.3634ms laengstes=47.2444ms
+  20354.8   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  20356.6 hinein c:\windows\explorer.exe nach 3.65ms vorbereitet=false
+  20826.5 fertig hinein=true bilder=24 in 470.3229ms laengstes=45.1771ms
+  21872.7   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  21891.1 heraus c:\windows\explorer.exe neu=false
+  22357.4 fertig hinein=false bilder=25 in 466.3244ms laengstes=37.633ms
+  24479.3   Ziel POINT { x: 602, y: 744 } klick=None symbol=Some(POINT { x: 602, y: 744 }) gemerkt=None
+  24481.2 hinein c:\windows\explorer.exe nach 1.9669ms vorbereitet=false
+  24985.6 fertig hinein=true bilder=20 in 505.015ms laengstes=75.9389ms
