@@ -1,546 +1,546 @@
       0.0 rahmenlos erlaubt: Ok(true)
-     16.2   Leiste Shell_TrayWnd
-     37.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-     38.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-     38.7     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
-     38.8     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
-     39.0     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
-     39.2      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
-     39.3     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-     39.5     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-     39.6     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-     39.6     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-     39.7     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-     39.7     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-     39.8     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-     39.8     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-     39.9     network network
+     14.8   Leiste Shell_TrayWnd
+     36.5     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+     37.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+     37.3     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
+     37.5     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
+     37.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
+     37.8      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
+     38.0     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+     38.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+     38.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+     38.3     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+     38.4     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+     38.4     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+     38.5     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+     38.6     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+     38.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-     39.9     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-     40.2     clock 4:44 am
+     38.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+     39.0     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-     40.3     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-     40.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-     40.7   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
-   1897.9   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-   1934.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-   1938.1   Leiste Shell_TrayWnd
-   1961.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   1961.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   1961.2     start | startbutton | RECT { left: 146, top: 720, right: 191, bottom: 768 }
-   1961.2     search | searchbutton | RECT { left: 197, top: 728, right: 416, bottom: 760 }
-   1961.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 361, top: 728, right: 417, bottom: 760 }
-   1961.3      | dynamicsearchboxgleamimage | RECT { left: 362, top: 731, right: 414, bottom: 757 }
-   1961.3     task view | taskviewbutton | RECT { left: 427, top: 720, right: 471, bottom: 768 }
-   1961.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 481, top: 720, right: 525, bottom: 768 }
-   1961.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 530, top: 720, right: 574, bottom: 768 }
-   1961.5     microsoft edge pinned | appid: msedge | RECT { left: 577, top: 720, right: 621, bottom: 768 }
-   1961.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 622, top: 720, right: 666, bottom: 768 }
-   1961.6     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 667, top: 720, right: 711, bottom: 768 }
-   1961.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 711, top: 720, right: 755, bottom: 768 }
-   1961.7     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   1961.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   1961.8     network network
+     39.1     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+     39.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+     39.6   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   1903.1   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   1939.6 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+   1943.5   Leiste Shell_TrayWnd
+   1970.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   1970.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   1970.9     start | startbutton | RECT { left: 139, top: 720, right: 184, bottom: 768 }
+   1971.0     search | searchbutton | RECT { left: 188, top: 728, right: 408, bottom: 760 }
+   1971.0     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 352, top: 728, right: 408, bottom: 760 }
+   1971.1      | dynamicsearchboxgleamimage | RECT { left: 353, top: 731, right: 405, bottom: 757 }
+   1971.1     task view | taskviewbutton | RECT { left: 412, top: 720, right: 456, bottom: 768 }
+   1971.1     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 459, top: 720, right: 503, bottom: 768 }
+   1971.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 508, top: 720, right: 552, bottom: 768 }
+   1971.2     microsoft edge pinned | appid: msedge | RECT { left: 560, top: 720, right: 604, bottom: 768 }
+   1971.3     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 613, top: 720, right: 657, bottom: 768 }
+   1971.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 663, top: 720, right: 707, bottom: 768 }
+   1971.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 709, top: 720, right: 753, bottom: 768 }
+   1971.4     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 731, right: 756, bottom: 767 }
+   1971.5     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   1971.5     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   1961.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   1961.8     clock 4:44 am
+   1971.6     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   1971.6     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   1961.9     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   1961.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   1962.3   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-   2460.8 fertig hinein=false bilder=12 in 526.7466ms laengstes=48.3222ms
-   2514.3   Leiste Shell_TrayWnd
-   2536.0     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   2536.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   2536.2     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   2536.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   2536.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   2536.3      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   2536.4     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   2536.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   2536.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   2536.5     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   2536.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   2536.6     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   2536.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   2536.7     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   2536.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   2536.8     network network
+   1971.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   1971.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   1972.1   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 731, right: 756, bottom: 767 }))
+   2474.1 fertig hinein=false bilder=14 in 534.5714ms laengstes=46.6323ms
+   2527.4   Leiste Shell_TrayWnd
+   2548.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   2548.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   2548.2     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+   2548.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+   2548.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+   2548.3      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+   2548.3     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   2548.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   2548.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   2548.5     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   2548.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   2548.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   2548.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   2548.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   2548.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   2548.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   2536.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   2536.9     clock 4:44 am
+   2548.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   2548.8     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   2536.9     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   2536.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   2537.3   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-   4319.0   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-   4319.6 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.7383ms vorbereitet=true
-   4573.8   Leiste Shell_TrayWnd
-   4598.0     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   4598.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   4598.1     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   4598.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   4598.2     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   4598.3      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   4598.3     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   4598.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   4598.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   4598.4     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   4598.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   4598.5     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   4598.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   4598.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   4598.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   4598.7     network network
+   2548.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   2549.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   2549.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   4313.7   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+   4314.3 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.8325ms vorbereitet=true
+   4598.3   Leiste Shell_TrayWnd
+   4621.2     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   4621.3      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   4621.3     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+   4621.4     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+   4621.4     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+   4621.5      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+   4621.5     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   4621.6     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   4621.6     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   4621.6     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   4621.7     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   4621.7     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   4621.8     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   4621.8     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   4621.9     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   4621.9     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   4598.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   4598.8     clock 4:44 am
+   4621.9     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   4622.0     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   4598.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   4598.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   4599.2   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 624, top: 720, right: 668, bottom: 768 }))
-   4745.2 fertig hinein=true bilder=11 in 425.9825ms laengstes=61.3969ms
-   5339.4   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-   5344.4   Leiste Shell_TrayWnd
-   5371.9     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   5371.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   5372.0     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   5372.0     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   5372.1     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   5372.1      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   5372.2     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   5372.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   5372.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   5372.3     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   5372.3     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   5372.4     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   5372.4     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   5372.5     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   5372.5     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   5372.5     network network
+   4622.0     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   4622.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   4622.5   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
+   4785.7 fertig hinein=true bilder=11 in 471.6792ms laengstes=63.2845ms
+   5334.8   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+   5339.0   Leiste Shell_TrayWnd
+   5368.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   5368.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   5368.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+   5368.6     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+   5368.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+   5368.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+   5368.7     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   5368.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   5368.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   5368.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   5368.9     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   5368.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   5368.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   5369.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   5369.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   5369.1     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   5372.6     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   5372.6     clock 4:44 am
+   5369.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   5369.2     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   5372.7     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   5372.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   5373.2   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-   5376.8 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
-   5832.8 fertig hinein=false bilder=13 in 455.9485ms laengstes=90.1163ms
-   5899.5   Leiste Shell_TrayWnd
-   5920.5     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   5920.6      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   5920.6     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   5920.7     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   5920.7     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   5920.8      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   5920.8     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   5920.9     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   5920.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   5920.9     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   5921.0     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   5921.0     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   5921.1     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   5921.1     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   5921.1     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   5921.2     network network
+   5369.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   5369.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   5370.2   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   5373.5 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+   5854.7 fertig hinein=false bilder=13 in 481.1817ms laengstes=56.8251ms
+   5909.6   Leiste Shell_TrayWnd
+   5929.6     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   5929.7      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   5929.7     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+   5929.7     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+   5929.8     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+   5929.8      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+   5929.9     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   5929.9     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   5930.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   5930.0     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   5930.0     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   5930.1     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   5930.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   5930.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   5930.2     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   5930.2     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   5921.2     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   5921.3     clock 4:44 am
+   5930.3     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   5930.3     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   5921.4     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   5921.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   5921.7   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-   7785.0   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-   7785.3 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.0952ms vorbereitet=true
-   7791.3   Leiste Shell_TrayWnd
-   7811.6     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   7811.7      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   7811.7     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
-   7811.8     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
-   7811.8     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
-   7811.9      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
-   7811.9     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   7811.9     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   7812.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   7812.0     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   7812.1     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   7812.1     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   7812.1     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   7812.2     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   7812.2     network network
+   5930.4     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   5930.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   5930.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   7761.6   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+   7762.1 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.6942ms vorbereitet=true
+   7779.4   Leiste Shell_TrayWnd
+   7802.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   7802.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   7802.2     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
+   7802.3     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
+   7802.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
+   7802.4      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
+   7802.4     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   7802.5     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   7802.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   7802.5     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   7802.6     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   7802.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   7802.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   7802.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   7802.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   7812.3     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   7812.3     clock 4:44 am
+   7802.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   7802.8     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   7812.3     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   7812.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   7812.8   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
-   8218.6 fertig hinein=true bilder=13 in 433.5711ms laengstes=45.8591ms
-   9010.9   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-   9043.3 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-   9046.8   Leiste Shell_TrayWnd
-   9068.7     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   9068.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   9068.8     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   9068.9     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   9068.9     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   9069.0      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   9069.0     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   9069.1     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   9069.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   9069.2     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   9069.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   9069.2     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   9069.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   9069.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   9069.4     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   9069.4     network network
+   7802.9     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   7802.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   7803.3   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   8208.0 fertig hinein=true bilder=10 in 446.3154ms laengstes=63.5239ms
+   8993.8   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   9030.4 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+   9034.0   Leiste Shell_TrayWnd
+   9058.5     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   9058.6      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   9058.6     start | startbutton | RECT { left: 178, top: 720, right: 223, bottom: 768 }
+   9058.7     search | searchbutton | RECT { left: 225, top: 728, right: 444, bottom: 760 }
+   9058.7     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 389, top: 728, right: 445, bottom: 760 }
+   9058.8      | dynamicsearchboxgleamimage | RECT { left: 390, top: 731, right: 442, bottom: 757 }
+   9058.8     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   9058.8     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   9058.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   9058.9     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   9059.0     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   9059.0     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   9059.0     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   9059.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   9059.2     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   9059.2     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   9069.4     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   9069.5     clock 4:44 am
+   9059.3     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   9059.3     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   9069.5     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   9069.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   9069.9   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-   9575.4 fertig hinein=false bilder=14 in 532.092ms laengstes=47.0054ms
-   9643.7   Leiste Shell_TrayWnd
-   9665.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   9665.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   9665.9     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-   9666.0     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-   9666.0     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-   9666.1      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-   9666.1     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-   9666.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-   9666.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-   9666.2     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-   9666.3     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-   9666.3     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-   9666.4     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-   9666.4     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-   9666.4     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   9666.5     network network
+   9059.4     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   9059.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   9059.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+   9561.8 fertig hinein=false bilder=12 in 531.4153ms laengstes=59.3507ms
+   9616.6   Leiste Shell_TrayWnd
+   9637.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   9637.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   9637.9     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+   9637.9     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+   9638.0     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+   9638.0      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+   9638.0     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+   9638.1     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+   9638.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+   9638.2     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+   9638.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+   9638.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+   9638.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+   9638.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+   9638.4     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+   9638.4     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   9666.5     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   9666.6     clock 4:44 am
+   9638.5     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   9638.6     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   9666.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   9666.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   9667.0   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  11547.1   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  11547.5 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.3752ms vorbereitet=true
-  11817.3   Leiste Shell_TrayWnd
-  11839.7     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  11839.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  11839.8     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  11839.9     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  11839.9     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  11839.9      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  11840.0     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  11840.0     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  11840.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  11840.1     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  11840.1     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  11840.2     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  11840.2     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  11840.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  11840.3     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  11840.3     network network
+   9638.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   9638.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   9639.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  11507.4   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  11507.9 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.4134ms vorbereitet=true
+  11779.8   Leiste Shell_TrayWnd
+  11803.9     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  11803.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  11804.0     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  11804.0     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  11804.1     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  11804.1      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  11804.1     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  11804.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  11804.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  11804.3     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  11804.3     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  11804.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  11804.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  11804.4     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  11804.5     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  11804.5     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  11840.4     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  11840.4     clock 4:44 am
+  11804.6     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  11804.6     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  11840.5     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  11840.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  11840.9   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 624, top: 720, right: 668, bottom: 768 }))
-  11956.3 fertig hinein=true bilder=12 in 409.0828ms laengstes=50.2254ms
-  12532.3   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  12537.0   Leiste Shell_TrayWnd
-  12563.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  12563.4      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  12563.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  12563.5     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  12563.5     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  12563.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  12563.6     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  12563.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  12563.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  12563.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  12563.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  12563.8     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  12563.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  12563.9     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  12564.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  12564.0     network network
+  11804.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  11804.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  11805.1   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
+  11929.8 fertig hinein=true bilder=13 in 422.285ms laengstes=52.9841ms
+  12520.0   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  12525.0   Leiste Shell_TrayWnd
+  12550.7     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  12550.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  12550.8     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  12550.9     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  12550.9     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  12550.9      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  12551.0     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  12551.0     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  12551.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  12551.1     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  12551.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  12551.2     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  12551.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  12551.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  12551.3     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  12551.4     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  12564.0     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  12564.1     clock 4:44 am
+  12551.4     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  12551.4     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  12564.1     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  12564.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  12565.2   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  12567.9 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
-  13037.0 fertig hinein=false bilder=13 in 469.0947ms laengstes=47.0326ms
-  13091.0   Leiste Shell_TrayWnd
-  13113.7     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  13113.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  13113.8     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  13113.9     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  13113.9     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  13114.0      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  13114.0     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  13114.0     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  13114.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  13114.1     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  13114.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  13114.2     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  13114.2     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  13114.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  13114.4     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  13114.4     network network
+  12551.5     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  12551.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  12552.0   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  12556.3 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+  13005.2 fertig hinein=false bilder=14 in 448.8152ms laengstes=47.8132ms
+  13059.1   Leiste Shell_TrayWnd
+  13080.2     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  13080.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  13080.3     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  13080.3     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  13080.4     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  13080.4      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  13080.5     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  13080.5     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  13080.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  13080.6     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  13080.6     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  13080.7     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  13080.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  13080.7     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  13080.8     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  13080.9     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  13114.4     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  13114.5     clock 4:44 am
+  13080.9     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  13080.9     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  13114.5     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  13114.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  13115.0   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  14986.5   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  14987.0 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.5984ms vorbereitet=true
-  14999.9   Leiste Shell_TrayWnd
-  15023.5     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  15023.6      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  15023.6     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
-  15023.7     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
-  15023.7     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
-  15023.7      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
-  15023.8     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  15023.8     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  15023.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  15023.9     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  15023.9     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  15024.0     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  15024.0     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  15024.1     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  15024.1     network network
+  13081.0     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  13081.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  13081.4   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  14932.1   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  14932.6 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.6135ms vorbereitet=true
+  14948.8   Leiste Shell_TrayWnd
+  14973.5     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  14973.6      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  14973.6     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
+  14973.7     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
+  14973.7     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
+  14973.7      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
+  14973.8     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  14973.8     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  14973.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  14973.9     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  14973.9     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  14974.0     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  14974.0     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  14974.1     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  14974.1     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  15024.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  15024.2     clock 4:44 am
+  14974.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  14974.2     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  15024.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  15024.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  15024.6   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
-  15408.2 fertig hinein=true bilder=12 in 421.6409ms laengstes=48.9403ms
-  16221.2   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-  16256.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-  16260.3   Leiste Shell_TrayWnd
-  16281.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  16281.4      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  16281.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  16281.5     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  16281.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  16281.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  16281.6     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  16281.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  16281.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  16281.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  16281.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  16281.8     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  16281.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  16281.9     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  16282.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  16282.0     network network
+  14974.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  14974.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  14974.7   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  15355.4 fertig hinein=true bilder=11 in 423.1867ms laengstes=64.2652ms
+  16156.7   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  16194.4 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+  16198.2   Leiste Shell_TrayWnd
+  16223.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  16223.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  16223.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  16223.6     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  16223.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  16223.7      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  16223.7     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  16223.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  16223.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  16223.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  16223.9     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  16223.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  16223.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  16224.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  16224.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  16224.1     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  16282.0     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  16282.1     clock 4:44 am
+  16224.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  16224.1     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  16282.1     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  16282.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  16282.5   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  16776.2 fertig hinein=false bilder=12 in 520.0701ms laengstes=47.8317ms
-  16859.8   Leiste Shell_TrayWnd
-  16881.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  16881.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  16881.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  16881.6     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  16881.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  16881.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  16881.7     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  16881.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  16881.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  16881.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  16881.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  16881.9     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  16881.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  16882.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  16882.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  16882.1     network network
+  16224.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  16224.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  16224.7   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  16705.3 fertig hinein=false bilder=14 in 510.8573ms laengstes=57.003ms
+  16744.5   Leiste Shell_TrayWnd
+  16765.9     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  16766.0      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  16766.0     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  16766.0     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  16766.1     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  16766.1      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  16766.2     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  16766.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  16766.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  16766.3     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  16766.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  16766.5     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  16766.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  16766.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  16766.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  16766.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  16882.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  16882.1     clock 4:44 am
+  16766.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  16766.8     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  16882.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  16882.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  16882.6   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  18771.4   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  18771.9 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.4516ms vorbereitet=true
-  19013.8   Leiste Shell_TrayWnd
-  19037.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  19037.4      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  19037.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  19037.5     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  19037.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  19037.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  19037.6     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  19037.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  19037.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  19037.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  19037.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  19037.9     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  19037.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  19038.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  19038.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  19038.0     network network
+  16766.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  16766.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  16767.3   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  18697.9   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  18698.8 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.9333ms vorbereitet=true
+  19001.8   Leiste Shell_TrayWnd
+  19024.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  19024.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  19024.2     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  19024.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  19024.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  19024.3      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  19024.4     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  19024.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  19024.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  19024.5     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  19024.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  19024.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  19024.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  19024.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  19024.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  19024.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  19038.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  19038.1     clock 4:44 am
+  19024.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  19024.8     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  19038.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  19038.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  19038.6   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 624, top: 720, right: 668, bottom: 768 }))
-  19222.5 fertig hinein=true bilder=12 in 451.0103ms laengstes=63.0951ms
-  19770.7   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  19776.3   Leiste Shell_TrayWnd
-  19804.0     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  19804.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  19804.1     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  19804.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  19804.2     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  19804.2      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  19804.3     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  19804.3     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  19804.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  19804.4     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  19804.4     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  19804.5     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  19804.5     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  19804.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  19804.6     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  19804.6     network network
+  19024.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  19024.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  19025.3   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
+  19152.9 fertig hinein=true bilder=11 in 454.9042ms laengstes=64.5872ms
+  19711.5   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  19717.4   Leiste Shell_TrayWnd
+  19746.4     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  19746.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  19746.5     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  19746.6     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  19746.6     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  19746.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  19746.7     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  19746.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  19746.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  19746.8     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  19746.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  19746.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  19746.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  19747.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  19747.0     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  19747.1     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  19804.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  19804.7     clock 4:44 am
+  19747.1     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  19747.1     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  19804.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  19804.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  19805.2   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  19807.9 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
-  20249.2 fertig hinein=false bilder=13 in 441.314ms laengstes=47.8821ms
-  20320.7   Leiste Shell_TrayWnd
-  20347.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  20347.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  20348.4     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
-  20348.5     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
-  20348.5     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
-  20348.6      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
-  20348.6     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
-  20348.6     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  20348.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  20348.7     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  20348.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  20348.8     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  20348.9     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  20348.9     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  20348.9     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  20349.0     network network
+  19747.2     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  19747.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  19747.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  19751.4 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+  20207.5 fertig hinein=false bilder=16 in 456.1576ms laengstes=46.8297ms
+  20262.2   Leiste Shell_TrayWnd
+  20285.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  20285.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  20285.2     start | startbutton | RECT { left: 135, top: 720, right: 180, bottom: 768 }
+  20285.2     search | searchbutton | RECT { left: 182, top: 728, right: 402, bottom: 760 }
+  20285.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 346, top: 728, right: 402, bottom: 760 }
+  20285.3      | dynamicsearchboxgleamimage | RECT { left: 347, top: 731, right: 399, bottom: 757 }
+  20285.3     task view | taskviewbutton | RECT { left: 404, top: 720, right: 448, bottom: 768 }
+  20285.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  20285.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  20285.5     microsoft edge pinned | appid: msedge | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  20285.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  20285.5     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  20285.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  20285.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  20285.7     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  20285.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  20349.0     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  20349.1     clock 4:44 am
+  20285.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  20285.8     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  20349.1     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  20349.1     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  20349.5   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
-  22205.1   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
-  22206.1 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.6231ms vorbereitet=true
-  22217.0   Leiste Shell_TrayWnd
-  22237.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-  22237.2      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-  22237.2     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
-  22237.2     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
-  22237.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
-  22237.3      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
-  22237.4     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
-  22237.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
-  22237.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
-  22237.5     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
-  22237.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
-  22237.6     windows subsystem for linux - 1 running window | appid: {1ac14e77-02e7-4e5d-b744-2eb1ae5198b7}\wsl.exe | RECT { left: 668, top: 720, right: 712, bottom: 768 }
-  22237.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 712, top: 720, right: 756, bottom: 768 }
-  22237.6     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-  22237.7     network network
+  20285.9     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  20285.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  20286.3   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  22135.0   Ziel POINT { x: 734, y: 744 } klick=None symbol=Some(POINT { x: 734, y: 744 }) gemerkt=None
+  22135.8 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.8029ms vorbereitet=true
+  22144.1   Leiste Shell_TrayWnd
+  22168.1     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+  22168.1      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+  22168.2     start | startbutton | RECT { left: 179, top: 720, right: 224, bottom: 768 }
+  22168.2     search | searchbutton | RECT { left: 226, top: 728, right: 446, bottom: 760 }
+  22168.3     search - sas bahu temple, gwalior fort, madhya pradesh, india | searchgleambutton | RECT { left: 390, top: 728, right: 446, bottom: 760 }
+  22168.3      | dynamicsearchboxgleamimage | RECT { left: 391, top: 731, right: 443, bottom: 757 }
+  22168.3     task view | taskviewbutton | RECT { left: 448, top: 720, right: 492, bottom: 768 }
+  22168.4     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 492, top: 720, right: 536, bottom: 768 }
+  22168.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 536, top: 720, right: 580, bottom: 768 }
+  22168.5     microsoft edge pinned | appid: msedge | RECT { left: 580, top: 720, right: 624, bottom: 768 }
+  22168.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 624, top: 720, right: 668, bottom: 768 }
+  22168.5     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 668, top: 720, right: 712, bottom: 768 }
+  22168.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 712, top: 720, right: 756, bottom: 768 }
+  22168.6     show hidden icons | systemtrayicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
+  22168.7     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-  22237.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-  22237.8     clock 4:44 am
+  22168.7     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+  22168.7     clock 4:49 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-  22237.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-  22237.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-  22238.2   gesucht wsl.exe ["windows subsystem for linux", "wsl"] "" -> Some((140, RECT { left: 668, top: 720, right: 712, bottom: 768 }))
-  22665.6 fertig hinein=true bilder=11 in 460.4118ms laengstes=76.134ms
+  22168.8     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+  22168.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  22169.5   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 712, top: 720, right: 756, bottom: 768 }))
+  22512.2 fertig hinein=true bilder=8 in 377.2ms laengstes=72.1564ms

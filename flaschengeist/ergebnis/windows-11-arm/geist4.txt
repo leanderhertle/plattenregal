@@ -1,121 +1,121 @@
       0.0 rahmenlos erlaubt: Ok(true)
-     10.1   Leiste Shell_TrayWnd
-     28.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-     28.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-     29.2     start | startbutton | RECT { left: 313, top: 720, right: 358, bottom: 768 }
-     29.3     search | searchbutton | RECT { left: 358, top: 720, right: 402, bottom: 768 }
-     29.5      | icon | RECT { left: 368, top: 732, right: 392, bottom: 756 }
-     29.6     task view | taskviewbutton | RECT { left: 402, top: 720, right: 446, bottom: 768 }
-     29.7     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 446, top: 720, right: 490, bottom: 768 }
-     29.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 491, top: 720, right: 535, bottom: 768 }
-     30.0     microsoft edge pinned | appid: msedge | RECT { left: 535, top: 720, right: 579, bottom: 768 }
-     30.0     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 579, top: 720, right: 623, bottom: 768 }
-     30.1     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 623, top: 720, right: 667, bottom: 768 }
-     30.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 667, top: 720, right: 711, bottom: 768 }
-     30.2     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
-     30.2      onedrive - personal
+     11.6   Leiste Shell_TrayWnd
+     31.3     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+     31.5      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+     31.7     start | startbutton | RECT { left: 313, top: 720, right: 358, bottom: 768 }
+     31.8     search | searchbutton | RECT { left: 358, top: 720, right: 402, bottom: 768 }
+     31.9      | icon | RECT { left: 368, top: 732, right: 392, bottom: 756 }
+     32.1     task view | taskviewbutton | RECT { left: 402, top: 720, right: 446, bottom: 768 }
+     32.2     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 446, top: 720, right: 490, bottom: 768 }
+     32.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 491, top: 720, right: 535, bottom: 768 }
+     32.5     microsoft edge pinned | appid: msedge | RECT { left: 535, top: 720, right: 579, bottom: 768 }
+     32.5     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 579, top: 720, right: 623, bottom: 768 }
+     32.6     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 623, top: 720, right: 667, bottom: 768 }
+     32.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 667, top: 720, right: 711, bottom: 768 }
+     32.6     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
+     32.7      onedrive - personal
 not signed in | notifyitemicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-     30.2      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
-     30.3     network network
+     32.7      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
+     32.8     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-     30.3     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-     30.4     clock 4:46 am
+     32.8     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+     32.9     clock 4:51 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-     30.4     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-     30.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-     30.8   gesucht hosted-compute-agent ["hosted-compute-agent"] "" -> Some((90, RECT { left: 623, top: 720, right: 667, bottom: 768 }))
-   2010.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-   2043.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-   2046.7   Leiste Shell_TrayWnd
-   2067.9     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   2067.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   2068.0     start | startbutton | RECT { left: 313, top: 720, right: 358, bottom: 768 }
-   2068.0     search | searchbutton | RECT { left: 358, top: 720, right: 402, bottom: 768 }
-   2068.1      | icon | RECT { left: 368, top: 732, right: 392, bottom: 756 }
-   2068.1     task view | taskviewbutton | RECT { left: 402, top: 720, right: 446, bottom: 768 }
-   2068.1     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 416, top: 720, right: 460, bottom: 768 }
-   2068.2     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 460, top: 720, right: 504, bottom: 768 }
-   2068.2     microsoft edge pinned | appid: msedge | RECT { left: 504, top: 720, right: 548, bottom: 768 }
-   2068.3     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 548, top: 720, right: 592, bottom: 768 }
-   2068.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 592, top: 720, right: 636, bottom: 768 }
-   2068.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 636, top: 720, right: 680, bottom: 768 }
-   2068.4     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 680, top: 720, right: 724, bottom: 768 }
-   2068.5     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
-   2068.5      onedrive - personal
+     32.9     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+     33.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+     33.4   gesucht hosted-compute-agent ["hosted-compute-agent"] "" -> Some((90, RECT { left: 623, top: 720, right: 667, bottom: 768 }))
+   1986.6   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   2020.7 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+   2024.4   Leiste Shell_TrayWnd
+   2043.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   2043.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   2043.9     start | startbutton | RECT { left: 283, top: 720, right: 328, bottom: 768 }
+   2043.9     search | searchbutton | RECT { left: 328, top: 720, right: 372, bottom: 768 }
+   2044.0      | icon | RECT { left: 338, top: 732, right: 362, bottom: 756 }
+   2044.0     task view | taskviewbutton | RECT { left: 372, top: 720, right: 416, bottom: 768 }
+   2044.0     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 416, top: 720, right: 460, bottom: 768 }
+   2044.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 460, top: 720, right: 504, bottom: 768 }
+   2044.1     microsoft edge pinned | appid: msedge | RECT { left: 504, top: 720, right: 548, bottom: 768 }
+   2044.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 548, top: 720, right: 592, bottom: 768 }
+   2044.2     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 592, top: 720, right: 636, bottom: 768 }
+   2044.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 636, top: 720, right: 680, bottom: 768 }
+   2044.3     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 680, top: 720, right: 724, bottom: 768 }
+   2044.4     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
+   2044.4      onedrive - personal
 not signed in | notifyitemicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   2068.6      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
-   2068.6     network network
+   2044.5      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
+   2044.5     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   2068.6     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   2068.7     clock 4:46 am
+   2044.5     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   2044.6     clock 4:51 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   2068.7     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   2068.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   2069.1   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 680, top: 720, right: 724, bottom: 768 }))
-   2593.4 fertig hinein=false bilder=14 in 550.3208ms laengstes=62.9091ms
-   2647.8   Leiste Shell_TrayWnd
-   2666.6     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   2666.6      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   2666.7     start | startbutton | RECT { left: 283, top: 720, right: 328, bottom: 768 }
-   2666.7     search | searchbutton | RECT { left: 328, top: 720, right: 372, bottom: 768 }
-   2666.8      | icon | RECT { left: 338, top: 732, right: 362, bottom: 756 }
-   2666.8     task view | taskviewbutton | RECT { left: 372, top: 720, right: 416, bottom: 768 }
-   2666.8     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 416, top: 720, right: 460, bottom: 768 }
-   2666.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 460, top: 720, right: 504, bottom: 768 }
-   2666.9     microsoft edge pinned | appid: msedge | RECT { left: 504, top: 720, right: 548, bottom: 768 }
-   2667.0     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 548, top: 720, right: 592, bottom: 768 }
-   2667.0     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 592, top: 720, right: 636, bottom: 768 }
-   2667.0     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 636, top: 720, right: 680, bottom: 768 }
-   2667.1     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 680, top: 720, right: 724, bottom: 768 }
-   2667.1     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
-   2667.2      onedrive - personal
+   2044.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   2044.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   2045.1   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 680, top: 720, right: 724, bottom: 768 }))
+   2547.9 fertig hinein=false bilder=12 in 527.1973ms laengstes=60.1295ms
+   2615.2   Leiste Shell_TrayWnd
+   2634.7     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   2634.8      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   2634.8     start | startbutton | RECT { left: 283, top: 720, right: 328, bottom: 768 }
+   2634.8     search | searchbutton | RECT { left: 328, top: 720, right: 372, bottom: 768 }
+   2634.9      | icon | RECT { left: 338, top: 732, right: 362, bottom: 756 }
+   2634.9     task view | taskviewbutton | RECT { left: 372, top: 720, right: 416, bottom: 768 }
+   2635.0     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 416, top: 720, right: 460, bottom: 768 }
+   2635.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 460, top: 720, right: 504, bottom: 768 }
+   2635.0     microsoft edge pinned | appid: msedge | RECT { left: 504, top: 720, right: 548, bottom: 768 }
+   2635.1     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 548, top: 720, right: 592, bottom: 768 }
+   2635.1     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 592, top: 720, right: 636, bottom: 768 }
+   2635.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 636, top: 720, right: 680, bottom: 768 }
+   2635.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 680, top: 720, right: 724, bottom: 768 }
+   2635.3     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
+   2635.3      onedrive - personal
 not signed in | notifyitemicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   2667.2      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
-   2667.3     network network
+   2635.3      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
+   2635.4     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   2667.3     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   2667.3     clock 4:46 am
+   2635.5     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   2635.5     clock 4:51 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   2667.4     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   2667.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   2667.7   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 680, top: 720, right: 724, bottom: 768 }))
-   4709.7   Ziel POINT { x: 702, y: 744 } klick=None symbol=Some(POINT { x: 702, y: 744 }) gemerkt=None
-   4710.3 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.4071ms vorbereitet=true
-   4716.0   Leiste Shell_TrayWnd
-   4734.8     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
-   4734.9      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
-   4734.9     start | startbutton | RECT { left: 314, top: 720, right: 359, bottom: 768 }
-   4735.0     search | searchbutton | RECT { left: 359, top: 720, right: 403, bottom: 768 }
-   4735.0      | icon | RECT { left: 369, top: 732, right: 393, bottom: 756 }
-   4735.1     task view | taskviewbutton | RECT { left: 403, top: 720, right: 447, bottom: 768 }
-   4735.1     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 447, top: 720, right: 491, bottom: 768 }
-   4735.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 491, top: 720, right: 535, bottom: 768 }
-   4735.2     microsoft edge pinned | appid: msedge | RECT { left: 535, top: 720, right: 579, bottom: 768 }
-   4735.2     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 579, top: 720, right: 623, bottom: 768 }
-   4735.3     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid00001fb4 | RECT { left: 623, top: 720, right: 667, bottom: 768 }
-   4735.3     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 667, top: 720, right: 711, bottom: 768 }
-   4735.4     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
-   4735.4      onedrive - personal
+   2635.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   2635.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   2636.0   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 680, top: 720, right: 724, bottom: 768 }))
+   4747.7   Ziel POINT { x: 702, y: 744 } klick=None symbol=Some(POINT { x: 702, y: 744 }) gemerkt=None
+   4750.5 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.8836ms vorbereitet=false
+   4762.3   Leiste Shell_TrayWnd
+   4783.2     widgets | widgetsbutton | RECT { left: 10, top: 720, right: 54, bottom: 768 }
+   4783.3      | badgeanchorsmallticker | RECT { left: 20, top: 732, right: 44, bottom: 756 }
+   4783.4     start | startbutton | RECT { left: 314, top: 720, right: 359, bottom: 768 }
+   4783.5     search | searchbutton | RECT { left: 359, top: 720, right: 403, bottom: 768 }
+   4783.6      | icon | RECT { left: 369, top: 732, right: 393, bottom: 756 }
+   4783.6     task view | taskviewbutton | RECT { left: 403, top: 720, right: 447, bottom: 768 }
+   4783.6     copilot pinned | appid: microsoft.microsoftofficehub_8wekyb3d8bbwe!microsoft.microsoftofficehub | RECT { left: 447, top: 720, right: 491, bottom: 768 }
+   4783.7     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 491, top: 720, right: 535, bottom: 768 }
+   4783.7     microsoft edge pinned | appid: msedge | RECT { left: 535, top: 720, right: 579, bottom: 768 }
+   4783.8     microsoft store pinned | appid: microsoft.windowsstore_8wekyb3d8bbwe!app | RECT { left: 579, top: 720, right: 623, bottom: 768 }
+   4783.8     c:\programdata\github\hostedcomputeagent\hosted-compute-agent - 1 running window | appid: *pid0000035c | RECT { left: 623, top: 720, right: 667, bottom: 768 }
+   4783.8     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 667, top: 720, right: 711, bottom: 768 }
+   4783.9     show hidden icons | systemtrayicon | RECT { left: 782, top: 720, right: 814, bottom: 768 }
+   4783.9      onedrive - personal
 not signed in | notifyitemicon | RECT { left: 814, top: 720, right: 846, bottom: 768 }
-   4735.4      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
-   4735.5     network network
+   4784.0      |  | RECT { left: 822, top: 736, right: 838, bottom: 752 }
+   4784.0     network network
 internet access
 
 ethernet 6
 no internet access | systemtrayicon | RECT { left: 850, top: 720, right: 874, bottom: 768 }
-   4735.5     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
-   4735.6     clock 4:46 am
+   4784.0     volume no audio device is installed | systemtrayicon | RECT { left: 878, top: 720, right: 902, bottom: 768 }
+   4784.1     clock 4:51 am
 ‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 980, bottom: 768 }
-   4735.6     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
-   4735.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
-   4735.9   gesucht hosted-compute-agent ["hosted-compute-agent"] "" -> Some((90, RECT { left: 623, top: 720, right: 667, bottom: 768 }))
-   5152.8 fertig hinein=true bilder=12 in 443.0109ms laengstes=63.3894ms
+   4784.1     notifications 1 new notification (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1008, bottom: 768 }
+   4784.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   4784.6   gesucht hosted-compute-agent ["hosted-compute-agent"] "" -> Some((90, RECT { left: 623, top: 720, right: 667, bottom: 768 }))
+   5253.8 fertig hinein=true bilder=12 in 503.6248ms laengstes=63.8038ms
