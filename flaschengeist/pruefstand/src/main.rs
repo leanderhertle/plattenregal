@@ -169,11 +169,29 @@ fn main() { unsafe {
     let f = film(&g, 1000, || { let _ = ShowWindowAsync(o, SW_MINIMIZE); }); sichere("6_max_minimieren", &f);
     let f = film(&g, 1200, || { let _ = ShowWindowAsync(o, SW_RESTORE); }); sichere("7_max_zurueck", &f); alles &= zustand("max zurueck", o);
     let _ = ShowWindowAsync(o, SW_RESTORE); pump(Duration::from_millis(700));
+    // Fünfmal hin und her: Was kostet die Animation selbst?
+    let (a, _) = verbrauch(ph); let t = Instant::now();
+    for _ in 0..5 { let _ = ShowWindowAsync(o, SW_MINIMIZE); pump(Duration::from_millis(700)); let _ = ShowWindowAsync(o, SW_RESTORE); pump(Duration::from_millis(700)); }
+    let (c, m) = verbrauch(ph); println!("ANIMATION: {:.1} % eines Kerns, speicher {m:.1} MB", (c - a) / t.elapsed().as_millis() as f64 * 100.0);
+    // Klick auf das Symbol in der Taskleiste
+    let l = std::fs::read_to_string("aus/geist1.txt").unwrap_or_default();
+    let x: i32 = l.lines().rev().find_map(|z| z.split("Ziel POINT { x: ").nth(1)?.split(',').next()?.parse().ok()).unwrap_or(b/2);
+    let _ = SetForegroundWindow(o); maus(x, hh - 24); pump(Duration::from_millis(900));
+    let f = film(&g, 1000, || klick()); sichere("l_leiste_min", &f); let i1 = IsIconic(o).as_bool();
+    pump(Duration::from_millis(900));
+    let f = film(&g, 1200, || klick()); sichere("m_leiste_zurueck", &f); println!("Leistenklick: minimiert={i1} zurueck={}", !IsIconic(o).as_bool()); alles &= zustand("leistenklick", o);
+    if IsIconic(o).as_bool() { let _ = ShowWindowAsync(o, SW_RESTORE); pump(Duration::from_millis(900)); }
+    maus(b/2, hh/2);
+    let wind = || { keybd_event(VK_LWIN.0 as u8, 0, KEYBD_EVENT_FLAGS(0), 0); keybd_event(0x44, 0, KEYBD_EVENT_FLAGS(0), 0); keybd_event(0x44, 0, KEYEVENTF_KEYUP, 0); keybd_event(VK_LWIN.0 as u8, 0, KEYEVENTF_KEYUP, 0); };
+    let f = film(&g, 1000, wind); sichere("n_win_d", &f); zustand("win+d", o);
+    pump(Duration::from_millis(600));
+    let f = film(&g, 1300, wind); sichere("o_win_d_zurueck", &f); alles &= zustand("win+d zurueck", o);
+    pump(Duration::from_millis(600));
     let r = rahmen(o); maus(r.right - 20, r.top + 15); pump(Duration::from_millis(500));
     let f = film(&g, 1000, || klick()); sichere("8_schliessen_klick", &f); zustand("geschlossen", o);
     maus(b/2, hh/2);
     let (a, m) = verbrauch(ph); println!("bisher cpu {a:.0} ms, speicher {m:.1} MB");
-    let t = Instant::now(); pump(Duration::from_secs(20)); let (c, m) = verbrauch(ph);
+    let t = Instant::now(); pump(Duration::from_secs(12)); let (c, m) = verbrauch(ph);
     println!("RUHE: {:.2} ms cpu in {:.1} s = {:.4} % eines Kerns, speicher {m:.1} MB", c - a, t.elapsed().as_secs_f64(), (c - a) / t.elapsed().as_millis() as f64 * 100.0);
     // Maus bewegt sich die ganze Zeit: der schlechteste Fall ohne Animation
     let (a, _) = verbrauch(ph); let t = Instant::now(); let mut i = 0;
@@ -196,14 +214,14 @@ fn main() { unsafe {
 
     println!("== Echte Programme");
     let mut fg = geist("1", "aus/geist3.txt"); pump(Duration::from_millis(2000));
-    for (p, kl) in [("notepad.exe", w!("Notepad")), ("explorer.exe", w!("CabinetWClass"))] {
-        println!("- {p}");
-        let f = film(&g, 4000, || { let _ = std::process::Command::new(p).spawn(); }); sichere(&format!("a_{p}_auf"), &f);
+    for (p, kl) in [("notepad.exe", w!("Notepad")), ("explorer.exe", w!("CabinetWClass")), ("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", w!("Chrome_WidgetWin_1"))] {
+        println!("- {p}"); let kurz = p.rsplit('\\').next().unwrap();
+        let f = film(&g, 4000, || { let mut c = std::process::Command::new(p); if kurz == "chrome.exe" { c.args(["--no-first-run", "--no-default-browser-check", "--user-data-dir=C:\\cp", "https://example.com"]); } let _ = c.spawn(); }); sichere(&format!("a_{kurz}_auf"), &f);
         let o = finde(kl, 15); if o.is_invalid() { continue; } pump(Duration::from_millis(1500)); alles &= zustand("offen", o);
-        let f = film(&g, 1000, || { let _ = ShowWindowAsync(o, SW_MINIMIZE); }); sichere(&format!("b_{p}_min"), &f);
-        let f = film(&g, 1200, || { let _ = ShowWindowAsync(o, SW_RESTORE); }); sichere(&format!("c_{p}_zurueck"), &f); alles &= zustand("zurueck", o);
+        let f = film(&g, 1000, || { let _ = ShowWindowAsync(o, SW_MINIMIZE); }); sichere(&format!("b_{kurz}_min"), &f);
+        let f = film(&g, 1200, || { let _ = ShowWindowAsync(o, SW_RESTORE); }); sichere(&format!("c_{kurz}_zurueck"), &f); alles &= zustand("zurueck", o);
         pump(Duration::from_millis(600));
-        let f = film(&g, 1200, || { let _ = PostMessageW(Some(o), WM_CLOSE, WPARAM(0), LPARAM(0)); }); sichere(&format!("d_{p}_zu"), &f); zustand("zu", o);
+        let f = film(&g, 1200, || { let _ = PostMessageW(Some(o), WM_CLOSE, WPARAM(0), LPARAM(0)); }); sichere(&format!("d_{kurz}_zu"), &f); zustand("zu", o);
     }
     let h = FindWindowW(w!("FlaschengeistZentrale"), None).unwrap_or_default(); let _ = PostMessageW(Some(h), WM_CLOSE, WPARAM(0), LPARAM(0));
     pump(Duration::from_millis(1000)); println!("sauber beendet: {}", fg.try_wait().unwrap().is_some()); let _ = fg.kill();

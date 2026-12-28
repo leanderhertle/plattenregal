@@ -222,6 +222,7 @@ fn main() {
                     t if (M_TEMPO..M_TEMPO + 3).contains(&t) => geist.e.tempo = (t - M_TEMPO) as u32,
                     _ => continue,
                 }
+                geist.setze_animationen();
                 geist.e.speichere();
             }
             if geist.fliegt() { geist.schritt(); }

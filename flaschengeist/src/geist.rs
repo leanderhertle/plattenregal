@@ -36,6 +36,8 @@ struct Merker {
     symbol: Option<POINT>,
     offen: bool,
     zweifel: u8,
+    /// So lange wird nachgesehen, ob das Programm unseren Ebenen-Stil versehentlich wieder gesetzt hat.
+    ebene_bis: Option<Instant>,
 }
 
 struct Flug {
@@ -78,7 +80,8 @@ pub struct Geist {
     vorne: HWND,
     foto_faellig: Option<Instant>,
     klick: Option<(Instant, POINT)>,
-    ohne_animation: Option<HWND>,
+    /// Fenster, bei dem gerade die andere Einstellung gilt als bei allen übrigen, siehe `setze_animationen`.
+    sonderfall: Option<HWND>,
     gemerkt: HashMap<String, POINT>,
     sucher: Sucher,
     dehnung: f32,
@@ -136,7 +139,7 @@ impl Geist {
             g: None, e,
             fenster: HashMap::new(), fluege: vec![],
             live: None, live_seit: jetzt, live_hat_bild: false, bereit: None,
-            vorne: HWND::default(), foto_faellig: None, klick: None, ohne_animation: None,
+            vorne: HWND::default(), foto_faellig: None, klick: None, sonderfall: None,
             gemerkt: HashMap::new(), sucher: Sucher::neu(),
             dehnung: std::env::var("FLASCHENGEIST_DEHNUNG").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0),
         };
@@ -159,6 +162,7 @@ impl Geist {
         }
         let v = fenster::wurzel(unsafe { GetForegroundWindow() });
         self.ereignis(Ereignis::Vorne(v));
+        self.setze_animationen();
     }
 
     pub fn halte_an(&mut self) {
@@ -166,7 +170,7 @@ impl Geist {
         self.bereit = None;
         self.live = None;
         fenster::alles_zurueck();
-        self.ohne_animation = None;
+        self.sonderfall = None;
         self.fenster.clear();
         self.g = None;
     }
@@ -184,8 +188,21 @@ impl Geist {
             bild: None, bild_zeit: Instant::now(),
             rahmen: fenster::rahmen(h).unwrap_or_default(),
             massstab: fenster::massstab(h),
-            symbol: None, offen, zweifel: 0,
+            symbol: None, offen, zweifel: 0, ebene_bis: None,
         })
+    }
+
+    /// Wo unsere Animation kommt, muss die von Windows schweigen, und zwar schon vorher.
+    /// Fliegt alles, ist sie überall aus und nur auf der Titelleiste an, damit Maximieren weich bleibt.
+    /// Fliegt nur das Minimieren, ist sie überall an und nur auf dem Minimieren-Knopf und an der Leiste aus.
+    pub fn setze_animationen(&self) {
+        for (&k, m) in &self.fenster {
+            let h = HWND(k as _);
+            if fenster::minimiert(h) || self.fluege.iter().any(|f| f.hwnd == h) { continue; }
+            let sonder = self.sonderfall == Some(h);
+            let an = self.e.ausnahmen.contains(&m.programm) || sonder == self.e.oeffnen_schliessen;
+            fenster::windows_animation(h, an);
+        }
     }
 
     fn ausgenommen(&self, h: HWND) -> bool {
@@ -221,7 +238,7 @@ impl Geist {
                 if self.bereit.as_ref().is_some_and(|b| b.hwnd == h) { self.bereit = None; }
                 if weg {
                     self.fenster.remove(&k);
-                    if self.ohne_animation == Some(h) { self.ohne_animation = None; }
+                    if self.sonderfall == Some(h) { self.sonderfall = None; }
                 }
             }
         }
@@ -236,6 +253,7 @@ impl Geist {
         }
         self.vorne = h;
         self.merke(h);
+        self.setze_animationen();
         self.foto_faellig = Some(Instant::now() + ms(350));
         self.suche_symbol(h);
         self.begrenze();
@@ -306,7 +324,6 @@ impl Geist {
         if minimieren {
             if !fenster::verstecke(h) { return; }
             fenster::windows_animation(h, false);
-            self.ohne_animation = self.ohne_animation.filter(|&o| o != h);
         }
         // Allerneuestes Bild, falls gerade aufgenommen wird.
         let g = self.g.as_ref().unwrap();
@@ -356,7 +373,8 @@ impl Geist {
         let ziel = self.ziel_fuer(h, if neu { ms(6000) } else { ms(1200) }, !neu);
         let live = Aufnahme::neu(self.g.as_ref().unwrap(), h);
         if let Err(e) = &live { log!("Aufnahme geht nicht: {e:?}"); }
-        self.fliege(h, bild, rahmen, ziel, 1.0, false, true, neu, live.ok(), None);
+        // Das allerletzte Stück ist kaum zu sehen und würde sich nur wie Warten anfühlen.
+        self.fliege(h, bild, rahmen, ziel, 0.88, false, true, neu, live.ok(), None);
         log!("heraus {} neu={neu}", self.fenster[&k].programm);
     }
 
@@ -470,7 +488,8 @@ impl Geist {
             unsafe { let _ = DwmFlush(); let _ = DwmFlush(); }
             f.buehne.verstecke();
             fenster::ebene_weg(f.hwnd);
-            fenster::windows_animation(f.hwnd, true);
+            if let Some(m) = self.fenster.get_mut(&k) { m.ebene_bis = Some(Instant::now() + ms(5000)); }
+            self.setze_animationen();
         }
         self.suche_symbol(f.hwnd);
     }
@@ -494,14 +513,16 @@ impl Geist {
         let vorne = self.vorne;
         let mut knopf = None; // Fenster, dessen Knopf gleich gedrückt werden könnte
         let mut wach = None; // Fenster, von dem ein frisches Bild gebraucht wird
+        let mut titel = None; // Fenster, dessen Titelleiste unter der Maus liegt
 
         if self.fenster.get(&(unter.0 as isize)).is_some_and(|m| m.offen) {
             if let Some(r) = fenster::rahmen(unter) {
                 let s = fenster::massstab(unter);
                 let (x, y) = ((r.right - p.x) as f32 / s, (p.y - r.top) as f32 / s);
+                if (0.0..48.0).contains(&y) { titel = Some(unter); }
                 if (0.0..48.0).contains(&y) && (0.0..190.0).contains(&x) {
                     wach = Some(unter);
-                    if y < 40.0 && ((0.0..46.0).contains(&x) || (92.0..140.0).contains(&x)) { knopf = Some(unter); }
+                    if y < 40.0 && ((0.0..46.0).contains(&x) && self.e.oeffnen_schliessen || (92.0..140.0).contains(&x)) { knopf = Some(unter); }
                 }
             }
         } else if let Some(m) = self.fenster.get(&(vorne.0 as isize)) {
@@ -516,12 +537,10 @@ impl Geist {
         let wach = wach.filter(|&h| ruhe < 5000 && self.brauchbar(h));
         let knopf = knopf.filter(|_| wach.is_some());
 
-        // Windows-Animation nur dort abschalten, wo gleich unsere kommt. Beim Maximieren bleibt sie an.
-        let ohne = knopf.or(if alt { wach } else { None }).filter(|_| self.e.oeffnen_schliessen || knopf.is_some());
-        if self.ohne_animation != ohne {
-            if let Some(h) = self.ohne_animation.filter(|&h| !fenster::minimiert(h)) { fenster::windows_animation(h, true); }
-            if let Some(h) = ohne { fenster::windows_animation(h, false); }
-            self.ohne_animation = ohne;
+        let sonderfall = if self.e.oeffnen_schliessen { titel.filter(|_| knopf.is_none()) } else { knopf.or(wach.filter(|_| titel.is_none())) };
+        if self.sonderfall != sonderfall {
+            self.sonderfall = sonderfall;
+            self.setze_animationen();
         }
 
         if let Some(m) = self.fenster.get_mut(&(vorne.0 as isize)) {
@@ -600,6 +619,10 @@ impl Geist {
             let h = HWND(k as _);
             let falsch = fenster::versteckt(h) && !fenster::minimiert(h) && fenster::sichtbar(h)
                 && !self.fluege.iter().any(|f| f.hwnd == h);
+            if m.ebene_bis.is_some() && !fenster::versteckt(h) {
+                if fenster::loese_fremde_ebene(h) { log!("Ebene kam zurück bei {}", m.programm); }
+                if m.ebene_bis.is_some_and(|t| t < Instant::now()) { m.ebene_bis = None; }
+            }
             m.zweifel = if falsch { m.zweifel + 1 } else { 0 };
             if m.zweifel >= 3 {
                 log!("Netz: zeige {}", m.programm);

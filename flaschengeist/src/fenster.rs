@@ -180,6 +180,16 @@ pub fn ebene_weg(h: HWND) {
     }
 }
 
+/// Manche Programme lesen beim Start ihren Stil und schreiben ihn später samt unserem Zusatz zurück.
+pub fn loese_fremde_ebene(h: HWND) -> bool {
+    unsafe {
+        let ex = GetWindowLongPtrW(h, GWL_EXSTYLE);
+        if ex & WS_EX_LAYERED.0 as isize == 0 { return false; }
+        SetWindowLongPtrW(h, GWL_EXSTYLE, ex & !(WS_EX_LAYERED.0 as isize));
+        true
+    }
+}
+
 /// Schaltet die Windows-eigene Animation für ein Fenster ab, solange unsere sie ersetzt.
 pub fn windows_animation(h: HWND, an: bool) {
     unsafe {

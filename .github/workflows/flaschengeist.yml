@@ -26,7 +26,7 @@ jobs:
           taskkill //F //IM CloudExperienceHostBroker.exe >> protokoll.txt 2>&1 || true
           reg add "HKCU\Control Panel\Desktop\WindowMetrics" //v MinAnimate //t REG_SZ //d 1 //f > /dev/null
           sleep 3
-          timeout 200 ./pruefstand.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
+          timeout 300 ./pruefstand.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
           cat protokoll.txt
       - if: always()
         run: |
