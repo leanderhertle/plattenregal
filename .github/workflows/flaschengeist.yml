@@ -1,0 +1,32 @@
+name: Fenster-Animation testen
+on:
+  push:
+    branches: [claude/project-thread-elvkc0]
+permissions:
+  contents: write
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: flaschengeist/probe
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cargo build --release > bau.txt 2>&1 || true
+          tail -40 bau.txt > protokoll.txt
+          powershell -c "(Get-CimInstance Win32_OperatingSystem).Caption + ' ' + [Environment]::OSVersion.Version" >> protokoll.txt
+          timeout 120 ./target/release/probe.exe >> protokoll.txt 2>&1 || echo "exit $?" >> protokoll.txt
+          cat protokoll.txt
+      - if: always()
+        run: |
+          Z=../ergebnis/probe-${{ matrix.os }}; rm -rf $Z; mkdir -p $Z; cp protokoll.txt $Z/; cp aus/*.png $Z/ || true
+          git config user.name testlauf; git config user.email testlauf@users.noreply.github.com
+          git add -A ../ergebnis; git commit -qm "Ergebnis ${{ matrix.os }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 3; done
