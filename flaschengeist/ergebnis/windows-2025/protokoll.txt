@@ -1,49 +1,50 @@
-UserOOBEBroker.exe            9540 Console                    2     11,548 K
+UserOOBEBroker.exe            9472 Console                    2     11,592 K
 ERROR: The process "WWAHost.exe" not found.
-SUCCESS: The process "UserOOBEBroker.exe" with PID 9540 has been terminated.
+SUCCESS: The process "UserOOBEBroker.exe" with PID 9472 has been terminated.
 ERROR: The process "CloudExperienceHostBroker.exe" not found.
+vorne: "CASCADIA_HOSTING_WINDOW_CLASS"
 == Ablauf mit normalem Tempo
 laeuft noch: true
-film 1_oeffnen: 48 bilder, ms: 0 6 81 110 126 174 223 237 301 304 364 366 396 413 444 460 491 522 537 586 616 647 663 710 727 759 789 806 866 897 929 990 1023 1055 1120 1167 1215 1263 1310 1373 1420 1482 1530 1562 1640 1687 1703 1766
+film 1_oeffnen: 45 bilder, ms: 0 56 71 116 118 213 227 245 304 351 367 414 477 526 582 601 616 678 696 728 751 818 853 874 909 924 939 971 987 1032 1081 1127 1175 1223 1271 1335 1396 1427 1473 1520 1597 1644 1677 1726 1802
   zustand nach oeffnen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 2_minimieren_klick: 27 bilder, ms: 0 94 105 109 126 140 153 199 230 261 277 340 371 387 403 420 438 452 485 515 531 580 596 657 673 721 768
+film 2_minimieren_klick: 24 bilder, ms: 0 92 108 149 202 216 261 281 312 339 360 394 440 456 488 498 529 561 608 656 671 688 719 781
   zustand minimiert: lebt=true iconic=true sichtbar=true ebene=true deckung=0
-film 3_zurueck: 20 bilder, ms: 0 46 53 82 114 178 193 256 272 317 365 397 427 458 473 521 536 583 629 693
+film 3_zurueck: 19 bilder, ms: 0 65 120 128 174 206 261 289 322 331 379 432 442 464 495 527 538 555 616
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 4_umgedreht: 11 bilder, ms: 0 224 231 237 275 316 365 395 441 829 892
+film 4_umgedreht: 11 bilder, ms: 0 223 234 247 250 261 308 323 384 827 905
   zustand umgedreht: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 5_maximieren: 4 bilder, ms: 0 30 48 77
+film 5_maximieren: 4 bilder, ms: 0 32 35 63
   zustand maximiert: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 6_max_minimieren: 22 bilder, ms: 0 58 108 123 171 201 216 279 311 326 375 390 453 470 486 517 549 581 611 640 782 875
-film 7_max_zurueck: 25 bilder, ms: 0 45 62 122 202 234 265 279 326 358 390 406 437 469 499 531 547 564 595 626 657 688 719 749 796
+film 6_max_minimieren: 22 bilder, ms: 0 54 85 170 195 211 233 258 280 343 359 393 409 415 475 480 527 594 595 639 795 876
+film 7_max_zurueck: 22 bilder, ms: 0 33 91 261 265 309 331 370 385 431 464 480 496 542 548 581 613 646 693 741 756 816
   zustand max zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film 8_schliessen_klick: 24 bilder, ms: 0 93 102 107 139 170 172 211 244 275 291 340 354 403 418 466 496 512 574 590 622 636 701 793
+film 8_schliessen_klick: 27 bilder, ms: 0 97 107 146 172 201 217 237 285 297 313 365 397 413 429 453 476 508 519 533 584 595 644 660 676 736 752
   zustand geschlossen: lebt=false iconic=false sichtbar=false ebene=false deckung=255
-bisher cpu 391 ms, speicher 13.9 MB
-RUHE: 0.00 ms cpu in 20.0 s = 0.0000 % eines Kerns, speicher 9.2 MB
+bisher cpu 2219 ms, speicher 14.6 MB
+RUHE: 0.00 ms cpu in 20.0 s = 0.0000 % eines Kerns, speicher 9.3 MB
 MAUS: 0.0000 % eines Kerns
 == Absturz mit minimiertem Fenster
   zustand vor absturz: lebt=true iconic=true sichtbar=true ebene=true deckung=0
   zustand nach absturz: lebt=true iconic=true sichtbar=true ebene=false deckung=255
 Waechter hat aufgeraeumt: true
 == Zeitlupe, damit jede Phase zu sehen ist
-film 9_zeitlupe: 29 bilder, ms: 0 333 398 478 571 649 713 760 841 920 1014 1109 1218 1327 1438 1534 1598 1691 1787 1865 1945 2023 2103 2214 2276 2341 2405 2515 2607
+film 9_zeitlupe: 28 bilder, ms: 0 347 424 504 597 675 784 863 953 1023 1125 1208 1281 1393 1509 1620 1693 1826 1935 2031 2094 2158 2245 2316 2394 2521 2601 2873
 == Echte Programme
 - notepad.exe
-film a_notepad.exe_auf: 34 bilder, ms: 0 6 34 127 142 174 375 438 485 502 533 565 581 645 676 708 724 785 801 818 834 851 867 884 898 948 961 1008 1183 1746 2282 2818 3327 3876
+film a_notepad.exe_auf: 30 bilder, ms: 0 90 121 153 369 385 448 481 551 559 628 635 668 701 732 802 811 843 875 922 956 974 1004 1021 1190 1721 2266 2782 3345 3876
   zustand offen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film b_notepad.exe_min: 24 bilder, ms: 0 87 92 135 398 429 459 475 507 538 569 584 646 677 693 710 740 771 802 819 834 848 912 976
-film c_notepad.exe_zurueck: 30 bilder, ms: 0 58 64 91 502 563 594 610 641 657 688 705 721 737 753 770 786 802 819 836 851 899 930 960 977 1007 1040 1085 1118 1133
+film b_notepad.exe_min: 22 bilder, ms: 0 54 86 101 485 515 528 567 589 639 659 675 723 737 762 818 849 856 906 921 936 982
+film c_notepad.exe_zurueck: 23 bilder, ms: 0 59 98 102 130 190 247 253 300 347 402 426 441 473 522 536 584 606 663 741 743 775 1149
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film d_notepad.exe_zu: 24 bilder, ms: 0 56 72 104 341 373 405 419 466 481 529 545 561 590 639 669 700 716 749 765 797 830 859 937
+film d_notepad.exe_zu: 22 bilder, ms: 0 67 83 381 402 447 480 496 527 555 597 667 674 700 747 764 787 795 818 848 912 1197
   zustand zu: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 - explorer.exe
-film a_explorer.exe_auf: 49 bilder, ms: 0 74 307 326 588 594 1395 2378 2405 2433 2449 2487 2511 2527 2560 2591 2637 2699 2730 2777 2810 2858 2933 2995 3027 3091 3140 3154 3202 3284 3287 3329 3378 3393 3441 3471 3503 3534 3548 3580 3600 3631 3662 3678 3708 3739 3755 3769 3816
+film a_explorer.exe_auf: 44 bilder, ms: 0 63 283 538 567 582 1319 2159 2191 2205 2223 2254 2314 2346 2394 2473 2504 2553 2600 2647 2726 2777 2779 2806 2853 2902 2935 2969 3003 3033 3065 3070 3103 3150 3188 3215 3278 3292 3339 3827 3843 3874 3905 3921
   zustand offen: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film b_explorer.exe_min: 22 bilder, ms: 0 71 150 260 306 340 353 415 446 477 509 525 541 558 574 591 620 668 684 715 764 841
-film c_explorer.exe_zurueck: 26 bilder, ms: 0 59 120 136 326 356 371 403 419 435 466 496 528 543 590 623 637 670 718 749 765 779 826 859 890 938
+film b_explorer.exe_min: 21 bilder, ms: 0 84 115 295 305 336 392 400 472 503 530 540 573 635 692 698 745 793 808 825 901
+film c_explorer.exe_zurueck: 22 bilder, ms: 0 35 64 81 457 514 522 552 592 599 615 631 678 726 740 809 841 871 885 897 926 973
   zustand zurueck: lebt=true iconic=false sichtbar=true ebene=false deckung=255
-film d_explorer.exe_zu: 24 bilder, ms: 0 53 97 118 121 159 207 220 267 300 363 378 396 427 458 474 507 538 555 571 616 646 711 1198
+film d_explorer.exe_zu: 24 bilder, ms: 0 45 106 171 219 239 287 305 335 366 396 427 443 475 523 539 559 618 635 655 671 688 764 1154
   zustand zu: lebt=false iconic=false sichtbar=false ebene=false deckung=255
 sauber beendet: true
 ERGEBNIS: alle Fenster wieder normal

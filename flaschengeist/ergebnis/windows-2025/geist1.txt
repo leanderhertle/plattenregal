@@ -1,27 +1,329 @@
-      0.0   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-     22.0 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-    588.5 fertig hinein=false bilder=21 in 566.5037ms laengstes=44.8912ms
-   2787.1   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-   2794.2 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 7.9124ms vorbereitet=false
-   3264.1 fertig hinein=true bilder=23 in 470.7412ms laengstes=33.0112ms
-   4215.1   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-   4250.7 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
-   4768.3 fertig hinein=false bilder=22 in 517.6372ms laengstes=43.6271ms
-   6030.9   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-   6032.5 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.9314ms vorbereitet=false
-   6225.9 fertig hinein=false bilder=10 in 193.985ms laengstes=64.1732ms
-  10625.6   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  10627.4 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.0319ms vorbereitet=false
-  11117.0 fertig hinein=true bilder=19 in 490.2927ms laengstes=74.7284ms
-  12184.5   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  12209.8 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
-  12718.6 fertig hinein=false bilder=20 in 508.821ms laengstes=32.1399ms
-  15055.4   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  15057.2 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.7904ms vorbereitet=false
-  15521.5 fertig hinein=true bilder=22 in 464.8877ms laengstes=54.2627ms
-  44056.7   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
-  44118.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
-  44673.4 fertig hinein=false bilder=20 in 555.3482ms laengstes=32.2513ms
-  45962.2   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
-  45963.9 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 2.0929ms vorbereitet=false
-  46437.1 fertig hinein=true bilder=23 in 473.7703ms laengstes=32.1331ms
+      0.0   Leiste Shell_TrayWnd
+     34.0     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+     34.2     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+     34.3     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+     34.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+     34.6     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+     34.8     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+     34.9     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+     35.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+     35.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+     35.2     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+     35.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+     35.3     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+     35.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+     35.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+     39.7   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   3009.3   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+   3024.6 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+   3027.0   Leiste Shell_TrayWnd
+   3048.3     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   3048.3     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   3048.4     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   3048.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   3048.4     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   3048.5     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   3048.5     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   3048.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   3048.6     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   3048.6      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   3048.6     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   3048.7     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   3048.7     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   3048.8     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   3048.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   3049.1   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   3721.8 fertig hinein=false bilder=15 in 697.2572ms laengstes=100ms
+   3758.1   Leiste Shell_TrayWnd
+   3782.9     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   3783.0     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   3783.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   3783.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   3783.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   3783.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   3783.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   3783.2     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   3783.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   3783.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   3783.3     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   3783.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   3783.4     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   3783.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   3783.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   3783.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   5744.1   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   5744.8 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 5.3366ms vorbereitet=true
+   5752.9   Leiste Shell_TrayWnd
+   5773.6     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   5773.7     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   5773.8     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   5773.8     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   5773.9     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   5773.9     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   5774.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   5774.0     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   5774.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   5774.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   5774.2     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   5774.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   5774.3     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   5774.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   5774.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   5774.8   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+   6259.1 fertig hinein=true bilder=23 in 514.88ms laengstes=47.1156ms
+   7162.0   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   7164.2   Leiste Shell_TrayWnd
+   7179.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+   7186.7     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   7187.3     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   7187.4     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   7187.4     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   7187.5     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   7187.5     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   7187.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   7187.6     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   7187.7     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   7187.7      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   7187.8     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   7187.8     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   7187.9     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   7187.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   7188.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   7188.4   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   7658.8 fertig hinein=false bilder=17 in 479.6609ms laengstes=74.3157ms
+   7694.6   Leiste Shell_TrayWnd
+   7712.2     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   7712.2     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   7712.3     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   7712.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   7712.4     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   7712.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   7712.5     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   7712.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   7712.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   7712.6      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   7712.6     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   7712.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   7712.7     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   7712.7     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   7712.7     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   7713.1   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   8985.7   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+   8987.1 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.649ms vorbereitet=false
+   8993.2   Leiste Shell_TrayWnd
+   9011.2     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   9011.3     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   9011.3     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   9011.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   9011.4     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   9011.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   9011.4     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   9011.5     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   9011.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   9011.6      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   9011.6     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   9011.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   9011.7     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   9011.7     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   9011.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   9012.1   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+   9041.8   Leiste Shell_TrayWnd
+   9066.4     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   9066.5     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   9066.5     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   9066.6     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   9066.6     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   9066.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   9066.7     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   9066.8     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   9066.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   9066.9      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   9066.9     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   9067.0     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   9067.0     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   9067.1     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   9067.2     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   9067.6   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+   9079.9 fertig hinein=false bilder=4 in 93.3547ms laengstes=57.1615ms
+   9130.7   Leiste Shell_TrayWnd
+   9148.4     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+   9148.5     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+   9148.5     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+   9148.6     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+   9148.7     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+   9148.7     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+   9148.7     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+   9148.8     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+   9148.8     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+   9148.8      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+   9148.9     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+   9148.9     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+   9148.9     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+   9149.0     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+   9149.0     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+   9149.3   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  13514.7   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  13515.9 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.5825ms vorbereitet=false
+  13525.5   Leiste Shell_TrayWnd
+  13547.4     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  13547.4     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  13547.5     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  13547.5     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  13547.6     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  13547.6     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  13547.6     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  13547.7     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  13547.7     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  13547.7      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  13547.8     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  13547.8     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  13547.8     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  13547.9     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  13547.9     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  13548.2   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+  14023.9 fertig hinein=true bilder=20 in 508.3964ms laengstes=47.1511ms
+  15062.6   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  15064.7   Leiste Shell_TrayWnd
+  15079.1 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=false
+  15088.8     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  15088.9     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  15089.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  15089.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  15089.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  15089.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  15089.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  15089.2     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  15089.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  15089.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  15089.4     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  15089.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  15089.5     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  15089.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  15089.6     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  15089.9   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  15601.3 fertig hinein=false bilder=21 in 522.2392ms laengstes=47.6252ms
+  15651.9   Leiste Shell_TrayWnd
+  15669.0     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  15669.0     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  15669.1     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  15669.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  15669.2     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  15669.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  15669.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  15669.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  15669.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  15669.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  15669.4     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  15669.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  15669.4     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  15669.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  15669.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  15669.8   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  17874.1   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  17875.5 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 6.742ms vorbereitet=true
+  17890.4   Leiste Shell_TrayWnd
+  17914.1     start | startbutton | RECT { left: 287, top: 720, right: 332, bottom: 768 }
+  17914.2     search | searchbutton | RECT { left: 334, top: 728, right: 554, bottom: 760 }
+  17914.2     task view | taskviewbutton | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  17914.3     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  17914.3     microsoft edge pinned | appid: msedge | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  17914.4     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  17914.4     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  17914.5     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  17914.5      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  17914.6     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  17914.6     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  17914.7     clock 3:54 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  17914.7     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  17914.8     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  17915.2   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  18382.6 fertig hinein=true bilder=24 in 508.4415ms laengstes=32.3078ms
+  46870.1   Ziel POINT { x: 512, y: 744 } klick=None symbol=None gemerkt=None
+  46912.3 heraus d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe neu=true
+  46913.9   Leiste Shell_TrayWnd
+  46930.9     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  46931.0     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  46931.0     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  46931.0     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  46931.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  46931.1     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  46931.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  46931.2     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  46931.2     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  46931.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  46931.3     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  46931.3     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  46931.4     clock 3:55 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  46931.4     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  46931.4     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  46931.7   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  47458.5 fertig hinein=false bilder=18 in 546.2424ms laengstes=31.702ms
+  47523.1   Leiste Shell_TrayWnd
+  47542.8     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  47542.8     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  47542.9     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  47542.9     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  47542.9     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  47543.0     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  47543.0     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  47543.1     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  47543.1     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  47543.1      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  47543.2     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  47543.2     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  47543.2     clock 3:55 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  47543.3     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  47543.3     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  47543.6   gesucht pruefstand.exe ["pruefstand"] "" -> Some((140, RECT { left: 688, top: 720, right: 732, bottom: 768 }))
+  48764.4   Ziel POINT { x: 710, y: 744 } klick=None symbol=Some(POINT { x: 710, y: 744 }) gemerkt=None
+  48765.7 hinein d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe nach 1.609ms vorbereitet=false
+  48771.7   Leiste Shell_TrayWnd
+  48789.9     start | startbutton | RECT { left: 243, top: 720, right: 288, bottom: 768 }
+  48790.0     search | searchbutton | RECT { left: 290, top: 728, right: 510, bottom: 760 }
+  48790.1     task view | taskviewbutton | RECT { left: 512, top: 720, right: 556, bottom: 768 }
+  48790.1     file explorer pinned | appid: microsoft.windows.explorer | RECT { left: 556, top: 720, right: 600, bottom: 768 }
+  48790.1     microsoft edge pinned | appid: msedge | RECT { left: 600, top: 720, right: 644, bottom: 768 }
+  48790.2     terminal - 1 running window | appid: microsoft.windowsterminal_8wekyb3d8bbwe!app | RECT { left: 644, top: 720, right: 688, bottom: 768 }
+  48790.2     pruefstand - 1 running window | appid: d:\a\plattenregal\plattenregal\flaschengeist\bin\pruefstand.exe | RECT { left: 688, top: 720, right: 732, bottom: 768 }
+  48790.3     show hidden icons | systemtrayicon | RECT { left: 790, top: 720, right: 822, bottom: 768 }
+  48790.3     azure arc | notifyitemicon | RECT { left: 822, top: 720, right: 854, bottom: 768 }
+  48790.3      |  | RECT { left: 830, top: 736, right: 846, bottom: 752 }
+  48790.4     network network
+internet access | systemtrayicon | RECT { left: 854, top: 720, right: 882, bottom: 768 }
+  48790.4     volume no audio device is installed | systemtrayicon | RECT { left: 882, top: 720, right: 910, bottom: 768 }
+  48790.4     clock 3:55 am
+‎12/‎28/‎2026 | systemtrayicon | RECT { left: 910, top: 720, right: 984, bottom: 768 }
+  48790.5     notifications no new notifications (do not disturb on) | systemtrayicon | RECT { left: 984, top: 720, right: 1012, bottom: 768 }
+  48790.5     show desktop | systemtrayicon | RECT { left: 1012, top: 720, right: 1024, bottom: 768 }
+  48790.8   gesucht windowsterminal.exe ["windows terminal host", "windowsterminal"] "" -> Some((30, RECT { left: 644, top: 720, right: 688, bottom: 768 }))
+  49277.6 fertig hinein=true bilder=15 in 512.2234ms laengstes=46.909ms
