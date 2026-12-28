@@ -1,0 +1,104 @@
+  Downloaded simd-adler32 v0.3.10
+  Downloaded windows-reference v0.101.0
+  Downloaded windows-result v0.101.0
+  Downloaded miniz_oxide v0.8.9
+  Downloaded fdeflate v0.3.7
+  Downloaded proc-macro2 v1.0.113
+  Downloaded windows-collections v0.101.0
+  Downloaded unicode-ident v1.0.27
+  Downloaded windows-core v0.101.0
+  Downloaded miniz_oxide v0.9.1
+  Downloaded windows v0.101.0
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling windows-link v0.101.0
+   Compiling windows-result v0.101.0
+   Compiling windows-strings v0.101.0
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling crc32fast v1.5.6
+   Compiling cfg-if v1.0.5
+   Compiling miniz_oxide v0.9.1
+   Compiling windows-threading v0.101.0
+   Compiling fdeflate v0.3.7
+   Compiling flate2 v1.2.0
+   Compiling miniz_oxide v0.8.9
+   Compiling syn v2.0.119
+   Compiling bitflags v1.3.2
+   Compiling png v0.17.16
+   Compiling windows-interface v0.101.0
+   Compiling windows-implement v0.101.0
+   Compiling windows-core v0.101.0
+   Compiling windows-time v0.101.0
+   Compiling windows-collections v0.101.0
+   Compiling windows-numerics v0.101.0
+   Compiling windows-reference v0.101.0
+   Compiling windows-future v0.101.0
+   Compiling windows v0.101.0
+   Compiling probe v0.1.0 (D:\a\plattenregal\plattenregal\flaschengeist\probe)
+    Finished `release` profile [optimized] target(s) in 51.32s
+Microsoft Windows Server 2025 Datacenter 10.0.26100.0
+schirm 1024x768 dwm=Ok(BOOL(1))
+minanimate=0
+d3d D3D_DRIVER_TYPE(1) Ok(())
+wgc Ok(true)
+  bild 00_schirm 1024x768 mittel=70 alpha=255
+  ereignisse oeffnen:
+    0x8000 iconic=false sichtbar=true +11.1245ms
+    0x8002 iconic=false sichtbar=true +11.3535ms
+    0x0003 iconic=false sichtbar=true +12.1504ms
+  bild 01_offen 1024x768 mittel=93 alpha=255
+  PrintWindow 02_print0 ok=true 36.8357ms
+  bild 02_print0 600x420 mittel=115 alpha=255
+  PrintWindow 02_print1 ok=true 15.4226ms
+  bild 02_print1 600x420 mittel=115 alpha=255
+  PrintWindow 02_print2 ok=true 29.578ms
+  bild 02_print2 600x420 mittel=115 alpha=255
+  borderless true
+  WGC 03_wgc_fenster: SizeInt32 { Width: 586, Height: 413 } nach 348.679ms
+  bild 03_wgc_fenster 586x413 mittel=119 alpha=253
+  borderless true
+  WGC 03_wgc_fenster2: SizeInt32 { Width: 586, Height: 413 } nach 88.2393ms
+  bild 03_wgc_fenster2 586x413 mittel=119 alpha=253
+transitions aus: Ok(())
+  bild 04_30ms_nach_min 1024x768 mittel=70 alpha=255
+  ereignisse minimieren:
+    0x8004 iconic=true sichtbar=true +3.9205ms
+    0x800b iconic=true sichtbar=true +5.0354ms
+    0x0016 iconic=true sichtbar=true +5.1913ms
+  PrintWindow 05_print_minimiert ok=true 18.8866ms
+  bild 05_print_minimiert 160x28 mittel=238 alpha=255
+  borderless true
+  WGC 05_wgc_minimiert: kein Bild
+thumb Ok(1)
+  quelle Ok(SIZE { cx: 586, cy: 413 })
+  Ok(())
+  bild 06_thumb_minimiert 1024x768 mittel=86 alpha=255
+  WGC 06_wgc_host_thumb fehler Error { code: HRESULT(0x80070057), message: "Could not capture the given window." }
+ex vorher 0x100
+alpha0 Ok(())
+  bild 07_thumb_min_alpha0 1024x768 mittel=86 alpha=255
+  ereignisse wiederherstellen:
+    0x8004 iconic=false sichtbar=true +1.9684ms
+    0x0003 iconic=false sichtbar=true +2.423ms
+    0x800b iconic=false sichtbar=true +7.1982ms
+    0x0017 iconic=false sichtbar=true +7.5352ms
+  bild 08_restore_alpha0 1024x768 mittel=86 alpha=255
+  borderless true
+  WGC 08_wgc_alpha0: SizeInt32 { Width: 586, Height: 413 } nach 100.7576ms
+  bild 08_wgc_alpha0 586x413 mittel=119 alpha=253
+  WGC 08_wgc_host_alpha0 fehler Error { code: HRESULT(0x80070057), message: "Could not capture the given window." }
+  PrintWindow 08_print_alpha0 ok=true 26.3422ms
+  bild 08_print_alpha0 600x420 mittel=115 alpha=255
+alpha1 Ok(())
+  borderless true
+  WGC 09_wgc_alpha1: SizeInt32 { Width: 586, Height: 413 } nach 104.4089ms
+  bild 09_wgc_alpha1 586x413 mittel=119 alpha=253
+  bild 10_wieder_normal 1024x768 mittel=95 alpha=255
+cloak fremd Err(Error { code: HRESULT(0x80070005), message: "Access is denied." })
+  bild 11_thumb_20ms_nach_close 1024x768 mittel=70 alpha=255
+  ereignisse schliessen:
+    0x8003 iconic=false sichtbar=false +1.2915ms
+    0x8001 iconic=false sichtbar=false +5.2434ms
+  bild 12_thumb_nach_close 1024x768 mittel=70 alpha=255
